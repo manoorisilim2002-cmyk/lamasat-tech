@@ -3989,5 +3989,43 @@
 
     initLineContainers();
   </script>
+  <!-- زر مؤقت لإضافة الموردين (احذفه بعد الاستخدام) -->
+<button onclick="addMySuppliers()" id="temp-add-btn" style="position:fixed; bottom:20px; left:20px; z-index:9999; background:red; color:white; padding:15px; border-radius:10px; font-weight:bold; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">اضغط هنا لإضافة الموردين</button>
+
+<script>
+function addMySuppliers() {
+    const newSuppliersData = [
+        { name: "هادي بخضر 2026", amount: 707.5, side: "credit" },
+        { name: "عبدالرحمن البوري 2026", amount: 1201.04, side: "credit" },
+        { name: "حمزة الطويل .. المستقبل", amount: 0, side: "debit" }
+    ];
+
+    newSuppliersData.forEach((sup, index) => {
+        const supId = 'sup_' + Date.now() + '_' + index;
+        state.suppliers.push({ id: supId, name: sup.name, phone: '' });
+
+        if (sup.amount > 0) {
+            state.transactions.push({
+                id: 'tx_' + Date.now() + '_' + index,
+                partyType: 'supplier',
+                partyId: supId,
+                partyName: sup.name,
+                side: sup.side,
+                amount: sup.amount,
+                currency: 'USD',
+                date: new Date().toISOString().split('T')[0],
+                note: 'رصيد افتتاحي',
+                items: []
+            });
+        }
+    });
+
+    saveState();
+    renderAll();
+    alert('تمت إضافة الموردين بنجاح! يمكنك الآن حذف زر الإضافة من كود GitHub.');
+    document.getElementById('temp-add-btn').style.display = 'none'; // إخفاء الزر بعد الضغط
+}
+</script>
+<!-- نهاية الزر المؤقت -->
 </body>
 </html>
