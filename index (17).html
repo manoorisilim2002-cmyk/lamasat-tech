@@ -197,7 +197,6 @@
       box-shadow: 0 6px 14px rgba(13, 71, 161, 0.28);
     }
 
-    /* Autocomplete dropdown */
     .ac-wrapper {
       position: relative;
       flex: 1;
@@ -248,7 +247,6 @@
       white-space: nowrap;
     }
 
-    /* Global Search Bar */
     .global-search-box {
       margin: 8px 12px 2px;
       position: relative;
@@ -887,7 +885,7 @@
       direction: rtl;
       background: #ffffff;
       border-bottom: 2px solid #cbd5e1;
-      padding: 10px 12px;
+      padding: 9px 12px;
       width: 100%;
       box-sizing: border-box;
       flex-shrink: 0;
@@ -900,11 +898,11 @@
     .olh-subtitle { font-size: 10.5px; font-weight: 800; color: #334155; margin: 0 0 2px 0; }
     .olh-services { font-size: 9px; font-weight: 700; color: #475569; margin: 0 0 4px 0; }
     .olh-info { font-size: 9px; font-weight: 800; color: #0f172a; margin: 1px 0; }
-    .olh-logo-img { width: 56px; height: 56px; object-fit: contain; display: block; margin: 0 auto 3px; }
+    .olh-logo-img { width: 52px; height: 52px; object-fit: contain; display: block; margin: 0 auto 3px; }
     .olh-center-ar { font-size: 12px; font-weight: 900; color: #1e3a8a; line-height: 1.2; }
     .olh-center-en { font-size: 8.5px; font-weight: 800; color: #475569; letter-spacing: 0.4px; line-height: 1.2; }
 
-    /* Full A4 Sheet Container & Multi-Page Flow */
+    /* Adaptive A4 Sheet Container (Closes cleanly right after actual rows) */
     .multi-page-a4-container {
       display: flex;
       flex-direction: column;
@@ -914,26 +912,21 @@
 
     .a4-full-page {
       background: #ffffff;
-      border: 2.5px solid var(--blue-royal);
-      border-radius: 14px;
+      border: 2px solid var(--blue-royal);
+      border-radius: 12px;
       overflow: hidden;
       color: var(--ink);
       width: 100%;
-      min-height: 277mm;
+      height: auto;
+      min-height: 0;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       box-sizing: border-box;
     }
 
     .a4-page-top {
       display: flex;
       flex-direction: column;
-      flex: 1;
-    }
-
-    .inv-sheet-header {
-      display: none !important;
     }
 
     .inv-sheet-meta-row {
@@ -941,69 +934,67 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 10px;
-      padding: 10px 14px;
+      padding: 8px 14px;
       background: #f8fbff;
       border-bottom: 1.5px solid #dbeafe;
       flex-shrink: 0;
     }
 
     .inv-client-plain {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 900;
       color: var(--blue-dark);
     }
 
     .inv-no-side {
       text-align: left;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       color: var(--blue-royal);
     }
 
     .a4-table-body-wrap {
-      padding: 10px 12px;
-      flex: 1;
+      padding: 8px 12px 4px;
       display: flex;
       flex-direction: column;
     }
 
     .a4-table-body-wrap table {
-      height: 100%;
-      font-size: 12px;
+      height: auto;
+      font-size: 11.5px;
     }
 
     .a4-table-body-wrap th,
     .a4-table-body-wrap td {
-      padding: 8px 8px;
+      padding: 6px 8px;
     }
 
-    .a4-page-spacer-row td {
-      background: #ffffff;
-      color: transparent;
-      border-color: #f1f5f9;
-    }
-
+    /* Total sits close below table right where data ends */
     .inv-total-strip {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 11px 14px;
+      margin: 6px 12px 8px;
+      padding: 9px 14px;
+      border-radius: 9px;
       background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 100%);
-      border-top: 2.5px solid var(--gold);
+      border: 1.5px solid var(--gold);
       font-weight: 900;
       color: var(--blue-dark);
-      font-size: 13.5px;
+      font-size: 13px;
       flex-shrink: 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
 
     .a4-page-foot-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 6px 14px;
+      padding: 5px 14px;
       background: #f8fbff;
       border-top: 1px solid #dbeafe;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 800;
       color: var(--muted);
       flex-shrink: 0;
@@ -1033,7 +1024,7 @@
       border-radius: 20px;
       border-top: 5px solid var(--gold);
       width: 100%;
-      max-width: 520px;
+      max-width: 560px;
       max-height: 90vh;
       overflow-y: auto;
       padding: 15px;
@@ -1113,23 +1104,23 @@
       }
 
       body.printing-statement .multi-page-a4-container {
-        gap: 0 !important;
+        gap: 8mm !important;
       }
 
       body.printing-statement .a4-full-page {
         width: 100% !important;
-        min-height: 278mm !important;
-        height: 278mm !important;
-        border: 2px solid #0d47a1 !important;
-        border-radius: 8px !important;
+        height: auto !important;
+        min-height: 0 !important;
+        border: 1.5px solid #0d47a1 !important;
+        border-radius: 6px !important;
         box-shadow: none !important;
-        page-break-after: always !important;
-        break-after: page !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
       }
 
-      body.printing-statement .a4-full-page:last-child {
-        page-break-after: auto !important;
-        break-after: auto !important;
+      body.printing-statement .a4-full-page:not(:last-child) {
+        page-break-after: always !important;
+        break-after: page !important;
       }
 
       body.printing-statement .table-scroll {
@@ -1184,8 +1175,8 @@
         <div style="text-align:center;font-weight:900;color:var(--blue-dark);font-size:14px;margin-bottom:7px;">تسجيل الدخول إلى النظام</div>
         <div style="display:flex;flex-direction:column;gap:7px;">
           <div class="fixed-user-pill">
-  <span>لمسات التقنية</span>
-</div>
+            <span>لمسات التقنية</span>
+          </div>
           <input type="password" id="login-pass" placeholder="أدخل كلمة المرور" onkeydown="if(event.key==='Enter') handleLogin()" style="padding:8px 11px;border:1.5px solid #cbd5e1;border-radius:11px;font-family:inherit;font-size:12.5px;" />
           <button type="button" class="act-btn primary" style="padding:9px;font-size:13.5px;border:2px solid var(--gold);" onclick="handleLogin()">دخول إلى النظام</button>
           <div id="login-error" style="color:var(--danger);font-size:11.5px;font-weight:800;text-align:center;min-height:15px;"></div>
@@ -1796,7 +1787,7 @@
     const STORAGE_KEY = 'lamasat_tech_v12_data';
     const BASE_CURRENCIES = ['USD', 'YER', 'SAR'];
     const FIXED_USERNAME = 'لمسات التقنية';
-    const ROWS_PER_A4_PAGE = 14;
+    const ROWS_PER_A4_PAGE = 18;
 
     function buildOfficialLetterheadHtml() {
       return `
@@ -2142,7 +2133,6 @@
         .replace(/"/g, '&quot;');
     }
 
-    // Autocomplete Suggestions Engine
     function getAllKnownItems() {
       const map = new Map();
       state.inventory.forEach(i => {
@@ -2259,7 +2249,6 @@
       dd.classList.remove('hidden');
     }
 
-    // Global Search Across System
     function clearGlobalSearch() {
       document.getElementById('global-search-input').value = '';
       document.getElementById('global-search-results').classList.add('hidden');
@@ -2375,7 +2364,6 @@
       }
     }
 
-    // Item -> Accounts & Transactions Lookup
     function getItemAccountsSummary(itemQuery) {
       const q = String(itemQuery || '').trim().toLowerCase();
       if (!q) return null;
@@ -2532,7 +2520,7 @@
       document.getElementById('custom-modal').classList.remove('hidden');
     }
 
-    // Full A4 Multi-Page Builder
+    // Adaptive A4 Sheet Builder (No fake empty lines; table closes right at last row; total sits right below)
     function buildFullA4PagesHtml({
       partyOrTitle,
       rightMetaHtml,
@@ -2558,9 +2546,6 @@
         <div id="invoice-printable-template" class="multi-page-a4-container">
           ${chunks.map((chunk, idx) => {
             const isLastPage = idx === totalPages - 1;
-            const missingRows = Math.max(0, ROWS_PER_A4_PAGE - chunk.length);
-            const fillerCells = Array.from({ length: colSpanCount }, () => '&nbsp;').map(c => `<td>${c}</td>`).join('');
-            const fillerRows = Array.from({ length: missingRows }, () => `<tr class="a4-page-spacer-row">${fillerCells}</tr>`).join('');
 
             return `
               <section class="a4-full-page">
@@ -2577,22 +2562,19 @@
                       </thead>
                       <tbody>
                         ${chunk.join('')}
-                        ${fillerRows}
                       </tbody>
                     </table>
                   </div>
                 </div>
-                <div>
-                  ${isLastPage ? `
-                    <div class="inv-total-strip">
-                      <span>${escapeHtml(totalLabel)}</span>
-                      <span>${totalValueHtml}</span>
-                    </div>
-                  ` : ''}
-                  <div class="a4-page-foot-meta">
-                    <span>لمسات التقنية • حضرموت - القطن - المرقدة</span>
-                    <span>صفحة ${idx + 1} من ${totalPages}</span>
+                ${isLastPage ? `
+                  <div class="inv-total-strip">
+                    <span>${escapeHtml(totalLabel)}</span>
+                    <span>${totalValueHtml}</span>
                   </div>
+                ` : ''}
+                <div class="a4-page-foot-meta">
+                  <span>لمسات التقنية • حضرموت - القطن - المرقدة</span>
+                  <span>صفحة ${idx + 1} من ${totalPages}</span>
                 </div>
               </section>
             `;
@@ -2601,7 +2583,6 @@
       `;
     }
 
-    // PDF Generation & Opening in Samsung Notes / Reader
     async function renderMultiPagePdfBlob(multiPageElement, fileName) {
       if (!window.html2canvas || !window.jspdf || !window.jspdf.jsPDF) {
         throw new Error('PDF libraries not loaded');
@@ -2616,15 +2597,15 @@
       const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
       const pdfWidth = pdf.internal.pageSize.getWidth();
       const pdfHeight = pdf.internal.pageSize.getHeight();
-      const margin = 6;
+      const margin = 8;
       const targetWidth = pdfWidth - margin * 2;
       const maxTargetHeight = pdfHeight - margin * 2;
 
       for (let i = 0; i < pages.length; i++) {
         const clonePage = pages[i].cloneNode(true);
         clonePage.style.width = '754px';
-        clonePage.style.minHeight = '1066px';
-        clonePage.style.height = '1066px';
+        clonePage.style.height = 'auto';
+        clonePage.style.minHeight = '0';
         sandbox.innerHTML = '';
         sandbox.appendChild(clonePage);
 
@@ -2759,7 +2740,6 @@
       document.getElementById('custom-modal').classList.remove('hidden');
     }
 
-    // Inventory CRUD
     function saveInventoryItem() {
       if (!currentSession || currentSession.role !== 'manager') return showToast('متاح لحساب المدير فقط');
       const name = document.getElementById('inv-name').value.trim();
@@ -3037,7 +3017,6 @@
       }
     }
 
-    // Customers CRUD
     function addCustomerQuick() {
       if (!currentSession || currentSession.role !== 'manager') return showToast('متاح لحساب المدير فقط');
       const name = document.getElementById('new-cust-name').value.trim();
@@ -3177,7 +3156,6 @@
       showToast('تم تسجيل السداد (له)');
     }
 
-    // Suppliers CRUD
     function addSupplierQuick() {
       if (!currentSession || currentSession.role !== 'manager') return showToast('متاح لحساب المدير فقط');
       const name = document.getElementById('new-sup-name').value.trim();
@@ -3989,43 +3967,5 @@
 
     initLineContainers();
   </script>
-  <!-- زر مؤقت لإضافة الموردين (احذفه بعد الاستخدام) -->
-<button onclick="addMySuppliers()" id="temp-add-btn" style="position:fixed; bottom:20px; left:20px; z-index:9999; background:red; color:white; padding:15px; border-radius:10px; font-weight:bold; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">اضغط هنا لإضافة الموردين</button>
-
-<script>
-function addMySuppliers() {
-    const newSuppliersData = [
-        { name: "هادي بخضر 2026", amount: 707.5, side: "credit" },
-        { name: "عبدالرحمن البوري 2026", amount: 1201.04, side: "credit" },
-        { name: "حمزة الطويل .. المستقبل", amount: 0, side: "debit" }
-    ];
-
-    newSuppliersData.forEach((sup, index) => {
-        const supId = 'sup_' + Date.now() + '_' + index;
-        state.suppliers.push({ id: supId, name: sup.name, phone: '' });
-
-        if (sup.amount > 0) {
-            state.transactions.push({
-                id: 'tx_' + Date.now() + '_' + index,
-                partyType: 'supplier',
-                partyId: supId,
-                partyName: sup.name,
-                side: sup.side,
-                amount: sup.amount,
-                currency: 'USD',
-                date: new Date().toISOString().split('T')[0],
-                note: 'رصيد افتتاحي',
-                items: []
-            });
-        }
-    });
-
-    saveState();
-    renderAll();
-    alert('تمت إضافة الموردين بنجاح! يمكنك الآن حذف زر الإضافة من كود GitHub.');
-    document.getElementById('temp-add-btn').style.display = 'none'; // إخفاء الزر بعد الضغط
-}
-</script>
-<!-- نهاية الزر المؤقت -->
 </body>
 </html>
