@@ -1849,8 +1849,8 @@
     const SUPABASE_KEY = 'sb_publishable_kga5065lgXNboRDc2-UJLg_L8p4zBnc';
     const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    let currentSession = null;
     let state = loadState();
+    let currentSession = null;
     let editingInventoryId = null;
     let editingInvoiceId = null;
     let currentNavKey = 'dashboard';
@@ -1927,76 +1927,1283 @@
       return `${y}-${m}-${day}`;
     }
 
-    const INITIAL_SEED_DATA = {"customers": [{"id": "cust_seed_001", "name": "مدير مدرسة الشعب / نفحون", "phone": "", "notes": ""}, {"id": "cust_seed_002", "name": "محطة 22 مايو", "phone": "", "notes": ""}, {"id": "cust_seed_003", "name": "مدير مدرسة اروى", "phone": "", "notes": ""}, {"id": "cust_seed_004", "name": "مدير مستشفى الحياة بالقطن", "phone": "", "notes": ""}, {"id": "cust_seed_005", "name": "مدير مدرسة ام المؤمنين", "phone": "", "notes": ""}, {"id": "cust_seed_006", "name": "بنك امجاد مكتب القطن", "phone": "", "notes": ""}, {"id": "cust_seed_007", "name": "عامر بن نهيد", "phone": "", "notes": ""}, {"id": "cust_seed_008", "name": "مدير مدرسة الوعي", "phone": "", "notes": ""}, {"id": "cust_seed_009", "name": "المعهد التقني الصناعي", "phone": "", "notes": ""}, {"id": "cust_seed_010", "name": "مدير مدرسة 26 سبتمبر", "phone": "", "notes": ""}, {"id": "cust_seed_011", "name": "مكتب الضرائب القطن", "phone": "", "notes": ""}, {"id": "cust_seed_012", "name": "مدير مدرسة السيدة عائشة سالم عواضي", "phone": "", "notes": ""}, {"id": "cust_seed_013", "name": "مدير ثانوية الخنساء", "phone": "", "notes": ""}, {"id": "cust_seed_014", "name": "مجمع رخية التعليمي", "phone": "", "notes": ""}, {"id": "cust_seed_015", "name": "علاء عبدالعزيز الجهوري", "phone": "", "notes": ""}, {"id": "cust_seed_016", "name": "جمعية الاقصى", "phone": "", "notes": ""}, {"id": "cust_seed_017", "name": "الكسارة بازهير", "phone": "", "notes": ""}, {"id": "cust_seed_018", "name": "بن نهيدة", "phone": "", "notes": ""}, {"id": "cust_seed_019", "name": "خالد بن شرمان", "phone": "", "notes": ""}, {"id": "cust_seed_020", "name": "الاحقاف للصرافة", "phone": "", "notes": ""}, {"id": "cust_seed_021", "name": "سالمين بن عبيدات", "phone": "", "notes": ""}, {"id": "cust_seed_022", "name": "ادارة مرور القطن", "phone": "", "notes": ""}, {"id": "cust_seed_023", "name": "مكتب باعفيف للسفريات", "phone": "", "notes": ""}, {"id": "cust_seed_024", "name": "البريكي", "phone": "", "notes": ""}, {"id": "cust_seed_025", "name": "مطعم بن حندرش", "phone": "", "notes": ""}, {"id": "cust_seed_026", "name": "المركز الصحي بصناء... رمزي القحوم", "phone": "", "notes": ""}, {"id": "cust_seed_027", "name": "بشير الحذيفي", "phone": "", "notes": ""}, {"id": "cust_seed_028", "name": "العمقي للصرافة فرع الوديعة", "phone": "", "notes": ""}, {"id": "cust_seed_029", "name": "شركة العمقي للصرافة فرع الخشعة 3", "phone": "", "notes": ""}, {"id": "cust_seed_030", "name": "بشير البليح", "phone": "", "notes": ""}, {"id": "cust_seed_031", "name": "مدير مدرسة خولة", "phone": "", "notes": ""}, {"id": "cust_seed_032", "name": "مركز فاطمة بابطين لغسيل الكلى", "phone": "", "notes": ""}, {"id": "cust_seed_033", "name": "اركان للحديد", "phone": "", "notes": ""}, {"id": "cust_seed_034", "name": "مدير مكتب المالية م/ رخية", "phone": "", "notes": ""}, {"id": "cust_seed_035", "name": "مدرسة الخنساء . هاني المنصوري", "phone": "", "notes": ""}, {"id": "cust_seed_036", "name": "مؤسسة الرحمة التنموية", "phone": "", "notes": ""}, {"id": "cust_seed_037", "name": "ثانوية سيف بن ذي يزن", "phone": "", "notes": ""}, {"id": "cust_seed_038", "name": "مدير عام مديرية القطن", "phone": "", "notes": ""}, {"id": "cust_seed_039", "name": "مدير مدرسة أبو بكر الصديق", "phone": "", "notes": ""}, {"id": "cust_seed_040", "name": "المؤسسة العامة للكهرباء فرع القطن", "phone": "", "notes": ""}, {"id": "cust_seed_041", "name": "محلات بن سحاق التجارية", "phone": "", "notes": ""}, {"id": "cust_seed_042", "name": "مدرسة الهمم", "phone": "", "notes": ""}, {"id": "cust_seed_043", "name": "علي مقشم", "phone": "", "notes": ""}, {"id": "cust_seed_044", "name": "محمد صالح العيد", "phone": "", "notes": ""}, {"id": "cust_seed_045", "name": "بادوؤد للصرافة", "phone": "", "notes": ""}, {"id": "cust_seed_046", "name": "بنك امجاد", "phone": "", "notes": ""}, {"id": "cust_seed_047", "name": "بنك امجاد فرع الوديعة", "phone": "", "notes": ""}, {"id": "cust_seed_048", "name": "بنك امجاد مقابل مقابل الكريمي", "phone": "", "notes": ""}, {"id": "cust_seed_049", "name": "مكتبة القصر", "phone": "", "notes": ""}, {"id": "cust_seed_050", "name": "مدير مدرسة 22 مايو", "phone": "", "notes": ""}, {"id": "cust_seed_051", "name": "مستشفى القطن العام", "phone": "", "notes": ""}, {"id": "cust_seed_052", "name": "مدير مدرسة صلاح الدين", "phone": "", "notes": ""}, {"id": "cust_seed_053", "name": "عبود بيزار", "phone": "", "notes": ""}, {"id": "cust_seed_054", "name": "العمقي للصرافة فرع الخشعة", "phone": "", "notes": ""}, {"id": "cust_seed_055", "name": "فيصل بن حيدرة", "phone": "", "notes": ""}, {"id": "cust_seed_056", "name": "احمد جمعان بن شملة", "phone": "", "notes": ""}, {"id": "cust_seed_057", "name": "سعيد أحمد بن سلم", "phone": "", "notes": ""}, {"id": "cust_seed_058", "name": "مؤسسة التنمية الصحية", "phone": "", "notes": ""}, {"id": "cust_seed_059", "name": "وكالة الجزيرة", "phone": "", "notes": ""}, {"id": "cust_seed_060", "name": "امجاد التنموية", "phone": "", "notes": ""}, {"id": "cust_seed_061", "name": "بن نهيد للتجارة والاستيراد", "phone": "", "notes": ""}, {"id": "cust_seed_062", "name": "البقلاني", "phone": "", "notes": ""}, {"id": "cust_seed_063", "name": "صبري بن غودل", "phone": "", "notes": ""}, {"id": "cust_seed_064", "name": "ادارة أمن عمد", "phone": "", "notes": ""}, {"id": "cust_seed_065", "name": "مركز السقولة الطبي", "phone": "", "notes": ""}, {"id": "cust_seed_066", "name": "شركة المشقاش للصرافة القطن فرع الجولة", "phone": "", "notes": ""}, {"id": "cust_seed_067", "name": "مخبز الوادي . القطن", "phone": "", "notes": ""}, {"id": "cust_seed_068", "name": "مدير مدرسة الصمود ببدره عيظه بو عيران", "phone": "", "notes": ""}, {"id": "cust_seed_069", "name": "عبدالوهاب الجرو", "phone": "", "notes": ""}, {"id": "cust_seed_070", "name": "ادارة التربية بالقطن", "phone": "", "notes": ""}, {"id": "cust_seed_071", "name": "الاحوال المدنية", "phone": "", "notes": ""}, {"id": "cust_seed_072", "name": "مدير مدرسة الابداع", "phone": "", "notes": ""}, {"id": "cust_seed_073", "name": "مدير مدرسة ابن رشد", "phone": "", "notes": ""}, {"id": "cust_seed_074", "name": "كلية الحقوق والعلوم الانسانية", "phone": "", "notes": ""}, {"id": "cust_seed_075", "name": "مدير مدرسة اليرموك", "phone": "", "notes": ""}, {"id": "cust_seed_076", "name": "مؤسسة البادية", "phone": "", "notes": ""}, {"id": "cust_seed_077", "name": "مدير مدرسة الهدى", "phone": "", "notes": ""}, {"id": "cust_seed_078", "name": "عبدالحكيم لرضي", "phone": "", "notes": ""}, {"id": "cust_seed_079", "name": "عزام بن سميدع استديو حضرموت", "phone": "", "notes": ""}, {"id": "cust_seed_080", "name": "المستشفى السعودي الميداني", "phone": "", "notes": ""}, {"id": "cust_seed_081", "name": "بادوؤد للصرافة فرع المركز الأول", "phone": "", "notes": ""}, {"id": "cust_seed_082", "name": "بادوؤد للصرافة فرع الجولة", "phone": "", "notes": ""}, {"id": "cust_seed_083", "name": "محلات باعطوة", "phone": "", "notes": ""}, {"id": "cust_seed_084", "name": "محكمة القطن", "phone": "", "notes": ""}, {"id": "cust_seed_085", "name": "السلطة المحلية م القطن", "phone": "", "notes": ""}, {"id": "cust_seed_086", "name": "بنك امجاد القطن .. مكتب القطن", "phone": "", "notes": ""}, {"id": "cust_seed_087", "name": "ربيع عوض بن نجار", "phone": "", "notes": ""}, {"id": "cust_seed_088", "name": "عادل القفيل", "phone": "", "notes": ""}, {"id": "cust_seed_089", "name": "مهدي بامؤمن", "phone": "", "notes": ""}, {"id": "cust_seed_090", "name": "مدير مدرسة مجمع رخية", "phone": "", "notes": ""}, {"id": "cust_seed_091", "name": "عبدالقادر البوري . كنوز لخدمات الكمبيوتر", "phone": "", "notes": ""}, {"id": "cust_seed_092", "name": "عبدالله باحيمد", "phone": "", "notes": ""}, {"id": "cust_seed_093", "name": "المؤسسة المحلية للمياة والصرف الصحي", "phone": "", "notes": ""}, {"id": "cust_seed_094", "name": "مؤسسة آيات", "phone": "", "notes": ""}, {"id": "cust_seed_095", "name": "بنك بن دول", "phone": "", "notes": ""}, {"id": "cust_seed_096", "name": "الاحقاف للصرافة فرع الخشعة", "phone": "", "notes": ""}, {"id": "cust_seed_097", "name": "مدير مدرسة 14 اكتوبر", "phone": "", "notes": ""}, {"id": "cust_seed_098", "name": "مدير مدرسة عثمان بن عفان", "phone": "", "notes": ""}, {"id": "cust_seed_099", "name": "روضة الأمل", "phone": "", "notes": ""}, {"id": "cust_seed_100", "name": "المستوصف الحديث .. محمد دهلوس", "phone": "", "notes": ""}, {"id": "cust_seed_101", "name": "قوات درع الوطن خالد العكيري", "phone": "", "notes": ""}, {"id": "cust_seed_102", "name": "مدير مدرسة باثواب . منوب", "phone": "", "notes": ""}, {"id": "cust_seed_103", "name": "المستوصف الحديث.. محمد دهلوس", "phone": "", "notes": ""}, {"id": "cust_seed_104", "name": "محلات صران للتجارة", "phone": "", "notes": ""}, {"id": "cust_seed_105", "name": "مدير مدرسه السيده خديجة", "phone": "", "notes": ""}, {"id": "cust_seed_106", "name": "مدير مدرسة العباس", "phone": "", "notes": ""}], "suppliers": [{"id": "sup_seed_001", "name": "هادي بخضر 2026", "phone": "", "notes": ""}, {"id": "sup_seed_002", "name": "عبدالرحمن البوري 2026", "phone": "", "notes": ""}, {"id": "sup_seed_003", "name": "حمزة الطبيل .. المستقبل", "phone": "", "notes": ""}], "transactions": [{"id": "tx_seed_cust_009", "partyType": "customer", "partyId": "cust_seed_009", "partyName": "المعهد التقني الصناعي", "date": "2026-11-28", "invoiceNo": "", "amount": 57200, "currency": "YER", "side": "debit", "stockMode": "none", "source": "opening_balance", "items": [], "note": "رصيد افتتاحي"}, {"id": "tx_seed_cust_019", "partyType": "customer", "partyId": "cust_seed_019", "partyName": "خالد بن شرمان", "date": "2026-11-28", "invoiceNo": "", "amount": 34700, "currency": "YER", "side": "debit", "stockMode": "none", "source": "opening_balance", "items": [], "note": "رصيد افتتاحي"}, {"id": "tx_seed_cust_022", "partyType": "customer", "partyId": "cust_seed_022", "partyName": "ادارة مرور القطن", "date": "2026-11-28", "invoiceNo": "", "amount": 5000, "currency": "YER", "side": "debit", "stockMode": "none", "source": "opening_balance", "items": [], "note": "رصيد افتتاحي"}, {"id": "tx_seed_cust_036", "partyType": "customer", "partyId": "cust_seed_036", "partyName": "مؤسسة الرحمة التنموية", "date": "2026-11-28", "invoiceNo": "", "amount": 32000, "currency": "YER", "side": "debit", "stockMode": "none", "source": "opening_balance", "items": [], "note": "رصيد افتتاحي"}, {"id": "tx_seed_cust_039", "partyType": "customer", "partyId": "cust_seed_039", "partyName": "مدير مدرسة أبو بكر الصديق", "date": "2026-11-28", "invoiceNo": "", "amount": 40000, "currency": "YER", "side": "debit", "stockMode": "none", "source": "opening_balance", "items": [], "note": "رصيد افتتاحي"}, {"id": "tx_seed_cust_042", "partyType": "customer", "partyId": "cust_seed_042", "partyName": "مدرسة الهمم", "date": "2026-11-28", "invoiceNo": "", "amount": 40400, "currency": "YER", "side": "debit", "stockMode": "none", "source": "opening_balance", "items": [], "note": "رصيد افتتاحي"}, {"id": "tx_seed_cust_044", "partyType": "customer", "partyId": "cust_seed_044", "partyName": "محمد صالح العيد", "date": "2026-11-28", "invoiceNo": "", "amount": 10000, "currency": "YER", "side": "debit", "stockMode": "none", "source": "opening_balance", "items": [], "note": "رصيد افتتاحي"}, {"id": "tx_seed_cust_050", "partyType": "customer", "partyId": "cust_seed_050", "partyName": "مدير مدرسة 22 مايو", "date": "2026-11-28", "invoiceNo": "", "amount": 62000, "currency": "YER", "side": "debit", "stockMode": "none", "source": "opening_balance", "items": [], "note": "رصيد افتتاحي"}, {"id": "tx_seed_cust_057", "partyType": "customer", "partyId": "cust_seed_057", "partyName": "سعيد أحمد بن سلم", "date": "2026-11-28", "invoiceNo": "", "amount": 8000, "currency": "YER", "side": "debit", "stockMode": "none", "source": "opening_balance", "items": [], "note": "رصيد افتتاحي"}, {"id": "tx_seed_cust_064", "partyType": "customer", "partyId": "cust_seed_064", "partyName": "ادارة أمن عمد", "date": "2026-11-28", "invoiceNo": "", "amount": 21500, "currency": "YER", "side": "debit", "stockMode": "none", "source": "opening_balance", "items": [], "note": "رصيد افتتاحي"}, {"id": "tx_seed_cust_065", "partyType": "customer", "partyId": "cust_seed_065", "partyName": "مركز السقولة الطبي", "date": "2026-11-28", "invoiceNo": "", "amount": 53500, "currency": "YER", "side": "debit", "stockMode": "none", "source": "opening_balance", "items": [], "note": "رصيد افتتاحي"}, {"id": "tx_seed_cust_066", "partyType": "customer", "partyId": "cust_seed_066", "partyName": "شركة المشقاش للصرافة القطن فرع الجولة", "date": "2026-11-28", "invoiceNo": "", "amount": 84000, "currency": "YER", "side": "debit", "stockMode": "none", "source": "opening_balance", "items": [], "note": "رصيد افتتاحي"}, {"id": "tx_seed_cust_069", "partyType": "customer", "partyId": "cust_seed_069", "partyName": "عبدالوهاب الجرو", "date": "2026-11-28", "invoiceNo": "", "amount": 35000, "currency": "YER", "side": "debit", "stockMode": "none", "source": "opening_balance", "items": [], "note": "رصيد افتتاحي"}, {"id": "tx_seed_cust_070", "partyType": "customer", "partyId": "cust_seed_070", "partyName": "ادارة التربية بالقطن", "date": "2026-11-28", "invoiceNo": "", "amount": 39000, "currency": "YER", "side": "credit", "stockMode": "none", "source": "opening_balance", "items": [], "note": "رصيد افتتاحي"}, {"id": "tx_seed_cust_071", "partyType": "customer", "partyId": "cust_seed_071", "partyName": "الاحوال المدنية", "date": "2026-11-28", "invoiceNo": "", "amount": 29600, "currency": "YER", "side": "debit", "stockMode": "none", "source": "opening_balance", "items": [], "note": "رصيد افتتاحي"}, {"id": "tx_seed_cust_072", "partyType": "customer", "partyId": "cust_seed_072", "partyName": "مدير مدرسة الابداع", "date": "2026-11-28", "invoiceNo": "", "amount": 46000, "currency": "YER", "side": "debit", "stockMode": "none", "source": "opening_balance", "items": [], "note": "رصيد افتتاحي"}, {"id": "tx_seed_cust_073", "partyType": "customer", "partyId": "cust_seed_073", "partyName": "مدير مدرسة ابن رشد", "date": "2026-11-28", "invoiceNo": "", "amount": 32000, "currency": "YER", "side": "debit", "stockMode": "none", "source": "opening_balance", "items": [], "note": "رصيد افتتاحي"}, {"id": "tx_seed_cust_074", "partyType": "customer", "partyId": "cust_seed_074", "partyName": "كلية الحقوق والعلوم الانسانية", "date": "2026-11-28", "invoiceNo": "", "amount": 49000, "currency": "YER", "side": "debit", "stockMode": "none", "source": "opening_balance", "items": [], "note": "رصيد افتتاحي"}, {"id": "tx_seed_cust_077", "partyType": "customer", "partyId": "cust_seed_077", "partyName": "مدير مدرسة الهدى", "date": "2026-11-28", "invoiceNo": "", "amount": 28500, "currency": "YER", "side": "debit", "stockMode": "none", "source": "opening_balance", "items": [], "note": "رصيد افتتاحي"}, {"id": "tx_seed_cust_081", "partyType": "customer", "partyId": "cust_seed_081", "partyName": "بادوؤد للصرافة فرع المركز الأول", "date": "2026-11-28", "invoiceNo": "", "amount": 29500, "currency": "YER", "side": "debit", "stockMode": "none", "source": "opening_balance", "items": [], "note": "رصيد افتتاحي"}, {"id": "tx_seed_cust_082", "partyType": "customer", "partyId": "cust_seed_082", "partyName": "بادوؤد للصرافة فرع الجولة", "date": "2026-11-28", "invoiceNo": "", "amount": 28000, "currency": "YER", "side": "debit", "stockMode": "none", "source": "opening_balance", "items": [], "note": "رصيد افتتاحي"}, {"id": "tx_seed_cust_085", "partyType": "customer", "partyId": "cust_seed_085", "partyName": "السلطة المحلية م القطن", "date": "2026-11-28", "invoiceNo": "", "amount": 9000, "currency": "YER", "side": "debit", "stockMode": "none", "source": "opening_balance", "items": [], "note": "رصيد افتتاحي"}, {"id": "tx_seed_cust_087", "partyType": "customer", "partyId": "cust_seed_087", "partyName": "ربيع عوض بن نجار", "date": "2026-11-28", "invoiceNo": "", "amount": 113900, "currency": "YER", "side": "debit", "stockMode": "none", "source": "opening_balance", "items": [], "note": "رصيد افتتاحي"}, {"id": "tx_seed_cust_088", "partyType": "customer", "partyId": "cust_seed_088", "partyName": "عادل القفيل", "date": "2026-11-28", "invoiceNo": "", "amount": 4000, "currency": "YER", "side": "debit", "stockMode": "none", "source": "opening_balance", "items": [], "note": "رصيد افتتاحي"}, {"id": "tx_seed_cust_091", "partyType": "customer", "partyId": "cust_seed_091", "partyName": "عبدالقادر البوري . كنوز لخدمات الكمبيوتر", "date": "2026-11-28", "invoiceNo": "", "amount": 13000, "currency": "YER", "side": "debit", "stockMode": "none", "source": "opening_balance", "items": [], "note": "رصيد افتتاحي"}, {"id": "tx_seed_cust_092", "partyType": "customer", "partyId": "cust_seed_092", "partyName": "عبدالله باحيمد", "date": "2026-11-28", "invoiceNo": "", "amount": 23000, "currency": "YER", "side": "debit", "stockMode": "none", "source": "opening_balance", "items": [], "note": "رصيد افتتاحي"}, {"id": "tx_seed_cust_093", "partyType": "customer", "partyId": "cust_seed_093", "partyName": "المؤسسة المحلية للمياة والصرف الصحي", "date": "2026-11-28", "invoiceNo": "", "amount": 38400, "currency": "YER", "side": "debit", "stockMode": "none", "source": "opening_balance", "items": [], "note": "رصيد افتتاحي"}, {"id": "tx_seed_cust_095", "partyType": "customer", "partyId": "cust_seed_095", "partyName": "بنك بن دول", "date": "2026-11-28", "invoiceNo": "", "amount": 7000, "currency": "YER", "side": "debit", "stockMode": "none", "source": "opening_balance", "items": [], "note": "رصيد افتتاحي"}, {"id": "tx_seed_cust_096", "partyType": "customer", "partyId": "cust_seed_096", "partyName": "الاحقاف للصرافة فرع الخشعة", "date": "2026-11-28", "invoiceNo": "", "amount": 35000, "currency": "YER", "side": "debit", "stockMode": "none", "source": "opening_balance", "items": [], "note": "رصيد افتتاحي"}, {"id": "tx_seed_cust_097", "partyType": "customer", "partyId": "cust_seed_097", "partyName": "مدير مدرسة 14 اكتوبر", "date": "2026-11-28", "invoiceNo": "", "amount": 15000, "currency": "YER", "side": "debit", "stockMode": "none", "source": "opening_balance", "items": [], "note": "رصيد افتتاحي"}, {"id": "tx_seed_cust_099", "partyType": "customer", "partyId": "cust_seed_099", "partyName": "روضة الأمل", "date": "2026-11-28", "invoiceNo": "", "amount": 139550, "currency": "YER", "side": "debit", "stockMode": "none", "source": "opening_balance", "items": [], "note": "رصيد افتتاحي"}, {"id": "tx_seed_cust_100", "partyType": "customer", "partyId": "cust_seed_100", "partyName": "المستوصف الحديث .. محمد دهلوس", "date": "2026-11-28", "invoiceNo": "", "amount": 26000, "currency": "YER", "side": "debit", "stockMode": "none", "source": "opening_balance", "items": [], "note": "رصيد افتتاحي"}, {"id": "tx_seed_cust_101", "partyType": "customer", "partyId": "cust_seed_101", "partyName": "قوات درع الوطن خالد العكيري", "date": "2026-11-28", "invoiceNo": "", "amount": 11000, "currency": "YER", "side": "debit", "stockMode": "none", "source": "opening_balance", "items": [], "note": "رصيد افتتاحي"}, {"id": "tx_seed_cust_102", "partyType": "customer", "partyId": "cust_seed_102", "partyName": "مدير مدرسة باثواب . منوب", "date": "2026-11-28", "invoiceNo": "", "amount": 83000, "currency": "YER", "side": "debit", "stockMode": "none", "source": "opening_balance", "items": [], "note": "رصيد افتتاحي"}, {"id": "tx_seed_cust_103", "partyType": "customer", "partyId": "cust_seed_103", "partyName": "المستوصف الحديث.. محمد دهلوس", "date": "2026-11-28", "invoiceNo": "", "amount": 16000, "currency": "YER", "side": "debit", "stockMode": "none", "source": "opening_balance", "items": [], "note": "رصيد افتتاحي"}, {"id": "tx_seed_cust_105", "partyType": "customer", "partyId": "cust_seed_105", "partyName": "مدير مدرسه السيده خديجة", "date": "2026-11-28", "invoiceNo": "", "amount": 10000, "currency": "YER", "side": "debit", "stockMode": "none", "source": "opening_balance", "items": [], "note": "رصيد افتتاحي"}, {"id": "tx_seed_cust_106", "partyType": "customer", "partyId": "cust_seed_106", "partyName": "مدير مدرسة العباس", "date": "2026-11-28", "invoiceNo": "", "amount": 49000, "currency": "YER", "side": "debit", "stockMode": "none", "source": "opening_balance", "items": [], "note": "رصيد افتتاحي"}, {"id": "tx_seed_sup_001", "partyType": "supplier", "partyId": "sup_seed_001", "partyName": "هادي بخضر 2026", "date": "2026-11-28", "invoiceNo": "", "amount": 707.5, "currency": "USD", "side": "credit", "stockMode": "none", "source": "opening_balance", "items": [], "note": "رصيد افتتاحي"}, {"id": "tx_seed_sup_002", "partyType": "supplier", "partyId": "sup_seed_002", "partyName": "عبدالرحمن البوري 2026", "date": "2026-11-28", "invoiceNo": "", "amount": 1201.04, "currency": "USD", "side": "credit", "stockMode": "none", "source": "opening_balance", "items": [], "note": "رصيد افتتاحي"}]};
-
-    function mergeInitialSeedData(targetState) {
-      if (!targetState || typeof targetState !== 'object') return false;
-      targetState.customers = Array.isArray(targetState.customers) ? targetState.customers : [];
-      targetState.suppliers = Array.isArray(targetState.suppliers) ? targetState.suppliers : [];
-      targetState.transactions = Array.isArray(targetState.transactions) ? targetState.transactions : [];
-
-      let changed = false;
-      const existingCustIds = new Set(targetState.customers.map(c => c.id));
-      const existingCustNames = new Set(targetState.customers.map(c => String(c.name || '').trim()));
-
-      INITIAL_SEED_DATA.customers.forEach(sc => {
-        if (!existingCustIds.has(sc.id) && !existingCustNames.has(sc.name.trim())) {
-          targetState.customers.push(Object.assign({}, sc));
-          existingCustIds.add(sc.id);
-          existingCustNames.add(sc.name.trim());
-          changed = true;
-        }
-      });
-
-      const existingSupIds = new Set(targetState.suppliers.map(s => s.id));
-      const existingSupNames = new Set(targetState.suppliers.map(s => String(s.name || '').trim()));
-
-      INITIAL_SEED_DATA.suppliers.forEach(ss => {
-        if (!existingSupIds.has(ss.id) && !existingSupNames.has(ss.name.trim())) {
-          targetState.suppliers.push(Object.assign({}, ss));
-          existingSupIds.add(ss.id);
-          existingSupNames.add(ss.name.trim());
-          changed = true;
-        }
-      });
-
-      const existingTxIds = new Set(targetState.transactions.map(t => t.id));
-      INITIAL_SEED_DATA.transactions.forEach(st => {
-        if (!existingTxIds.has(st.id)) {
-          targetState.transactions.push(Object.assign({}, st));
-          existingTxIds.add(st.id);
-          changed = true;
-        }
-      });
-
-      return changed;
-    }
+    const INITIAL_ACCOUNTS_SEED = {
+        "customers": [
+                {
+                        "id": "cust_init_001",
+                        "name": "مدير مدرسة الشعب / نفحون",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_002",
+                        "name": "محطة 22 مايو",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_003",
+                        "name": "مدير مدرسة اروى",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_004",
+                        "name": "مدير مستشفى الحياة بالقطن",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_005",
+                        "name": "مدير مدرسة ام المؤمنين",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_006",
+                        "name": "بنك امجاد مكتب القطن",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_007",
+                        "name": "عامر بن نهيد",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_008",
+                        "name": "مدير مدرسة الوعي",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_009",
+                        "name": "المعهد التقني الصناعي",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_010",
+                        "name": "مدير مدرسة 26 سبتمبر",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_011",
+                        "name": "مكتب الضرائب القطن",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_012",
+                        "name": "مدير مدرسة السيدة عائشة سالم عواضي",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_013",
+                        "name": "مدير ثانوية الخنساء",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_014",
+                        "name": "مجمع رخية التعليمي",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_015",
+                        "name": "علاء عبدالعزيز الجهوري",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_016",
+                        "name": "جمعية الاقصى",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_017",
+                        "name": "الكسارة بازهير",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_018",
+                        "name": "بن نهيدة",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_019",
+                        "name": "خالد بن شرمان",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_020",
+                        "name": "الاحقاف للصرافة",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_021",
+                        "name": "سالمين بن عبيدات",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_022",
+                        "name": "ادارة مرور القطن",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_023",
+                        "name": "مكتب باعفيف للسفريات",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_024",
+                        "name": "البريكي",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_025",
+                        "name": "مطعم بن حندرش",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_026",
+                        "name": "المركز الصحي بصناء... رمزي القحوم",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_027",
+                        "name": "بشير الحذيفي",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_028",
+                        "name": "العمقي للصرافة فرع الوديعة",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_029",
+                        "name": "شركة العمقي للصرافة فرع الخشعة 3",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_030",
+                        "name": "بشير البليح",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_031",
+                        "name": "مدير مدرسة خولة",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_032",
+                        "name": "مركز فاطمة بابطين لغسيل الكلى",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_033",
+                        "name": "اركان للحديد",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_034",
+                        "name": "مدير مكتب المالية م/ رخية",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_035",
+                        "name": "مدرسة الخنساء . هاني المنصوري",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_036",
+                        "name": "مؤسسة الرحمة التنموية",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_037",
+                        "name": "ثانوية سيف بن ذي يزن",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_038",
+                        "name": "مدير عام مديرية القطن",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_039",
+                        "name": "مدير مدرسة أبو بكر الصديق",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_040",
+                        "name": "المؤسسة العامة للكهرباء فرع القطن",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_041",
+                        "name": "محلات بن سحاق التجارية",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_042",
+                        "name": "مدرسة الهمم",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_043",
+                        "name": "علي مقشم",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_044",
+                        "name": "محمد صالح العيد",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_045",
+                        "name": "بادوؤد للصرافة",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_046",
+                        "name": "بنك امجاد",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_047",
+                        "name": "بنك امجاد فرع الوديعة",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_048",
+                        "name": "بنك امجاد مقابل مقابل الكريمي",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_049",
+                        "name": "مكتبة القصر",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_050",
+                        "name": "مدير مدرسة 22 مايو",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_051",
+                        "name": "مستشفى القطن العام",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_052",
+                        "name": "مدير مدرسة صلاح الدين",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_053",
+                        "name": "عبود بيزار",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_054",
+                        "name": "العمقي للصرافة فرع الخشعة",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_055",
+                        "name": "فيصل بن حيدرة",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_056",
+                        "name": "احمد جمعان بن شملة",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_057",
+                        "name": "سعيد أحمد بن سلم",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_058",
+                        "name": "مؤسسة التنمية الصحية",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_059",
+                        "name": "وكالة الجزيرة",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_060",
+                        "name": "امجاد التنموية",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_061",
+                        "name": "بن نهيد للتجارة والاستيراد",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_062",
+                        "name": "البقلاني",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_063",
+                        "name": "صبري بن غودل",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_064",
+                        "name": "ادارة أمن عمد",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_065",
+                        "name": "مركز السقولة الطبي",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_066",
+                        "name": "شركة المشقاش للصرافة القطن فرع الجولة",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_067",
+                        "name": "مخبز الوادي . القطن",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_068",
+                        "name": "مدير مدرسة الصمود ببدره عيظه بو عيران",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_069",
+                        "name": "عبدالوهاب الجرو",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_070",
+                        "name": "ادارة التربية بالقطن",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_071",
+                        "name": "الاحوال المدنية",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_072",
+                        "name": "مدير مدرسة الابداع",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_073",
+                        "name": "مدير مدرسة ابن رشد",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_074",
+                        "name": "كلية الحقوق والعلوم الانسانية",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_075",
+                        "name": "مدير مدرسة اليرموك",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_076",
+                        "name": "مؤسسة البادية",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_077",
+                        "name": "مدير مدرسة الهدى",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_078",
+                        "name": "عبدالحكيم لرضي",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_079",
+                        "name": "عزام بن سميدع استديو حضرموت",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_080",
+                        "name": "المستشفى السعودي الميداني",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_081",
+                        "name": "بادوؤد للصرافة فرع المركز الأول",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_082",
+                        "name": "بادوؤد للصرافة فرع الجولة",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_083",
+                        "name": "محلات باعطوة",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_084",
+                        "name": "محكمة القطن",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_085",
+                        "name": "السلطة المحلية م القطن",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_086",
+                        "name": "بنك امجاد القطن .. مكتب القطن",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_087",
+                        "name": "ربيع عوض بن نجار",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_088",
+                        "name": "عادل القفيل",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_089",
+                        "name": "مهدي بامؤمن",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_090",
+                        "name": "مدير مدرسة مجمع رخية",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_091",
+                        "name": "عبدالقادر البوري . كنوز لخدمات الكمبيوتر",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_092",
+                        "name": "عبدالله باحيمد",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_093",
+                        "name": "المؤسسة المحلية للمياة والصرف الصحي",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_094",
+                        "name": "مؤسسة آيات",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_095",
+                        "name": "بنك بن دول",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_096",
+                        "name": "الاحقاف للصرافة فرع الخشعة",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_097",
+                        "name": "مدير مدرسة 14 اكتوبر",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_098",
+                        "name": "مدير مدرسة عثمان بن عفان",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_099",
+                        "name": "روضة الأمل",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_100",
+                        "name": "المستوصف الحديث .. محمد دهلوس",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_101",
+                        "name": "قوات درع الوطن خالد العكيري",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_102",
+                        "name": "مدير مدرسة باثواب . منوب",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_103",
+                        "name": "المستوصف الحديث.. محمد دهلوس",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_104",
+                        "name": "محلات صران للتجارة",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_105",
+                        "name": "مدير مدرسه السيده خديجة",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "cust_init_106",
+                        "name": "مدير مدرسة العباس",
+                        "phone": "",
+                        "notes": ""
+                }
+        ],
+        "suppliers": [
+                {
+                        "id": "sup_init_001",
+                        "name": "هادي بخضر 2026",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "sup_init_002",
+                        "name": "عبدالرحمن البوري 2026",
+                        "phone": "",
+                        "notes": ""
+                },
+                {
+                        "id": "sup_init_003",
+                        "name": "حمزة الطبيل .. المستقبل",
+                        "phone": "",
+                        "notes": ""
+                }
+        ],
+        "transactions": [
+                {
+                        "id": "tx_cust_init_009",
+                        "partyType": "customer",
+                        "partyId": "cust_init_009",
+                        "partyName": "المعهد التقني الصناعي",
+                        "date": "2026-11-28",
+                        "invoiceNo": "",
+                        "amount": 57200,
+                        "currency": "YER",
+                        "side": "debit",
+                        "stockMode": "none",
+                        "source": "opening_balance",
+                        "items": [],
+                        "note": "رصيد افتتاحي"
+                },
+                {
+                        "id": "tx_cust_init_019",
+                        "partyType": "customer",
+                        "partyId": "cust_init_019",
+                        "partyName": "خالد بن شرمان",
+                        "date": "2026-11-28",
+                        "invoiceNo": "",
+                        "amount": 34700,
+                        "currency": "YER",
+                        "side": "debit",
+                        "stockMode": "none",
+                        "source": "opening_balance",
+                        "items": [],
+                        "note": "رصيد افتتاحي"
+                },
+                {
+                        "id": "tx_cust_init_022",
+                        "partyType": "customer",
+                        "partyId": "cust_init_022",
+                        "partyName": "ادارة مرور القطن",
+                        "date": "2026-11-28",
+                        "invoiceNo": "",
+                        "amount": 5000,
+                        "currency": "YER",
+                        "side": "debit",
+                        "stockMode": "none",
+                        "source": "opening_balance",
+                        "items": [],
+                        "note": "رصيد افتتاحي"
+                },
+                {
+                        "id": "tx_cust_init_036",
+                        "partyType": "customer",
+                        "partyId": "cust_init_036",
+                        "partyName": "مؤسسة الرحمة التنموية",
+                        "date": "2026-11-28",
+                        "invoiceNo": "",
+                        "amount": 32000,
+                        "currency": "YER",
+                        "side": "debit",
+                        "stockMode": "none",
+                        "source": "opening_balance",
+                        "items": [],
+                        "note": "رصيد افتتاحي"
+                },
+                {
+                        "id": "tx_cust_init_039",
+                        "partyType": "customer",
+                        "partyId": "cust_init_039",
+                        "partyName": "مدير مدرسة أبو بكر الصديق",
+                        "date": "2026-11-28",
+                        "invoiceNo": "",
+                        "amount": 40000,
+                        "currency": "YER",
+                        "side": "debit",
+                        "stockMode": "none",
+                        "source": "opening_balance",
+                        "items": [],
+                        "note": "رصيد افتتاحي"
+                },
+                {
+                        "id": "tx_cust_init_042",
+                        "partyType": "customer",
+                        "partyId": "cust_init_042",
+                        "partyName": "مدرسة الهمم",
+                        "date": "2026-11-28",
+                        "invoiceNo": "",
+                        "amount": 40400,
+                        "currency": "YER",
+                        "side": "debit",
+                        "stockMode": "none",
+                        "source": "opening_balance",
+                        "items": [],
+                        "note": "رصيد افتتاحي"
+                },
+                {
+                        "id": "tx_cust_init_044",
+                        "partyType": "customer",
+                        "partyId": "cust_init_044",
+                        "partyName": "محمد صالح العيد",
+                        "date": "2026-11-28",
+                        "invoiceNo": "",
+                        "amount": 10000,
+                        "currency": "YER",
+                        "side": "debit",
+                        "stockMode": "none",
+                        "source": "opening_balance",
+                        "items": [],
+                        "note": "رصيد افتتاحي"
+                },
+                {
+                        "id": "tx_cust_init_050",
+                        "partyType": "customer",
+                        "partyId": "cust_init_050",
+                        "partyName": "مدير مدرسة 22 مايو",
+                        "date": "2026-11-28",
+                        "invoiceNo": "",
+                        "amount": 62000,
+                        "currency": "YER",
+                        "side": "debit",
+                        "stockMode": "none",
+                        "source": "opening_balance",
+                        "items": [],
+                        "note": "رصيد افتتاحي"
+                },
+                {
+                        "id": "tx_cust_init_057",
+                        "partyType": "customer",
+                        "partyId": "cust_init_057",
+                        "partyName": "سعيد أحمد بن سلم",
+                        "date": "2026-11-28",
+                        "invoiceNo": "",
+                        "amount": 8000,
+                        "currency": "YER",
+                        "side": "debit",
+                        "stockMode": "none",
+                        "source": "opening_balance",
+                        "items": [],
+                        "note": "رصيد افتتاحي"
+                },
+                {
+                        "id": "tx_cust_init_064",
+                        "partyType": "customer",
+                        "partyId": "cust_init_064",
+                        "partyName": "ادارة أمن عمد",
+                        "date": "2026-11-28",
+                        "invoiceNo": "",
+                        "amount": 21500,
+                        "currency": "YER",
+                        "side": "debit",
+                        "stockMode": "none",
+                        "source": "opening_balance",
+                        "items": [],
+                        "note": "رصيد افتتاحي"
+                },
+                {
+                        "id": "tx_cust_init_065",
+                        "partyType": "customer",
+                        "partyId": "cust_init_065",
+                        "partyName": "مركز السقولة الطبي",
+                        "date": "2026-11-28",
+                        "invoiceNo": "",
+                        "amount": 53500,
+                        "currency": "YER",
+                        "side": "debit",
+                        "stockMode": "none",
+                        "source": "opening_balance",
+                        "items": [],
+                        "note": "رصيد افتتاحي"
+                },
+                {
+                        "id": "tx_cust_init_066",
+                        "partyType": "customer",
+                        "partyId": "cust_init_066",
+                        "partyName": "شركة المشقاش للصرافة القطن فرع الجولة",
+                        "date": "2026-11-28",
+                        "invoiceNo": "",
+                        "amount": 84000,
+                        "currency": "YER",
+                        "side": "debit",
+                        "stockMode": "none",
+                        "source": "opening_balance",
+                        "items": [],
+                        "note": "رصيد افتتاحي"
+                },
+                {
+                        "id": "tx_cust_init_069",
+                        "partyType": "customer",
+                        "partyId": "cust_init_069",
+                        "partyName": "عبدالوهاب الجرو",
+                        "date": "2026-11-28",
+                        "invoiceNo": "",
+                        "amount": 35000,
+                        "currency": "YER",
+                        "side": "debit",
+                        "stockMode": "none",
+                        "source": "opening_balance",
+                        "items": [],
+                        "note": "رصيد افتتاحي"
+                },
+                {
+                        "id": "tx_cust_init_070",
+                        "partyType": "customer",
+                        "partyId": "cust_init_070",
+                        "partyName": "ادارة التربية بالقطن",
+                        "date": "2026-11-28",
+                        "invoiceNo": "",
+                        "amount": 39000,
+                        "currency": "YER",
+                        "side": "credit",
+                        "stockMode": "none",
+                        "source": "opening_balance",
+                        "items": [],
+                        "note": "رصيد افتتاحي"
+                },
+                {
+                        "id": "tx_cust_init_071",
+                        "partyType": "customer",
+                        "partyId": "cust_init_071",
+                        "partyName": "الاحوال المدنية",
+                        "date": "2026-11-28",
+                        "invoiceNo": "",
+                        "amount": 29600,
+                        "currency": "YER",
+                        "side": "debit",
+                        "stockMode": "none",
+                        "source": "opening_balance",
+                        "items": [],
+                        "note": "رصيد افتتاحي"
+                },
+                {
+                        "id": "tx_cust_init_072",
+                        "partyType": "customer",
+                        "partyId": "cust_init_072",
+                        "partyName": "مدير مدرسة الابداع",
+                        "date": "2026-11-28",
+                        "invoiceNo": "",
+                        "amount": 46000,
+                        "currency": "YER",
+                        "side": "debit",
+                        "stockMode": "none",
+                        "source": "opening_balance",
+                        "items": [],
+                        "note": "رصيد افتتاحي"
+                },
+                {
+                        "id": "tx_cust_init_073",
+                        "partyType": "customer",
+                        "partyId": "cust_init_073",
+                        "partyName": "مدير مدرسة ابن رشد",
+                        "date": "2026-11-28",
+                        "invoiceNo": "",
+                        "amount": 32000,
+                        "currency": "YER",
+                        "side": "debit",
+                        "stockMode": "none",
+                        "source": "opening_balance",
+                        "items": [],
+                        "note": "رصيد افتتاحي"
+                },
+                {
+                        "id": "tx_cust_init_074",
+                        "partyType": "customer",
+                        "partyId": "cust_init_074",
+                        "partyName": "كلية الحقوق والعلوم الانسانية",
+                        "date": "2026-11-28",
+                        "invoiceNo": "",
+                        "amount": 49000,
+                        "currency": "YER",
+                        "side": "debit",
+                        "stockMode": "none",
+                        "source": "opening_balance",
+                        "items": [],
+                        "note": "رصيد افتتاحي"
+                },
+                {
+                        "id": "tx_cust_init_077",
+                        "partyType": "customer",
+                        "partyId": "cust_init_077",
+                        "partyName": "مدير مدرسة الهدى",
+                        "date": "2026-11-28",
+                        "invoiceNo": "",
+                        "amount": 28500,
+                        "currency": "YER",
+                        "side": "debit",
+                        "stockMode": "none",
+                        "source": "opening_balance",
+                        "items": [],
+                        "note": "رصيد افتتاحي"
+                },
+                {
+                        "id": "tx_cust_init_081",
+                        "partyType": "customer",
+                        "partyId": "cust_init_081",
+                        "partyName": "بادوؤد للصرافة فرع المركز الأول",
+                        "date": "2026-11-28",
+                        "invoiceNo": "",
+                        "amount": 29500,
+                        "currency": "YER",
+                        "side": "debit",
+                        "stockMode": "none",
+                        "source": "opening_balance",
+                        "items": [],
+                        "note": "رصيد افتتاحي"
+                },
+                {
+                        "id": "tx_cust_init_082",
+                        "partyType": "customer",
+                        "partyId": "cust_init_082",
+                        "partyName": "بادوؤد للصرافة فرع الجولة",
+                        "date": "2026-11-28",
+                        "invoiceNo": "",
+                        "amount": 28000,
+                        "currency": "YER",
+                        "side": "debit",
+                        "stockMode": "none",
+                        "source": "opening_balance",
+                        "items": [],
+                        "note": "رصيد افتتاحي"
+                },
+                {
+                        "id": "tx_cust_init_085",
+                        "partyType": "customer",
+                        "partyId": "cust_init_085",
+                        "partyName": "السلطة المحلية م القطن",
+                        "date": "2026-11-28",
+                        "invoiceNo": "",
+                        "amount": 9000,
+                        "currency": "YER",
+                        "side": "debit",
+                        "stockMode": "none",
+                        "source": "opening_balance",
+                        "items": [],
+                        "note": "رصيد افتتاحي"
+                },
+                {
+                        "id": "tx_cust_init_087",
+                        "partyType": "customer",
+                        "partyId": "cust_init_087",
+                        "partyName": "ربيع عوض بن نجار",
+                        "date": "2026-11-28",
+                        "invoiceNo": "",
+                        "amount": 113900,
+                        "currency": "YER",
+                        "side": "debit",
+                        "stockMode": "none",
+                        "source": "opening_balance",
+                        "items": [],
+                        "note": "رصيد افتتاحي"
+                },
+                {
+                        "id": "tx_cust_init_088",
+                        "partyType": "customer",
+                        "partyId": "cust_init_088",
+                        "partyName": "عادل القفيل",
+                        "date": "2026-11-28",
+                        "invoiceNo": "",
+                        "amount": 4000,
+                        "currency": "YER",
+                        "side": "debit",
+                        "stockMode": "none",
+                        "source": "opening_balance",
+                        "items": [],
+                        "note": "رصيد افتتاحي"
+                },
+                {
+                        "id": "tx_cust_init_091",
+                        "partyType": "customer",
+                        "partyId": "cust_init_091",
+                        "partyName": "عبدالقادر البوري . كنوز لخدمات الكمبيوتر",
+                        "date": "2026-11-28",
+                        "invoiceNo": "",
+                        "amount": 13000,
+                        "currency": "YER",
+                        "side": "debit",
+                        "stockMode": "none",
+                        "source": "opening_balance",
+                        "items": [],
+                        "note": "رصيد افتتاحي"
+                },
+                {
+                        "id": "tx_cust_init_092",
+                        "partyType": "customer",
+                        "partyId": "cust_init_092",
+                        "partyName": "عبدالله باحيمد",
+                        "date": "2026-11-28",
+                        "invoiceNo": "",
+                        "amount": 23000,
+                        "currency": "YER",
+                        "side": "debit",
+                        "stockMode": "none",
+                        "source": "opening_balance",
+                        "items": [],
+                        "note": "رصيد افتتاحي"
+                },
+                {
+                        "id": "tx_cust_init_093",
+                        "partyType": "customer",
+                        "partyId": "cust_init_093",
+                        "partyName": "المؤسسة المحلية للمياة والصرف الصحي",
+                        "date": "2026-11-28",
+                        "invoiceNo": "",
+                        "amount": 38400,
+                        "currency": "YER",
+                        "side": "debit",
+                        "stockMode": "none",
+                        "source": "opening_balance",
+                        "items": [],
+                        "note": "رصيد افتتاحي"
+                },
+                {
+                        "id": "tx_cust_init_095",
+                        "partyType": "customer",
+                        "partyId": "cust_init_095",
+                        "partyName": "بنك بن دول",
+                        "date": "2026-11-28",
+                        "invoiceNo": "",
+                        "amount": 7000,
+                        "currency": "YER",
+                        "side": "debit",
+                        "stockMode": "none",
+                        "source": "opening_balance",
+                        "items": [],
+                        "note": "رصيد افتتاحي"
+                },
+                {
+                        "id": "tx_cust_init_096",
+                        "partyType": "customer",
+                        "partyId": "cust_init_096",
+                        "partyName": "الاحقاف للصرافة فرع الخشعة",
+                        "date": "2026-11-28",
+                        "invoiceNo": "",
+                        "amount": 35000,
+                        "currency": "YER",
+                        "side": "debit",
+                        "stockMode": "none",
+                        "source": "opening_balance",
+                        "items": [],
+                        "note": "رصيد افتتاحي"
+                },
+                {
+                        "id": "tx_cust_init_097",
+                        "partyType": "customer",
+                        "partyId": "cust_init_097",
+                        "partyName": "مدير مدرسة 14 اكتوبر",
+                        "date": "2026-11-28",
+                        "invoiceNo": "",
+                        "amount": 15000,
+                        "currency": "YER",
+                        "side": "debit",
+                        "stockMode": "none",
+                        "source": "opening_balance",
+                        "items": [],
+                        "note": "رصيد افتتاحي"
+                },
+                {
+                        "id": "tx_cust_init_099",
+                        "partyType": "customer",
+                        "partyId": "cust_init_099",
+                        "partyName": "روضة الأمل",
+                        "date": "2026-11-28",
+                        "invoiceNo": "",
+                        "amount": 139550,
+                        "currency": "YER",
+                        "side": "debit",
+                        "stockMode": "none",
+                        "source": "opening_balance",
+                        "items": [],
+                        "note": "رصيد افتتاحي"
+                },
+                {
+                        "id": "tx_cust_init_100",
+                        "partyType": "customer",
+                        "partyId": "cust_init_100",
+                        "partyName": "المستوصف الحديث .. محمد دهلوس",
+                        "date": "2026-11-28",
+                        "invoiceNo": "",
+                        "amount": 26000,
+                        "currency": "YER",
+                        "side": "debit",
+                        "stockMode": "none",
+                        "source": "opening_balance",
+                        "items": [],
+                        "note": "رصيد افتتاحي"
+                },
+                {
+                        "id": "tx_cust_init_101",
+                        "partyType": "customer",
+                        "partyId": "cust_init_101",
+                        "partyName": "قوات درع الوطن خالد العكيري",
+                        "date": "2026-11-28",
+                        "invoiceNo": "",
+                        "amount": 11000,
+                        "currency": "YER",
+                        "side": "debit",
+                        "stockMode": "none",
+                        "source": "opening_balance",
+                        "items": [],
+                        "note": "رصيد افتتاحي"
+                },
+                {
+                        "id": "tx_cust_init_102",
+                        "partyType": "customer",
+                        "partyId": "cust_init_102",
+                        "partyName": "مدير مدرسة باثواب . منوب",
+                        "date": "2026-11-28",
+                        "invoiceNo": "",
+                        "amount": 83000,
+                        "currency": "YER",
+                        "side": "debit",
+                        "stockMode": "none",
+                        "source": "opening_balance",
+                        "items": [],
+                        "note": "رصيد افتتاحي"
+                },
+                {
+                        "id": "tx_cust_init_103",
+                        "partyType": "customer",
+                        "partyId": "cust_init_103",
+                        "partyName": "المستوصف الحديث.. محمد دهلوس",
+                        "date": "2026-11-28",
+                        "invoiceNo": "",
+                        "amount": 16000,
+                        "currency": "YER",
+                        "side": "debit",
+                        "stockMode": "none",
+                        "source": "opening_balance",
+                        "items": [],
+                        "note": "رصيد افتتاحي"
+                },
+                {
+                        "id": "tx_cust_init_105",
+                        "partyType": "customer",
+                        "partyId": "cust_init_105",
+                        "partyName": "مدير مدرسه السيده خديجة",
+                        "date": "2026-11-28",
+                        "invoiceNo": "",
+                        "amount": 10000,
+                        "currency": "YER",
+                        "side": "debit",
+                        "stockMode": "none",
+                        "source": "opening_balance",
+                        "items": [],
+                        "note": "رصيد افتتاحي"
+                },
+                {
+                        "id": "tx_cust_init_106",
+                        "partyType": "customer",
+                        "partyId": "cust_init_106",
+                        "partyName": "مدير مدرسة العباس",
+                        "date": "2026-11-28",
+                        "invoiceNo": "",
+                        "amount": 49000,
+                        "currency": "YER",
+                        "side": "debit",
+                        "stockMode": "none",
+                        "source": "opening_balance",
+                        "items": [],
+                        "note": "رصيد افتتاحي"
+                },
+                {
+                        "id": "tx_sup_init_001",
+                        "partyType": "supplier",
+                        "partyId": "sup_init_001",
+                        "partyName": "هادي بخضر 2026",
+                        "date": "2026-11-28",
+                        "invoiceNo": "",
+                        "amount": 707.5,
+                        "currency": "USD",
+                        "side": "credit",
+                        "stockMode": "none",
+                        "source": "opening_balance",
+                        "items": [],
+                        "note": "رصيد افتتاحي"
+                },
+                {
+                        "id": "tx_sup_init_002",
+                        "partyType": "supplier",
+                        "partyId": "sup_init_002",
+                        "partyName": "عبدالرحمن البوري 2026",
+                        "date": "2026-11-28",
+                        "invoiceNo": "",
+                        "amount": 1201.04,
+                        "currency": "USD",
+                        "side": "credit",
+                        "stockMode": "none",
+                        "source": "opening_balance",
+                        "items": [],
+                        "note": "رصيد افتتاحي"
+                }
+        ]
+};
 
     function defaultState() {
-      const base = {
+      return {
         inventory: [],
-        suppliers: [],
-        customers: [],
-        transactions: [],
+        suppliers: INITIAL_ACCOUNTS_SEED.suppliers.map(s => Object.assign({}, s)),
+        customers: INITIAL_ACCOUNTS_SEED.customers.map(c => Object.assign({}, c)),
+        transactions: INITIAL_ACCOUNTS_SEED.transactions.map(t => Object.assign({}, t, { items: [] })),
         invoices: []
       };
-      mergeInitialSeedData(base);
-      return base;
+    }
+
+    function hydrateEmptyAccountsIfNeeded(obj) {
+      const base = defaultState();
+      const merged = Object.assign(base, obj || {});
+      const hasAnyCust = Array.isArray(merged.customers) && merged.customers.length > 0;
+      const hasAnySup = Array.isArray(merged.suppliers) && merged.suppliers.length > 0;
+      const hasAnyTx = Array.isArray(merged.transactions) && merged.transactions.length > 0;
+      if (!hasAnyCust && !hasAnySup && !hasAnyTx) {
+        merged.customers = base.customers;
+        merged.suppliers = base.suppliers;
+        merged.transactions = base.transactions;
+      }
+      return merged;
     }
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return defaultState();
-        const parsed = Object.assign({
-          inventory: [],
-          suppliers: [],
-          customers: [],
-          transactions: [],
-          invoices: []
-        }, JSON.parse(raw));
-        mergeInitialSeedData(parsed);
-        return parsed;
+        return hydrateEmptyAccountsIfNeeded(JSON.parse(raw));
       } catch {
         return defaultState();
       }
@@ -2029,7 +3236,6 @@
 
       let authData = null;
       let matchedRole = null;
-      let lastAuthError = null;
 
       try {
         for (const acc of accounts) {
@@ -2037,36 +3243,20 @@
             email: acc.email,
             password: p
           });
-          if (error) {
-            lastAuthError = error;
-            continue;
-          }
-          if (data && data.user) {
+          if (!error && data && data.user) {
             authData = data;
-            matchedRole = acc.fallbackRole;
-            try {
-              const { data: roleData } = await supabaseClient
-                .from('user_roles')
-                .select('role')
-                .eq('user_id', data.user.id)
-                .maybeSingle();
-              if (roleData && roleData.role) {
-                matchedRole = roleData.role;
-              }
-            } catch (_) {
-              // الاعتماد على الدور الافتراضي عند تعذر قراءة جدول الصلاحيات
-            }
+            const { data: roleData } = await supabaseClient
+              .from('user_roles')
+              .select('role')
+              .eq('user_id', data.user.id)
+              .single();
+            matchedRole = roleData ? roleData.role : acc.fallbackRole;
             break;
           }
         }
 
         if (!authData) {
-          const msg = lastAuthError && lastAuthError.message ? lastAuthError.message : '';
-          if (msg.toLowerCase().includes('fetch') || msg.toLowerCase().includes('network')) {
-            err.textContent = 'تعذر الاتصال بالخادم، تأكد من اتصال الإنترنت.';
-          } else {
-            err.textContent = 'كلمة المرور غير صحيحة.';
-          }
+          err.textContent = 'كلمة المرور غير صحيحة.';
           return;
         }
 
@@ -2076,37 +3266,10 @@
           label: matchedRole === 'manager' ? 'المدير' : 'الموظف'
         };
 
-        let cloudData = null;
-        try {
-          const res = await supabaseClient
-            .from('lamasat_data')
-            .select('data')
-            .eq('id', 1)
-            .maybeSingle();
-          if (res && res.data) {
-            cloudData = res.data;
-          }
-        } catch (_) {
-          // المتابعة بالبيانات المحلية في حال تعذر قراءة السحابة
-        }
-
+        const { data: cloudData } = await supabaseClient.from('lamasat_data').select('data').eq('id', 1).single();
         if (cloudData && cloudData.data) {
-          state = Object.assign({
-            inventory: [],
-            suppliers: [],
-            customers: [],
-            transactions: [],
-            invoices: []
-          }, cloudData.data);
-          const seedAdded = mergeInitialSeedData(state);
+          state = hydrateEmptyAccountsIfNeeded(cloudData.data);
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          if (seedAdded) {
-            supabaseClient.from('lamasat_data').upsert({ id: 1, data: state }).then(() => {}).catch(() => {});
-          }
-        } else {
-          mergeInitialSeedData(state);
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          supabaseClient.from('lamasat_data').upsert({ id: 1, data: state }).then(() => {}).catch(() => {});
         }
 
         err.textContent = '';
@@ -2118,18 +3281,16 @@
         applyRolePermissions();
         navigateTo('dashboard');
 
-        try {
-          supabaseClient.channel('lamasat_sync')
-            .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'lamasat_data' }, payload => {
-              if (payload.new && payload.new.data) {
-                state = Object.assign(defaultState(), payload.new.data);
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-                renderAll();
-              }
-            }).subscribe();
-        } catch (_) {}
-      } catch (e) {
-        err.textContent = 'حدث خطأ في الاتصال: ' + (e && e.message ? e.message : 'يرجى المحاولة مرة أخرى.');
+        supabaseClient.channel('lamasat_sync')
+          .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'lamasat_data' }, payload => {
+            if (payload.new.data) {
+              state = Object.assign(defaultState(), payload.new.data);
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+              renderAll();
+            }
+          }).subscribe();
+      } catch {
+        err.textContent = 'حدث خطأ في الاتصال، يرجى المحاولة مرة أخرى.';
       }
     }
 
@@ -2243,6 +3404,7 @@
         .replace(/"/g, '&quot;');
     }
 
+    // Autocomplete Suggestions Engine
     function getAllKnownItems() {
       const map = new Map();
       state.inventory.forEach(i => {
@@ -2359,6 +3521,7 @@
       dd.classList.remove('hidden');
     }
 
+    // Global Search Across System
     function clearGlobalSearch() {
       document.getElementById('global-search-input').value = '';
       document.getElementById('global-search-results').classList.add('hidden');
@@ -2474,6 +3637,7 @@
       }
     }
 
+    // Item -> Accounts & Transactions Lookup
     function getItemAccountsSummary(itemQuery) {
       const q = String(itemQuery || '').trim().toLowerCase();
       if (!q) return null;
@@ -2630,6 +3794,7 @@
       document.getElementById('custom-modal').classList.remove('hidden');
     }
 
+    // Full A4 Multi-Page Builder
     function buildFullA4PagesHtml({
       partyOrTitle,
       rightMetaHtml,
@@ -2698,6 +3863,7 @@
       `;
     }
 
+    // PDF Generation & Opening in Samsung Notes / Reader
     async function renderMultiPagePdfBlob(multiPageElement, fileName) {
       if (!window.html2canvas || !window.jspdf || !window.jspdf.jsPDF) {
         throw new Error('PDF libraries not loaded');
@@ -2745,7 +3911,7 @@
       }
 
       sandbox.innerHTML = '';
-      const safeFileName = (fileName || 'document.pdf').replace(/[\/:*?"<>|]+/g, '_');
+      const safeFileName = (fileName || 'document.pdf').replace(/[\\/:*?"<>|]+/g, '_');
       const blob = pdf.output('blob');
       const file = new File([blob], safeFileName, { type: 'application/pdf' });
       return { blob, file, safeFileName };
@@ -2855,6 +4021,7 @@
       document.getElementById('custom-modal').classList.remove('hidden');
     }
 
+    // Inventory CRUD
     function saveInventoryItem() {
       if (!currentSession || currentSession.role !== 'manager') return showToast('متاح لحساب المدير فقط');
       const name = document.getElementById('inv-name').value.trim();
@@ -3132,6 +4299,7 @@
       }
     }
 
+    // Customers CRUD
     function addCustomerQuick() {
       if (!currentSession || currentSession.role !== 'manager') return showToast('متاح لحساب المدير فقط');
       const name = document.getElementById('new-cust-name').value.trim();
@@ -3271,6 +4439,7 @@
       showToast('تم تسجيل السداد (له)');
     }
 
+    // Suppliers CRUD
     function addSupplierQuick() {
       if (!currentSession || currentSession.role !== 'manager') return showToast('متاح لحساب المدير فقط');
       const name = document.getElementById('new-sup-name').value.trim();
