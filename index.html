@@ -2030,6 +2030,7 @@
 
       let authData = null;
       let matchedRole = null;
+      let lastAuthError = null;
 
       try {
         for (const acc of accounts) {
@@ -2037,20 +2038,36 @@
             email: acc.email,
             password: p
           });
-          if (!error && data && data.user) {
+          if (error) {
+            lastAuthError = error;
+            continue;
+          }
+          if (data && data.user) {
             authData = data;
-            const { data: roleData } = await supabaseClient
-              .from('user_roles')
-              .select('role')
-              .eq('user_id', data.user.id)
-              .single();
-            matchedRole = roleData ? roleData.role : acc.fallbackRole;
+            matchedRole = acc.fallbackRole;
+            try {
+              const { data: roleData } = await supabaseClient
+                .from('user_roles')
+                .select('role')
+                .eq('user_id', data.user.id)
+                .maybeSingle();
+              if (roleData && roleData.role) {
+                matchedRole = roleData.role;
+              }
+            } catch (_) {
+              // الاعتماد على الدور الافتراضي عند تعذر قراءة جدول الصلاحيات
+            }
             break;
           }
         }
 
         if (!authData) {
-          err.textContent = 'كلمة المرور غير صحيحة.';
+          const msg = lastAuthError && lastAuthError.message ? lastAuthError.message : '';
+          if (msg.toLowerCase().includes('fetch') || msg.toLowerCase().includes('network')) {
+            err.textContent = 'تعذر الاتصال بالخادم، تأكد من اتصال الإنترنت.';
+          } else {
+            err.textContent = 'كلمة المرور غير صحيحة.';
+          }
           return;
         }
 
@@ -2060,7 +2077,20 @@
           label: matchedRole === 'manager' ? 'المدير' : 'الموظف'
         };
 
-        const { data: cloudData } = await supabaseClient.from('lamasat_data').select('data').eq('id', 1).single();
+        let cloudData = null;
+        try {
+          const res = await supabaseClient
+            .from('lamasat_data')
+            .select('data')
+            .eq('id', 1)
+            .maybeSingle();
+          if (res && res.data) {
+            cloudData = res.data;
+          }
+        } catch (_) {
+          // المتابعة بالبيانات المحلية في حال تعذر قراءة السحابة
+        }
+
         if (cloudData && cloudData.data) {
           state = Object.assign({
             inventory: [],
@@ -2072,12 +2102,12 @@
           const seedAdded = mergeInitialSeedData(state);
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           if (seedAdded) {
-            await supabaseClient.from('lamasat_data').upsert({ id: 1, data: state });
+            supabaseClient.from('lamasat_data').upsert({ id: 1, data: state }).then(() => {}).catch(() => {});
           }
         } else {
           mergeInitialSeedData(state);
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          await supabaseClient.from('lamasat_data').upsert({ id: 1, data: state });
+          supabaseClient.from('lamasat_data').upsert({ id: 1, data: state }).then(() => {}).catch(() => {});
         }
 
         err.textContent = '';
@@ -2089,16 +2119,18 @@
         applyRolePermissions();
         navigateTo('dashboard');
 
-        supabaseClient.channel('lamasat_sync')
-          .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'lamasat_data' }, payload => {
-            if (payload.new.data) {
-              state = Object.assign(defaultState(), payload.new.data);
-              localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-              renderAll();
-            }
-          }).subscribe();
-      } catch {
-        err.textContent = 'حدث خطأ في الاتصال، يرجى المحاولة مرة أخرى.';
+        try {
+          supabaseClient.channel('lamasat_sync')
+            .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'lamasat_data' }, payload => {
+              if (payload.new && payload.new.data) {
+                state = Object.assign(defaultState(), payload.new.data);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                renderAll();
+              }
+            }).subscribe();
+        } catch (_) {}
+      } catch (e) {
+        err.textContent = 'حدث خطأ في الاتصال: ' + (e && e.message ? e.message : 'يرجى المحاولة مرة أخرى.');
       }
     }
 
@@ -4060,4 +4092,4 @@
     initLineContainers();
   </script>
 </body>
-            </html>
+  </html>
