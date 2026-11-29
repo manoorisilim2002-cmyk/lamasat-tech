@@ -26,6 +26,12 @@
       --muted: #475569;
       --line: #dbeafe;
       --danger: #b91c1c;
+      --amt-green: #15803d;
+      --amt-green-bg: #f0fdf4;
+      --amt-green-border: #86efac;
+      --amt-red: #dc2626;
+      --amt-red-bg: #fef2f2;
+      --amt-red-border: #fca5a5;
     }
 
     * {
@@ -88,14 +94,14 @@
     .top-brand-header {
       position: relative;
       background: linear-gradient(180deg, #ffffff 0%, #f2f7ff 100%);
-      padding: 12px 14px 18px;
+      padding: 11px 14px 17px;
       overflow: hidden;
       border-bottom: 1px solid #e2e8f0;
       flex-shrink: 0;
     }
 
     #login-screen .top-brand-header {
-      padding: 9px 12px 14px;
+      padding: 8px 12px 13px;
     }
 
     .header-wave-svg {
@@ -103,7 +109,7 @@
       bottom: -1px;
       left: 0;
       width: 100%;
-      height: 32px;
+      height: 30px;
       pointer-events: none;
       z-index: 0;
     }
@@ -118,10 +124,10 @@
     }
 
     .lt-emblem {
-      width: 50px;
-      height: 50px;
+      width: 46px;
+      height: 46px;
       flex-shrink: 0;
-      border-radius: 15px;
+      border-radius: 14px;
       background: linear-gradient(145deg, #ffffff, #e8f0fe);
       border: 2.5px solid var(--gold);
       box-shadow: 0 6px 16px rgba(13, 71, 161, 0.18), inset 0 1px 2px #ffffff;
@@ -130,15 +136,15 @@
       justify-content: center;
       font-weight: 900;
       font-style: italic;
-      font-size: 21px;
+      font-size: 19px;
       color: var(--blue-royal);
       letter-spacing: -1px;
     }
 
     #login-screen .lt-emblem {
-      width: 44px;
-      height: 44px;
-      font-size: 18px;
+      width: 42px;
+      height: 42px;
+      font-size: 17px;
     }
 
     .brand-center-stack {
@@ -149,14 +155,14 @@
 
     .brand-main-title {
       margin: 0;
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 900;
       line-height: 1.15;
       color: var(--blue-dark);
     }
 
     #login-screen .brand-main-title {
-      font-size: 19px;
+      font-size: 18.5px;
     }
 
     .brand-main-title .gold-part {
@@ -164,8 +170,8 @@
     }
 
     .brand-system-sub {
-      margin: 1px 0 4px;
-      font-size: 11.5px;
+      margin: 1px 0 3px;
+      font-size: 11px;
       font-weight: 800;
       color: var(--blue-royal);
     }
@@ -174,17 +180,18 @@
       display: inline-block;
       background: linear-gradient(135deg, var(--blue-royal), var(--blue-dark));
       color: #fef08a;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 700;
-      padding: 2px 9px;
+      padding: 2px 8px;
       border-radius: 999px;
       border: 1px solid rgba(251, 192, 45, 0.65);
       box-shadow: 0 3px 8px rgba(5, 28, 66, 0.2);
+      line-height: 1.3;
     }
 
     .hamburger-btn {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       flex-shrink: 0;
       border-radius: 13px;
       border: 1.5px solid rgba(251, 192, 45, 0.7);
@@ -197,7 +204,6 @@
       box-shadow: 0 6px 14px rgba(13, 71, 161, 0.28);
     }
 
-    /* Autocomplete dropdown */
     .ac-wrapper {
       position: relative;
       flex: 1;
@@ -248,7 +254,6 @@
       white-space: nowrap;
     }
 
-    /* Global Search Bar */
     .global-search-box {
       margin: 8px 12px 2px;
       position: relative;
@@ -319,16 +324,16 @@
       background: #f8fbff;
     }
 
-    .stats-strip-3 {
+    .stats-strip-4 {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
       padding: 8px 12px 6px;
     }
 
     .mini-stat-card {
       border-radius: 16px;
-      padding: 9px 6px;
+      padding: 9px 8px;
       text-align: center;
       border: 1px solid rgba(255, 255, 255, 0.9);
       box-shadow:
@@ -352,6 +357,11 @@
       border-bottom: 3px solid #eab308;
     }
 
+    .mini-stat-card.s-obligations {
+      background: linear-gradient(180deg, #fef2f2 0%, #fee2e2 100%);
+      border-bottom: 3px solid #dc2626;
+    }
+
     .mini-stat-card.s-balance {
       background: linear-gradient(180deg, #f5f3ff 0%, #ede9fe 100%);
       border-bottom: 3px solid #7c3aed;
@@ -367,7 +377,7 @@
     }
 
     .mini-stat-title {
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 900;
       color: var(--blue-dark);
       line-height: 1.25;
@@ -378,20 +388,54 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
+      gap: 3px;
     }
 
     .stat-curr-line {
       font-size: 11px;
       font-weight: 900;
       color: var(--blue-dark);
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.85);
       border: 1px solid rgba(13, 71, 161, 0.12);
       border-radius: 7px;
-      padding: 1px 6px;
+      padding: 2px 6px;
       line-height: 1.3;
       width: 100%;
       text-align: center;
+    }
+
+    .stat-curr-line.amt-green {
+      color: var(--amt-green) !important;
+      background: var(--amt-green-bg);
+      border-color: var(--amt-green-border);
+    }
+
+    .stat-curr-line.amt-red {
+      color: var(--amt-red) !important;
+      background: var(--amt-red-bg);
+      border-color: var(--amt-red-border);
+    }
+
+    .amt-badge-green {
+      color: var(--amt-green) !important;
+      background: var(--amt-green-bg);
+      border: 1px solid var(--amt-green-border);
+      padding: 2px 7px;
+      border-radius: 7px;
+      font-weight: 900;
+      font-size: 11px;
+      display: inline-block;
+    }
+
+    .amt-badge-red {
+      color: var(--amt-red) !important;
+      background: var(--amt-red-bg);
+      border: 1px solid var(--amt-red-border);
+      padding: 2px 7px;
+      border-radius: 7px;
+      font-weight: 900;
+      font-size: 11px;
+      display: inline-block;
     }
 
     .low-stock-red-alert {
@@ -413,30 +457,30 @@
     .main-modules-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      padding: 10px 12px;
+      gap: 8px;
+      padding: 8px 12px;
     }
 
     .glossy-3d-card {
       position: relative;
       border: none;
-      border-radius: 20px;
-      padding: 12px 11px;
+      border-radius: 16px;
+      padding: 8px 9px;
       text-align: right;
       color: #ffffff;
       cursor: pointer;
       overflow: hidden;
       background: linear-gradient(145deg, #2196f3 0%, #0d47a1 52%, #051c42 100%);
       box-shadow:
-        0 11px 20px rgba(5, 28, 66, 0.26),
-        0 4px 0 #041533,
-        inset 0 2px 3px rgba(255, 255, 255, 0.45),
-        inset 0 -4px 8px rgba(4, 21, 51, 0.45);
-      transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.15s ease, filter 0.15s ease;
+        0 8px 15px rgba(5, 28, 66, 0.24),
+        0 3px 0 #041533,
+        inset 0 2px 2px rgba(255, 255, 255, 0.42),
+        inset 0 -3px 6px rgba(4, 21, 51, 0.42);
+      transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.15s ease;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 102px;
+      min-height: 76px;
     }
 
     .glossy-3d-card::before {
@@ -445,10 +489,10 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 46%;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.03) 100%);
+      height: 44%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.02) 100%);
       pointer-events: none;
-      border-radius: 20px 20px 50% 50% / 20px 20px 16px 16px;
+      border-radius: 16px 16px 50% 50% / 16px 16px 12px 12px;
     }
 
     .glossy-3d-card::after {
@@ -456,16 +500,16 @@
       position: absolute;
       bottom: -14px;
       left: -14px;
-      width: 52px;
-      height: 34px;
+      width: 44px;
+      height: 28px;
       background: linear-gradient(135deg, var(--gold-bright), var(--gold));
       transform: rotate(24deg);
-      box-shadow: 0 -2px 10px rgba(251, 192, 45, 0.55);
+      box-shadow: 0 -2px 8px rgba(251, 192, 45, 0.5);
       pointer-events: none;
     }
 
     .glossy-3d-card:active {
-      transform: translateY(3px);
+      transform: translateY(2px);
     }
 
     .card-top-row {
@@ -473,35 +517,40 @@
       z-index: 2;
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 7px;
     }
 
     .card-3d-icon-box {
-      width: 42px;
-      height: 42px;
+      width: 32px;
+      height: 32px;
       flex-shrink: 0;
-      border-radius: 13px;
+      border-radius: 10px;
       background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.3);
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
+    .card-3d-icon-box svg {
+      width: 20px;
+      height: 20px;
+    }
+
     .card-main-label {
-      font-size: 15.5px;
+      font-size: 13.5px;
       font-weight: 900;
       color: #ffffff;
-      line-height: 1.2;
+      line-height: 1.15;
       text-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
     }
 
     .card-sub-desc {
-      font-size: 10.5px;
+      font-size: 9.5px;
       font-weight: 600;
       color: #e0f2fe;
-      margin-top: 2px;
-      line-height: 1.25;
+      margin-top: 1.5px;
+      line-height: 1.2;
     }
 
     .card-bottom-row {
@@ -510,21 +559,21 @@
       display: flex;
       justify-content: flex-start;
       align-items: center;
-      margin-top: 8px;
+      margin-top: 4px;
     }
 
     .gold-arrow-circle {
-      width: 24px;
-      height: 24px;
+      width: 20px;
+      height: 20px;
       border-radius: 999px;
       background: linear-gradient(145deg, var(--gold-bright), var(--gold-dark));
       color: var(--blue-dark);
       font-weight: 900;
-      font-size: 13px;
+      font-size: 11px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
     }
 
     .lower-widgets-grid {
@@ -644,6 +693,8 @@
       font-weight: 800;
       color: var(--muted);
       flex-shrink: 0;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .luxury-address-banner {
@@ -653,8 +704,8 @@
       color: #fef08a;
       border: 1.5px solid var(--gold);
       border-radius: 14px;
-      padding: 7px 10px;
-      font-size: 12px;
+      padding: 6px 10px;
+      font-size: 11.5px;
       font-weight: 900;
       box-shadow: 0 6px 16px rgba(5, 28, 66, 0.22);
       letter-spacing: 0.2px;
@@ -749,11 +800,17 @@
       cursor: pointer;
     }
 
+    .act-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
     .act-btn.primary { background: var(--blue-royal); color: #ffffff; }
     .act-btn.gold { background: var(--gold); color: var(--blue-dark); }
     .act-btn.share { background: linear-gradient(135deg, #0284c7, #0369a1); color: #ffffff; }
     .act-btn.danger { background: var(--danger); color: #ffffff; }
     .act-btn.warn { background: #d97706; color: #ffffff; }
+    .act-btn.undo { background: #334155; color: #ffffff; }
     .act-btn.ghost { background: #e2e8f0; color: var(--ink); }
     .act-btn.sm { padding: 4px 8px; font-size: 11px; }
 
@@ -782,13 +839,50 @@
       white-space: nowrap;
     }
 
+    .stmt-inv-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: auto;
+    }
+
+    .stmt-inv-table th,
+    .stmt-inv-table td {
+      text-align: center !important;
+      vertical-align: middle !important;
+      padding: 6px 6px;
+    }
+
+    .stmt-inv-table .col-date {
+      white-space: nowrap !important;
+      width: 1%;
+    }
+
+    .stmt-inv-table .col-inv-no {
+      width: 1%;
+      white-space: nowrap;
+      padding-left: 5px !important;
+      padding-right: 5px !important;
+      font-size: 10.5px;
+    }
+
+    .stmt-inv-table .col-desc {
+      width: auto;
+      word-break: break-word;
+    }
+
+    .stmt-inv-table .col-amt,
+    .stmt-inv-table .col-bal {
+      white-space: nowrap;
+      width: 1%;
+    }
+
     .luxury-login-box {
       flex: 1;
-      padding: 8px 14px;
+      padding: 7px 13px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 7px;
+      gap: 6px;
       overflow: hidden;
     }
 
@@ -800,15 +894,17 @@
 
     .showcase-mini-card {
       background: #ffffff;
-      border: 1.5px solid rgba(251, 192, 45, 0.8);
+      border: 1.5px solid rgba(251, 192, 45, 0.85);
       border-radius: 13px;
       overflow: hidden;
-      box-shadow: 0 5px 12px rgba(13, 71, 161, 0.12);
+      box-shadow: 0 5px 12px rgba(13, 71, 161, 0.14);
+      display: flex;
+      flex-direction: column;
     }
 
     .showcase-mini-card img {
       width: 100%;
-      height: 58px;
+      height: 76px;
       object-fit: cover;
       display: block;
     }
@@ -820,19 +916,23 @@
       text-align: center;
       color: var(--blue-dark);
       background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);
-      line-height: 1.2;
+      line-height: 1.25;
+      min-height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .hero-slogan-luxury {
       text-align: center;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 900;
       color: var(--blue-dark);
       background: linear-gradient(90deg, rgba(251, 192, 45, 0.18), rgba(13, 71, 161, 0.1), rgba(251, 192, 45, 0.18));
       border-top: 2px solid var(--gold);
       border-bottom: 2px solid var(--gold);
       border-radius: 12px;
-      padding: 5px 8px;
+      padding: 4px 8px;
       line-height: 1.3;
     }
 
@@ -840,18 +940,18 @@
       background: #ffffff;
       border: 1.5px solid #bfdbfe;
       border-radius: 16px;
-      padding: 10px 12px;
+      padding: 9px 11px;
       box-shadow: 0 8px 20px rgba(13, 71, 161, 0.1);
     }
 
     .fixed-user-pill {
-      padding: 8px 11px;
+      padding: 7px 11px;
       border: 1.5px solid #dbeafe;
       border-radius: 11px;
       background: #eff6ff;
       color: var(--blue-dark);
       font-weight: 900;
-      font-size: 12.5px;
+      font-size: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -861,8 +961,8 @@
       background: linear-gradient(135deg, #eff6ff 0%, #fffbeb 100%);
       border: 1px dashed var(--gold-dark);
       border-radius: 12px;
-      padding: 5px 10px;
-      font-size: 10.5px;
+      padding: 4px 10px;
+      font-size: 10px;
       font-weight: 800;
       color: var(--blue-dark);
       text-align: center;
@@ -872,13 +972,9 @@
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 2px;
-      font-size: 11px;
-      font-weight: 900;
-      color: var(--blue-royal);
+      gap: 3px;
     }
 
-    /* Official Letterhead */
     .official-letterhead-box {
       display: flex;
       justify-content: space-between;
@@ -887,7 +983,7 @@
       direction: rtl;
       background: #ffffff;
       border-bottom: 2px solid #cbd5e1;
-      padding: 10px 12px;
+      padding: 9px 12px;
       width: 100%;
       box-sizing: border-box;
       flex-shrink: 0;
@@ -900,11 +996,10 @@
     .olh-subtitle { font-size: 10.5px; font-weight: 800; color: #334155; margin: 0 0 2px 0; }
     .olh-services { font-size: 9px; font-weight: 700; color: #475569; margin: 0 0 4px 0; }
     .olh-info { font-size: 9px; font-weight: 800; color: #0f172a; margin: 1px 0; }
-    .olh-logo-img { width: 56px; height: 56px; object-fit: contain; display: block; margin: 0 auto 3px; }
+    .olh-logo-img { width: 52px; height: 52px; object-fit: contain; display: block; margin: 0 auto 3px; }
     .olh-center-ar { font-size: 12px; font-weight: 900; color: #1e3a8a; line-height: 1.2; }
     .olh-center-en { font-size: 8.5px; font-weight: 800; color: #475569; letter-spacing: 0.4px; line-height: 1.2; }
 
-    /* Full A4 Sheet Container & Multi-Page Flow */
     .multi-page-a4-container {
       display: flex;
       flex-direction: column;
@@ -914,26 +1009,21 @@
 
     .a4-full-page {
       background: #ffffff;
-      border: 2.5px solid var(--blue-royal);
-      border-radius: 14px;
+      border: 2px solid var(--blue-royal);
+      border-radius: 12px;
       overflow: hidden;
       color: var(--ink);
       width: 100%;
-      min-height: 277mm;
+      height: auto;
+      min-height: 0;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       box-sizing: border-box;
     }
 
     .a4-page-top {
       display: flex;
       flex-direction: column;
-      flex: 1;
-    }
-
-    .inv-sheet-header {
-      display: none !important;
     }
 
     .inv-sheet-meta-row {
@@ -941,69 +1031,66 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 10px;
-      padding: 10px 14px;
+      padding: 8px 14px;
       background: #f8fbff;
       border-bottom: 1.5px solid #dbeafe;
       flex-shrink: 0;
     }
 
     .inv-client-plain {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 900;
       color: var(--blue-dark);
     }
 
     .inv-no-side {
       text-align: left;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       color: var(--blue-royal);
     }
 
     .a4-table-body-wrap {
-      padding: 10px 12px;
-      flex: 1;
+      padding: 8px 10px 4px;
       display: flex;
       flex-direction: column;
     }
 
     .a4-table-body-wrap table {
-      height: 100%;
-      font-size: 12px;
+      height: auto;
+      font-size: 11.5px;
     }
 
     .a4-table-body-wrap th,
     .a4-table-body-wrap td {
-      padding: 8px 8px;
-    }
-
-    .a4-page-spacer-row td {
-      background: #ffffff;
-      color: transparent;
-      border-color: #f1f5f9;
+      padding: 6px 6px;
     }
 
     .inv-total-strip {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 11px 14px;
+      margin: 6px 12px 8px;
+      padding: 9px 14px;
+      border-radius: 9px;
       background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 100%);
-      border-top: 2.5px solid var(--gold);
+      border: 1.5px solid var(--gold);
       font-weight: 900;
       color: var(--blue-dark);
-      font-size: 13.5px;
+      font-size: 13px;
       flex-shrink: 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
 
     .a4-page-foot-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 6px 14px;
+      padding: 5px 14px;
       background: #f8fbff;
       border-top: 1px solid #dbeafe;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 800;
       color: var(--muted);
       flex-shrink: 0;
@@ -1033,7 +1120,7 @@
       border-radius: 20px;
       border-top: 5px solid var(--gold);
       width: 100%;
-      max-width: 520px;
+      max-width: 560px;
       max-height: 90vh;
       overflow-y: auto;
       padding: 15px;
@@ -1113,23 +1200,23 @@
       }
 
       body.printing-statement .multi-page-a4-container {
-        gap: 0 !important;
+        gap: 8mm !important;
       }
 
       body.printing-statement .a4-full-page {
         width: 100% !important;
-        min-height: 278mm !important;
-        height: 278mm !important;
-        border: 2px solid #0d47a1 !important;
-        border-radius: 8px !important;
+        height: auto !important;
+        min-height: 0 !important;
+        border: 1.5px solid #0d47a1 !important;
+        border-radius: 6px !important;
         box-shadow: none !important;
-        page-break-after: always !important;
-        break-after: page !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
       }
 
-      body.printing-statement .a4-full-page:last-child {
-        page-break-after: auto !important;
-        break-after: auto !important;
+      body.printing-statement .a4-full-page:not(:last-child) {
+        page-break-after: always !important;
+        break-after: page !important;
       }
 
       body.printing-statement .table-scroll {
@@ -1140,7 +1227,7 @@
 </head>
 <body>
 
-  <!-- Login Gate Screen (Fixed Username: لمسات التقنية) -->
+  <!-- Login Gate Screen -->
   <div id="login-screen" class="phone-frame-shell">
     <div class="top-brand-header">
       <div class="header-content">
@@ -1148,7 +1235,7 @@
         <div class="brand-center-stack">
           <h1 class="brand-main-title">لمسات <span class="gold-part">التقنية</span></h1>
           <div class="brand-system-sub">نظام الإدارة المتكامل</div>
-          <div class="brand-pill-tag">صيانة الطابعات والتصوير وعدادات الفلوس والأحبار</div>
+          <div class="brand-pill-tag">صيانة الطابعات وآلات التصوير وعدادات الفلوس وتوفير قطع الغيار وبيع جميع انواع والأحبار</div>
         </div>
         <div class="lt-emblem" style="font-size:14px;font-style:normal;">★</div>
       </div>
@@ -1161,19 +1248,19 @@
     <div class="luxury-login-box">
       <div class="showcase-4-grid">
         <div class="showcase-mini-card">
-          <img src="https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?auto=format&fit=crop&w=420&q=80" alt="صيانة طابعات Epson و HP" onerror="this.style.display='none'" />
-          <div class="showcase-mini-label">صيانة الطابعات (Epson &amp; HP)</div>
+          <img src="https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?auto=format&fit=crop&w=500&q=85" alt="صيانة الطابعات" onerror="this.style.display='none'" />
+          <div class="showcase-mini-label">صيانة الطابعات</div>
         </div>
         <div class="showcase-mini-card">
-          <img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=420&q=80" alt="صيانة آلات تصوير المستندات شارب" onerror="this.style.display='none'" />
-          <div class="showcase-mini-label">صيانة آلات تصوير المستندات (Sharp)</div>
+          <img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=500&q=85" alt="صيانة آلات تصوير المستندات" onerror="this.style.display='none'" />
+          <div class="showcase-mini-label">صيانة آلات تصوير المستندات</div>
         </div>
         <div class="showcase-mini-card">
-          <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=420&q=80" alt="بيع الأحبار وقطع غيار الطابعات وآلات التصوير" onerror="this.style.display='none'" />
-          <div class="showcase-mini-label">بيع الأحبار وقطع غيار الطابعات والتصوير</div>
+          <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=500&q=85" alt="بيع الأحبار وقطع غيار الطابعات وآلات التصوير" onerror="this.style.display='none'" />
+          <div class="showcase-mini-label">بيع الأحبار وقطع غيار الطابعات وآلات التصوير</div>
         </div>
         <div class="showcase-mini-card">
-          <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=420&q=80" alt="صيانة عدادات الفلوس وقطع غيارها" onerror="this.style.display='none'" />
+          <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=500&q=85" alt="صيانة عدادات الفلوس وقطع غيارها" onerror="this.style.display='none'" />
           <div class="showcase-mini-label">صيانة عدادات الفلوس وقطع غيارها</div>
         </div>
       </div>
@@ -1181,14 +1268,14 @@
       <div class="hero-slogan-luxury">خبرة تُنجز العمل • وثقة تُبنى مع كل عميل</div>
 
       <div class="login-card-panel">
-        <div style="text-align:center;font-weight:900;color:var(--blue-dark);font-size:14px;margin-bottom:7px;">تسجيل الدخول إلى النظام</div>
-        <div style="display:flex;flex-direction:column;gap:7px;">
+        <div style="text-align:center;font-weight:900;color:var(--blue-dark);font-size:13.5px;margin-bottom:6px;">تسجيل الدخول إلى النظام</div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
           <div class="fixed-user-pill">
-  <span>لمسات التقنية</span>
-</div>
-          <input type="password" id="login-pass" placeholder="أدخل كلمة المرور" onkeydown="if(event.key==='Enter') handleLogin()" style="padding:8px 11px;border:1.5px solid #cbd5e1;border-radius:11px;font-family:inherit;font-size:12.5px;" />
-          <button type="button" class="act-btn primary" style="padding:9px;font-size:13.5px;border:2px solid var(--gold);" onclick="handleLogin()">دخول إلى النظام</button>
-          <div id="login-error" style="color:var(--danger);font-size:11.5px;font-weight:800;text-align:center;min-height:15px;"></div>
+            <span>لمسات التقنية</span>
+          </div>
+          <input type="password" id="login-pass" placeholder="أدخل كلمة المرور" onkeydown="if(event.key==='Enter') handleLogin()" style="padding:7px 10px;border:1.5px solid #cbd5e1;border-radius:11px;font-family:inherit;font-size:12px;" />
+          <button type="button" class="act-btn primary" style="padding:8px;font-size:13px;border:2px solid var(--gold);" onclick="handleLogin()">دخول إلى النظام</button>
+          <div id="login-error" style="color:var(--danger);font-size:11px;font-weight:800;text-align:center;min-height:14px;"></div>
         </div>
       </div>
 
@@ -1202,19 +1289,21 @@
   <div id="app-shell" class="phone-frame-shell hidden">
     <header class="top-brand-header">
       <div class="header-content">
-        <div class="lt-emblem" onclick="navigateTo('dashboard')" style="cursor:pointer;">LT</div>
-        <div class="brand-center-stack">
-          <h1 class="brand-main-title">لمسات <span class="gold-part">التقنية</span></h1>
-          <div class="brand-system-sub">نظام الإدارة المتكامل</div>
-          <div class="brand-pill-tag">صيانة الطابعات والتصوير وعدادات الفلوس والأحبار</div>
-        </div>
         <button type="button" class="hamburger-btn" aria-label="فتح القائمة الجانبية" onclick="openDrawer()">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
             <line x1="3" y1="6" x2="21" y2="6" />
             <line x1="3" y1="12" x2="21" y2="12" />
             <line x1="3" y1="18" x2="21" y2="18" />
           </svg>
         </button>
+
+        <div class="brand-center-stack">
+          <h1 class="brand-main-title">لمسات <span class="gold-part">التقنية</span></h1>
+          <div class="brand-system-sub">نظام الإدارة المتكامل</div>
+          <div class="brand-pill-tag">صيانة الطابعات وآلات التصوير وعدادات الفلوس وتوفير قطع الغيار وبيع جميع انواع والأحبار</div>
+        </div>
+
+        <div class="lt-emblem" onclick="navigateTo('dashboard')" style="cursor:pointer;">LT</div>
       </div>
       <svg class="header-wave-svg" viewBox="0 0 460 32" preserveAspectRatio="none">
         <path d="M0,16 Q130,32 270,14 T460,18 L460,32 L0,32 Z" fill="#fbc02d" opacity="0.45" />
@@ -1222,18 +1311,21 @@
       </svg>
     </header>
 
-    <!-- Global Search Bar -->
+    <!-- Global Search + Undo Bar -->
     <section class="global-search-box" aria-label="بحث شامل">
-      <div class="global-search-input-wrap">
-        <span>🔍</span>
-        <input type="text" id="global-search-input" placeholder="بحث شامل: عميل، مورد، صنف، فاتورة، عملية..." oninput="renderGlobalSearch()" onfocus="renderGlobalSearch()" />
-        <button type="button" id="clear-global-search-btn" class="act-btn ghost sm hidden" onclick="clearGlobalSearch()">✕</button>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <div class="global-search-input-wrap" style="flex:1;">
+          <span>🔍</span>
+          <input type="text" id="global-search-input" placeholder="بحث شامل: عميل، مورد، صنف، فاتورة، عملية..." oninput="renderGlobalSearch()" onfocus="renderGlobalSearch()" />
+          <button type="button" id="clear-global-search-btn" class="act-btn ghost sm hidden" onclick="clearGlobalSearch()">✕</button>
+        </div>
+        <button type="button" id="undo-action-btn" class="act-btn undo sm" onclick="undoLastChange()" disabled title="التراجع عن آخر إضافة أو تعديل أو حذف">↩ رجوع للخلف</button>
       </div>
       <div id="global-search-results" class="global-search-results hidden"></div>
     </section>
 
-    <!-- 3 Top Stat Cards -->
-    <section class="stats-strip-3" aria-label="بطاقات الإحصائيات">
+    <!-- 4 Top Stat Cards -->
+    <section class="stats-strip-4" aria-label="بطاقات الإحصائيات">
       <div class="mini-stat-card s-customers" onclick="navigateTo('customers')">
         <div class="mini-stat-icon">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="#2563eb"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
@@ -1248,6 +1340,14 @@
         </div>
         <div class="mini-stat-title">إجمالي الموردين</div>
         <div id="stat-suppliers-stack" class="stat-currency-stack"></div>
+      </div>
+
+      <div class="mini-stat-card s-obligations" onclick="openObligationsDetailsModal()">
+        <div class="mini-stat-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#dc2626"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+        </div>
+        <div class="mini-stat-title">إجمالي الالتزامات</div>
+        <div id="stat-obligations-stack" class="stat-currency-stack"></div>
       </div>
 
       <div class="mini-stat-card s-balance" onclick="navigateTo('statement')">
@@ -1267,7 +1367,7 @@
         <button type="button" class="glossy-3d-card" onclick="navigateTo('inventory')">
           <div class="card-top-row">
             <div class="card-3d-icon-box">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                 <path d="M3 10L12 3L21 10V20H3V10Z" fill="#ffffff" fill-opacity="0.92" />
                 <rect x="7" y="13" width="4.5" height="4.5" rx="1" fill="#fbc02d" />
                 <rect x="12.5" y="13" width="4.5" height="4.5" rx="1" fill="#fbc02d" />
@@ -1284,7 +1384,7 @@
         <button type="button" class="glossy-3d-card" onclick="navigateTo('invoices')">
           <div class="card-top-row">
             <div class="card-3d-icon-box">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                 <rect x="5" y="3" width="14" height="6" rx="1.5" fill="#ffffff" />
                 <rect x="3" y="8" width="18" height="9" rx="2.5" fill="#e0f2fe" />
                 <rect x="6" y="14" width="12" height="7" rx="1.5" fill="#fbc02d" />
@@ -1301,7 +1401,7 @@
         <button type="button" class="glossy-3d-card" onclick="navigateTo('customers')">
           <div class="card-top-row">
             <div class="card-3d-icon-box">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                 <circle cx="12" cy="8" r="3.4" fill="#ffffff" />
                 <path d="M6 19C6 16.2 8.7 14.2 12 14.2C15.3 14.2 18 16.2 18 19V20H6V19Z" fill="#ffffff" />
                 <circle cx="17.5" cy="9.5" r="2.3" fill="#fbc02d" />
@@ -1318,7 +1418,7 @@
         <button type="button" class="glossy-3d-card" onclick="navigateTo('suppliers')">
           <div class="card-top-row">
             <div class="card-3d-icon-box">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                 <path d="M3.5 11.5L8 7.5L12 10.5L16 7.5L20.5 11.5L16.5 16.5L12 14.5L7.5 16.5L3.5 11.5Z" fill="#ffffff" />
                 <circle cx="12" cy="14" r="3" fill="#fbc02d" />
               </svg>
@@ -1334,7 +1434,7 @@
         <button type="button" class="glossy-3d-card" onclick="navigateTo('statement')">
           <div class="card-top-row">
             <div class="card-3d-icon-box">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                 <rect x="5" y="2.5" width="14" height="19" rx="2.5" fill="#ffffff" />
                 <rect x="7.5" y="5" width="9" height="4" rx="1" fill="#0d47a1" />
                 <circle cx="12" cy="14.5" r="2" fill="#fbc02d" />
@@ -1351,7 +1451,7 @@
         <button type="button" class="glossy-3d-card" onclick="navigateTo('reports')">
           <div class="card-top-row">
             <div class="card-3d-icon-box">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                 <rect x="4" y="12" width="3.5" height="8" rx="1" fill="#ffffff" />
                 <rect x="10.2" y="8" width="3.5" height="12" rx="1" fill="#fbc02d" />
                 <rect x="16.5" y="4" width="3.5" height="16" rx="1" fill="#ffffff" />
@@ -1488,11 +1588,11 @@
           </div>
 
           <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:10px;padding:8px;margin-bottom:10px;">
-            <div id="cust-form-mode-label" style="font-size:12px;font-weight:800;margin-bottom:6px;color:var(--blue-dark);">تسجيل عملية على العميل (عليه — اختيار صنف)</div>
+            <div id="cust-form-mode-label" style="font-size:12px;font-weight:800;margin-bottom:6px;color:var(--blue-dark);">تسجيل عملية على العميل (اختيار صنف)</div>
             <div class="field-grid">
               <select id="cust-tx-side" onchange="toggleCustomerSideFields()" style="font-weight:900;border-color:var(--blue-royal);">
-                <option value="debit" selected>عليه</option>
-                <option value="credit">له</option>
+                <option value="debit" selected>مدين / مبيعات</option>
+                <option value="credit">دائن / سداد</option>
               </select>
               <input type="date" id="pay-tx-date" />
               <select id="pay-tx-curr">
@@ -1509,7 +1609,7 @@
                 <input type="number" step="0.01" id="cust-debit-custom-amt" placeholder="أو مبلغ مخصص" style="width:105px;" />
                 <input type="text" id="cust-debit-note" placeholder="ملاحظة إضافية" style="flex:1;min-width:110px;" />
               </div>
-              <button type="button" class="act-btn primary sm" onclick="saveCustomerTransaction()">حفظ العملية (عليه)</button>
+              <button type="button" class="act-btn primary sm" onclick="saveCustomerTransaction()">حفظ العملية</button>
             </div>
 
             <div id="cust-credit-fields-wrap" class="hidden">
@@ -1517,7 +1617,7 @@
                 <input type="text" id="pay-tx-note" placeholder="البيان (مثال: سداد جزء من الحساب)" style="flex:2;min-width:150px;" />
                 <input type="number" step="0.01" id="pay-tx-amount" placeholder="المبلغ المسدد" style="width:105px;" />
               </div>
-              <button type="button" class="act-btn primary sm" onclick="saveCustomerTransaction()">حفظ العملية (له)</button>
+              <button type="button" class="act-btn primary sm" onclick="saveCustomerTransaction()">حفظ العملية</button>
             </div>
           </div>
 
@@ -1528,11 +1628,11 @@
                   <th>التاريخ</th>
                   <th>رقم الفاتورة</th>
                   <th>البيان</th>
-                  <th>عليه</th>
-                  <th>له</th>
+                  <th>مدين</th>
+                  <th>دائن</th>
                   <th>الرصيد</th>
                   <th>معاينة</th>
-                  <th class="manager-only">حذف</th>
+                  <th class="manager-only">إجراء</th>
                 </tr>
               </thead>
               <tbody id="cust-tx-tbody"></tbody>
@@ -1593,11 +1693,11 @@
           </div>
 
           <div class="manager-only" style="background:#ffffff;border:1px solid #e2e8f0;border-radius:10px;padding:8px;margin-bottom:10px;">
-            <div style="font-size:12px;font-weight:800;margin-bottom:6px;" id="sup-form-mode-label">تسجيل توريد أصناف (له)</div>
+            <div style="font-size:12px;font-weight:800;margin-bottom:6px;" id="sup-form-mode-label">تسجيل توريد أصناف</div>
             <div class="field-grid">
               <select id="sup-tx-side" onchange="toggleSupplierSideFields()" style="font-weight:900;border-color:var(--blue-royal);">
-                <option value="credit" selected>له</option>
-                <option value="debit">عليه</option>
+                <option value="credit" selected>توريد / دائن</option>
+                <option value="debit">دفعة / مدين</option>
               </select>
               <input type="date" id="sup-tx-date" />
               <select id="sup-tx-curr">
@@ -1636,7 +1736,7 @@
                 <input type="text" id="sup-debit-note" placeholder="البيان (مثال: دفعة نقدية / تسديد للمورد)" style="flex:2;min-width:160px;" />
                 <input type="number" step="0.01" id="sup-debit-amount" placeholder="المبلغ" style="width:105px;" />
               </div>
-              <button type="button" class="act-btn primary sm" onclick="saveSupplierTransaction()">حفظ العملية (عليه)</button>
+              <button type="button" class="act-btn primary sm" onclick="saveSupplierTransaction()">حفظ العملية</button>
             </div>
           </div>
 
@@ -1646,10 +1746,10 @@
                 <tr>
                   <th>التاريخ</th>
                   <th>رقم الفاتورة / البيان</th>
-                  <th>عليه</th>
-                  <th>له</th>
+                  <th>مدين</th>
+                  <th>دائن</th>
                   <th>الرصيد</th>
-                  <th class="manager-only">حذف</th>
+                  <th class="manager-only">إجراء</th>
                 </tr>
               </thead>
               <tbody id="sup-tx-tbody"></tbody>
@@ -1674,8 +1774,8 @@
             <option value="USD">USD (دولار)</option>
           </select>
           <select id="inv-side">
-            <option value="debit" selected>عليه</option>
-            <option value="credit">له</option>
+            <option value="debit" selected>مدين</option>
+            <option value="credit">دائن</option>
           </select>
           <input type="number" step="0.01" id="inv-amount-override" placeholder="مبلغ مخصص" style="width:105px;" />
         </div>
@@ -1793,10 +1893,11 @@
   <div id="toast-banner" class="toast-banner hidden"></div>
 
   <script>
-    const STORAGE_KEY = 'lamasat_tech_v12_data';
+    const STORAGE_KEY = 'lamasat_tech_v14_data';
     const BASE_CURRENCIES = ['USD', 'YER', 'SAR'];
     const FIXED_USERNAME = 'لمسات التقنية';
-    const ROWS_PER_A4_PAGE = 14;
+    const ROWS_PER_A4_PAGE = 18;
+    const MAX_UNDO_STEPS = 25;
 
     function buildOfficialLetterheadHtml() {
       return `
@@ -1850,6 +1951,7 @@
     const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     let state = loadState();
+    let undoStack = [];
     let currentSession = null;
     let editingInventoryId = null;
     let editingInvoiceId = null;
@@ -1874,8 +1976,8 @@
       document.getElementById('sup-credit-fields-wrap').classList.toggle('hidden', !isCredit);
       document.getElementById('sup-debit-fields-wrap').classList.toggle('hidden', isCredit);
       document.getElementById('sup-form-mode-label').textContent = isCredit
-        ? 'تسجيل توريد أصناف (له)'
-        : 'تسجيل عملية على المورد (عليه — البيان والتاريخ والعملة)';
+        ? 'تسجيل توريد أصناف'
+        : 'تسجيل عملية على المورد (البيان والتاريخ والعملة)';
     }
 
     function toggleCustomerSideFields() {
@@ -1884,8 +1986,8 @@
       document.getElementById('cust-debit-fields-wrap').classList.toggle('hidden', !isDebit);
       document.getElementById('cust-credit-fields-wrap').classList.toggle('hidden', isDebit);
       document.getElementById('cust-form-mode-label').textContent = isDebit
-        ? 'تسجيل عملية على العميل (عليه — اختيار صنف)'
-        : 'تسجيل سداد من العميل (له — البيان)';
+        ? 'تسجيل عملية على العميل (اختيار صنف)'
+        : 'تسجيل سداد من العميل (البيان)';
     }
 
     function showToast(msg) {
@@ -1894,6 +1996,41 @@
       el.classList.remove('hidden');
       clearTimeout(showToast._t);
       showToast._t = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function snapshotForUndo(actionLabel = 'تغيير') {
+      undoStack.push({
+        label: actionLabel,
+        data: JSON.parse(JSON.stringify(state))
+      });
+      if (undoStack.length > MAX_UNDO_STEPS) {
+        undoStack.shift();
+      }
+      updateUndoButtonUI();
+    }
+
+    function updateUndoButtonUI() {
+      const btn = document.getElementById('undo-action-btn');
+      if (!btn) return;
+      btn.disabled = undoStack.length === 0;
+      btn.textContent = undoStack.length > 0 ? `↩ رجوع (${undoStack.length})` : '↩ رجوع للخلف';
+    }
+
+    function undoLastChange() {
+      if (undoStack.length === 0) return showToast('لا توجد خطوات سابقة للتراجع');
+      const prev = undoStack.pop();
+      state = Object.assign(defaultState(), prev.data);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (currentSession) {
+        supabaseClient.from('lamasat_data')
+          .upsert({ id: 1, data: state })
+          .then(({ error }) => {
+            if (error) showToast('تعذر المزامنة السحابية: ' + error.message);
+          });
+      }
+      updateUndoButtonUI();
+      renderAll();
+      showToast(`تم التراجع عن: ${prev.label}`);
     }
 
     function openConfirmModal(message, onYes) {
@@ -1927,1283 +2064,21 @@
       return `${y}-${m}-${day}`;
     }
 
-    const INITIAL_ACCOUNTS_SEED = {
-        "customers": [
-                {
-                        "id": "cust_init_001",
-                        "name": "مدير مدرسة الشعب / نفحون",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_002",
-                        "name": "محطة 22 مايو",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_003",
-                        "name": "مدير مدرسة اروى",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_004",
-                        "name": "مدير مستشفى الحياة بالقطن",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_005",
-                        "name": "مدير مدرسة ام المؤمنين",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_006",
-                        "name": "بنك امجاد مكتب القطن",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_007",
-                        "name": "عامر بن نهيد",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_008",
-                        "name": "مدير مدرسة الوعي",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_009",
-                        "name": "المعهد التقني الصناعي",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_010",
-                        "name": "مدير مدرسة 26 سبتمبر",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_011",
-                        "name": "مكتب الضرائب القطن",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_012",
-                        "name": "مدير مدرسة السيدة عائشة سالم عواضي",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_013",
-                        "name": "مدير ثانوية الخنساء",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_014",
-                        "name": "مجمع رخية التعليمي",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_015",
-                        "name": "علاء عبدالعزيز الجهوري",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_016",
-                        "name": "جمعية الاقصى",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_017",
-                        "name": "الكسارة بازهير",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_018",
-                        "name": "بن نهيدة",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_019",
-                        "name": "خالد بن شرمان",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_020",
-                        "name": "الاحقاف للصرافة",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_021",
-                        "name": "سالمين بن عبيدات",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_022",
-                        "name": "ادارة مرور القطن",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_023",
-                        "name": "مكتب باعفيف للسفريات",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_024",
-                        "name": "البريكي",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_025",
-                        "name": "مطعم بن حندرش",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_026",
-                        "name": "المركز الصحي بصناء... رمزي القحوم",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_027",
-                        "name": "بشير الحذيفي",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_028",
-                        "name": "العمقي للصرافة فرع الوديعة",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_029",
-                        "name": "شركة العمقي للصرافة فرع الخشعة 3",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_030",
-                        "name": "بشير البليح",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_031",
-                        "name": "مدير مدرسة خولة",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_032",
-                        "name": "مركز فاطمة بابطين لغسيل الكلى",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_033",
-                        "name": "اركان للحديد",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_034",
-                        "name": "مدير مكتب المالية م/ رخية",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_035",
-                        "name": "مدرسة الخنساء . هاني المنصوري",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_036",
-                        "name": "مؤسسة الرحمة التنموية",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_037",
-                        "name": "ثانوية سيف بن ذي يزن",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_038",
-                        "name": "مدير عام مديرية القطن",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_039",
-                        "name": "مدير مدرسة أبو بكر الصديق",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_040",
-                        "name": "المؤسسة العامة للكهرباء فرع القطن",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_041",
-                        "name": "محلات بن سحاق التجارية",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_042",
-                        "name": "مدرسة الهمم",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_043",
-                        "name": "علي مقشم",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_044",
-                        "name": "محمد صالح العيد",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_045",
-                        "name": "بادوؤد للصرافة",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_046",
-                        "name": "بنك امجاد",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_047",
-                        "name": "بنك امجاد فرع الوديعة",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_048",
-                        "name": "بنك امجاد مقابل مقابل الكريمي",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_049",
-                        "name": "مكتبة القصر",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_050",
-                        "name": "مدير مدرسة 22 مايو",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_051",
-                        "name": "مستشفى القطن العام",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_052",
-                        "name": "مدير مدرسة صلاح الدين",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_053",
-                        "name": "عبود بيزار",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_054",
-                        "name": "العمقي للصرافة فرع الخشعة",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_055",
-                        "name": "فيصل بن حيدرة",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_056",
-                        "name": "احمد جمعان بن شملة",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_057",
-                        "name": "سعيد أحمد بن سلم",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_058",
-                        "name": "مؤسسة التنمية الصحية",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_059",
-                        "name": "وكالة الجزيرة",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_060",
-                        "name": "امجاد التنموية",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_061",
-                        "name": "بن نهيد للتجارة والاستيراد",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_062",
-                        "name": "البقلاني",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_063",
-                        "name": "صبري بن غودل",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_064",
-                        "name": "ادارة أمن عمد",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_065",
-                        "name": "مركز السقولة الطبي",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_066",
-                        "name": "شركة المشقاش للصرافة القطن فرع الجولة",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_067",
-                        "name": "مخبز الوادي . القطن",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_068",
-                        "name": "مدير مدرسة الصمود ببدره عيظه بو عيران",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_069",
-                        "name": "عبدالوهاب الجرو",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_070",
-                        "name": "ادارة التربية بالقطن",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_071",
-                        "name": "الاحوال المدنية",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_072",
-                        "name": "مدير مدرسة الابداع",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_073",
-                        "name": "مدير مدرسة ابن رشد",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_074",
-                        "name": "كلية الحقوق والعلوم الانسانية",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_075",
-                        "name": "مدير مدرسة اليرموك",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_076",
-                        "name": "مؤسسة البادية",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_077",
-                        "name": "مدير مدرسة الهدى",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_078",
-                        "name": "عبدالحكيم لرضي",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_079",
-                        "name": "عزام بن سميدع استديو حضرموت",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_080",
-                        "name": "المستشفى السعودي الميداني",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_081",
-                        "name": "بادوؤد للصرافة فرع المركز الأول",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_082",
-                        "name": "بادوؤد للصرافة فرع الجولة",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_083",
-                        "name": "محلات باعطوة",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_084",
-                        "name": "محكمة القطن",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_085",
-                        "name": "السلطة المحلية م القطن",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_086",
-                        "name": "بنك امجاد القطن .. مكتب القطن",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_087",
-                        "name": "ربيع عوض بن نجار",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_088",
-                        "name": "عادل القفيل",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_089",
-                        "name": "مهدي بامؤمن",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_090",
-                        "name": "مدير مدرسة مجمع رخية",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_091",
-                        "name": "عبدالقادر البوري . كنوز لخدمات الكمبيوتر",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_092",
-                        "name": "عبدالله باحيمد",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_093",
-                        "name": "المؤسسة المحلية للمياة والصرف الصحي",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_094",
-                        "name": "مؤسسة آيات",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_095",
-                        "name": "بنك بن دول",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_096",
-                        "name": "الاحقاف للصرافة فرع الخشعة",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_097",
-                        "name": "مدير مدرسة 14 اكتوبر",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_098",
-                        "name": "مدير مدرسة عثمان بن عفان",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_099",
-                        "name": "روضة الأمل",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_100",
-                        "name": "المستوصف الحديث .. محمد دهلوس",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_101",
-                        "name": "قوات درع الوطن خالد العكيري",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_102",
-                        "name": "مدير مدرسة باثواب . منوب",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_103",
-                        "name": "المستوصف الحديث.. محمد دهلوس",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_104",
-                        "name": "محلات صران للتجارة",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_105",
-                        "name": "مدير مدرسه السيده خديجة",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "cust_init_106",
-                        "name": "مدير مدرسة العباس",
-                        "phone": "",
-                        "notes": ""
-                }
-        ],
-        "suppliers": [
-                {
-                        "id": "sup_init_001",
-                        "name": "هادي بخضر 2026",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "sup_init_002",
-                        "name": "عبدالرحمن البوري 2026",
-                        "phone": "",
-                        "notes": ""
-                },
-                {
-                        "id": "sup_init_003",
-                        "name": "حمزة الطبيل .. المستقبل",
-                        "phone": "",
-                        "notes": ""
-                }
-        ],
-        "transactions": [
-                {
-                        "id": "tx_cust_init_009",
-                        "partyType": "customer",
-                        "partyId": "cust_init_009",
-                        "partyName": "المعهد التقني الصناعي",
-                        "date": "2026-11-28",
-                        "invoiceNo": "",
-                        "amount": 57200,
-                        "currency": "YER",
-                        "side": "debit",
-                        "stockMode": "none",
-                        "source": "opening_balance",
-                        "items": [],
-                        "note": "رصيد افتتاحي"
-                },
-                {
-                        "id": "tx_cust_init_019",
-                        "partyType": "customer",
-                        "partyId": "cust_init_019",
-                        "partyName": "خالد بن شرمان",
-                        "date": "2026-11-28",
-                        "invoiceNo": "",
-                        "amount": 34700,
-                        "currency": "YER",
-                        "side": "debit",
-                        "stockMode": "none",
-                        "source": "opening_balance",
-                        "items": [],
-                        "note": "رصيد افتتاحي"
-                },
-                {
-                        "id": "tx_cust_init_022",
-                        "partyType": "customer",
-                        "partyId": "cust_init_022",
-                        "partyName": "ادارة مرور القطن",
-                        "date": "2026-11-28",
-                        "invoiceNo": "",
-                        "amount": 5000,
-                        "currency": "YER",
-                        "side": "debit",
-                        "stockMode": "none",
-                        "source": "opening_balance",
-                        "items": [],
-                        "note": "رصيد افتتاحي"
-                },
-                {
-                        "id": "tx_cust_init_036",
-                        "partyType": "customer",
-                        "partyId": "cust_init_036",
-                        "partyName": "مؤسسة الرحمة التنموية",
-                        "date": "2026-11-28",
-                        "invoiceNo": "",
-                        "amount": 32000,
-                        "currency": "YER",
-                        "side": "debit",
-                        "stockMode": "none",
-                        "source": "opening_balance",
-                        "items": [],
-                        "note": "رصيد افتتاحي"
-                },
-                {
-                        "id": "tx_cust_init_039",
-                        "partyType": "customer",
-                        "partyId": "cust_init_039",
-                        "partyName": "مدير مدرسة أبو بكر الصديق",
-                        "date": "2026-11-28",
-                        "invoiceNo": "",
-                        "amount": 40000,
-                        "currency": "YER",
-                        "side": "debit",
-                        "stockMode": "none",
-                        "source": "opening_balance",
-                        "items": [],
-                        "note": "رصيد افتتاحي"
-                },
-                {
-                        "id": "tx_cust_init_042",
-                        "partyType": "customer",
-                        "partyId": "cust_init_042",
-                        "partyName": "مدرسة الهمم",
-                        "date": "2026-11-28",
-                        "invoiceNo": "",
-                        "amount": 40400,
-                        "currency": "YER",
-                        "side": "debit",
-                        "stockMode": "none",
-                        "source": "opening_balance",
-                        "items": [],
-                        "note": "رصيد افتتاحي"
-                },
-                {
-                        "id": "tx_cust_init_044",
-                        "partyType": "customer",
-                        "partyId": "cust_init_044",
-                        "partyName": "محمد صالح العيد",
-                        "date": "2026-11-28",
-                        "invoiceNo": "",
-                        "amount": 10000,
-                        "currency": "YER",
-                        "side": "debit",
-                        "stockMode": "none",
-                        "source": "opening_balance",
-                        "items": [],
-                        "note": "رصيد افتتاحي"
-                },
-                {
-                        "id": "tx_cust_init_050",
-                        "partyType": "customer",
-                        "partyId": "cust_init_050",
-                        "partyName": "مدير مدرسة 22 مايو",
-                        "date": "2026-11-28",
-                        "invoiceNo": "",
-                        "amount": 62000,
-                        "currency": "YER",
-                        "side": "debit",
-                        "stockMode": "none",
-                        "source": "opening_balance",
-                        "items": [],
-                        "note": "رصيد افتتاحي"
-                },
-                {
-                        "id": "tx_cust_init_057",
-                        "partyType": "customer",
-                        "partyId": "cust_init_057",
-                        "partyName": "سعيد أحمد بن سلم",
-                        "date": "2026-11-28",
-                        "invoiceNo": "",
-                        "amount": 8000,
-                        "currency": "YER",
-                        "side": "debit",
-                        "stockMode": "none",
-                        "source": "opening_balance",
-                        "items": [],
-                        "note": "رصيد افتتاحي"
-                },
-                {
-                        "id": "tx_cust_init_064",
-                        "partyType": "customer",
-                        "partyId": "cust_init_064",
-                        "partyName": "ادارة أمن عمد",
-                        "date": "2026-11-28",
-                        "invoiceNo": "",
-                        "amount": 21500,
-                        "currency": "YER",
-                        "side": "debit",
-                        "stockMode": "none",
-                        "source": "opening_balance",
-                        "items": [],
-                        "note": "رصيد افتتاحي"
-                },
-                {
-                        "id": "tx_cust_init_065",
-                        "partyType": "customer",
-                        "partyId": "cust_init_065",
-                        "partyName": "مركز السقولة الطبي",
-                        "date": "2026-11-28",
-                        "invoiceNo": "",
-                        "amount": 53500,
-                        "currency": "YER",
-                        "side": "debit",
-                        "stockMode": "none",
-                        "source": "opening_balance",
-                        "items": [],
-                        "note": "رصيد افتتاحي"
-                },
-                {
-                        "id": "tx_cust_init_066",
-                        "partyType": "customer",
-                        "partyId": "cust_init_066",
-                        "partyName": "شركة المشقاش للصرافة القطن فرع الجولة",
-                        "date": "2026-11-28",
-                        "invoiceNo": "",
-                        "amount": 84000,
-                        "currency": "YER",
-                        "side": "debit",
-                        "stockMode": "none",
-                        "source": "opening_balance",
-                        "items": [],
-                        "note": "رصيد افتتاحي"
-                },
-                {
-                        "id": "tx_cust_init_069",
-                        "partyType": "customer",
-                        "partyId": "cust_init_069",
-                        "partyName": "عبدالوهاب الجرو",
-                        "date": "2026-11-28",
-                        "invoiceNo": "",
-                        "amount": 35000,
-                        "currency": "YER",
-                        "side": "debit",
-                        "stockMode": "none",
-                        "source": "opening_balance",
-                        "items": [],
-                        "note": "رصيد افتتاحي"
-                },
-                {
-                        "id": "tx_cust_init_070",
-                        "partyType": "customer",
-                        "partyId": "cust_init_070",
-                        "partyName": "ادارة التربية بالقطن",
-                        "date": "2026-11-28",
-                        "invoiceNo": "",
-                        "amount": 39000,
-                        "currency": "YER",
-                        "side": "credit",
-                        "stockMode": "none",
-                        "source": "opening_balance",
-                        "items": [],
-                        "note": "رصيد افتتاحي"
-                },
-                {
-                        "id": "tx_cust_init_071",
-                        "partyType": "customer",
-                        "partyId": "cust_init_071",
-                        "partyName": "الاحوال المدنية",
-                        "date": "2026-11-28",
-                        "invoiceNo": "",
-                        "amount": 29600,
-                        "currency": "YER",
-                        "side": "debit",
-                        "stockMode": "none",
-                        "source": "opening_balance",
-                        "items": [],
-                        "note": "رصيد افتتاحي"
-                },
-                {
-                        "id": "tx_cust_init_072",
-                        "partyType": "customer",
-                        "partyId": "cust_init_072",
-                        "partyName": "مدير مدرسة الابداع",
-                        "date": "2026-11-28",
-                        "invoiceNo": "",
-                        "amount": 46000,
-                        "currency": "YER",
-                        "side": "debit",
-                        "stockMode": "none",
-                        "source": "opening_balance",
-                        "items": [],
-                        "note": "رصيد افتتاحي"
-                },
-                {
-                        "id": "tx_cust_init_073",
-                        "partyType": "customer",
-                        "partyId": "cust_init_073",
-                        "partyName": "مدير مدرسة ابن رشد",
-                        "date": "2026-11-28",
-                        "invoiceNo": "",
-                        "amount": 32000,
-                        "currency": "YER",
-                        "side": "debit",
-                        "stockMode": "none",
-                        "source": "opening_balance",
-                        "items": [],
-                        "note": "رصيد افتتاحي"
-                },
-                {
-                        "id": "tx_cust_init_074",
-                        "partyType": "customer",
-                        "partyId": "cust_init_074",
-                        "partyName": "كلية الحقوق والعلوم الانسانية",
-                        "date": "2026-11-28",
-                        "invoiceNo": "",
-                        "amount": 49000,
-                        "currency": "YER",
-                        "side": "debit",
-                        "stockMode": "none",
-                        "source": "opening_balance",
-                        "items": [],
-                        "note": "رصيد افتتاحي"
-                },
-                {
-                        "id": "tx_cust_init_077",
-                        "partyType": "customer",
-                        "partyId": "cust_init_077",
-                        "partyName": "مدير مدرسة الهدى",
-                        "date": "2026-11-28",
-                        "invoiceNo": "",
-                        "amount": 28500,
-                        "currency": "YER",
-                        "side": "debit",
-                        "stockMode": "none",
-                        "source": "opening_balance",
-                        "items": [],
-                        "note": "رصيد افتتاحي"
-                },
-                {
-                        "id": "tx_cust_init_081",
-                        "partyType": "customer",
-                        "partyId": "cust_init_081",
-                        "partyName": "بادوؤد للصرافة فرع المركز الأول",
-                        "date": "2026-11-28",
-                        "invoiceNo": "",
-                        "amount": 29500,
-                        "currency": "YER",
-                        "side": "debit",
-                        "stockMode": "none",
-                        "source": "opening_balance",
-                        "items": [],
-                        "note": "رصيد افتتاحي"
-                },
-                {
-                        "id": "tx_cust_init_082",
-                        "partyType": "customer",
-                        "partyId": "cust_init_082",
-                        "partyName": "بادوؤد للصرافة فرع الجولة",
-                        "date": "2026-11-28",
-                        "invoiceNo": "",
-                        "amount": 28000,
-                        "currency": "YER",
-                        "side": "debit",
-                        "stockMode": "none",
-                        "source": "opening_balance",
-                        "items": [],
-                        "note": "رصيد افتتاحي"
-                },
-                {
-                        "id": "tx_cust_init_085",
-                        "partyType": "customer",
-                        "partyId": "cust_init_085",
-                        "partyName": "السلطة المحلية م القطن",
-                        "date": "2026-11-28",
-                        "invoiceNo": "",
-                        "amount": 9000,
-                        "currency": "YER",
-                        "side": "debit",
-                        "stockMode": "none",
-                        "source": "opening_balance",
-                        "items": [],
-                        "note": "رصيد افتتاحي"
-                },
-                {
-                        "id": "tx_cust_init_087",
-                        "partyType": "customer",
-                        "partyId": "cust_init_087",
-                        "partyName": "ربيع عوض بن نجار",
-                        "date": "2026-11-28",
-                        "invoiceNo": "",
-                        "amount": 113900,
-                        "currency": "YER",
-                        "side": "debit",
-                        "stockMode": "none",
-                        "source": "opening_balance",
-                        "items": [],
-                        "note": "رصيد افتتاحي"
-                },
-                {
-                        "id": "tx_cust_init_088",
-                        "partyType": "customer",
-                        "partyId": "cust_init_088",
-                        "partyName": "عادل القفيل",
-                        "date": "2026-11-28",
-                        "invoiceNo": "",
-                        "amount": 4000,
-                        "currency": "YER",
-                        "side": "debit",
-                        "stockMode": "none",
-                        "source": "opening_balance",
-                        "items": [],
-                        "note": "رصيد افتتاحي"
-                },
-                {
-                        "id": "tx_cust_init_091",
-                        "partyType": "customer",
-                        "partyId": "cust_init_091",
-                        "partyName": "عبدالقادر البوري . كنوز لخدمات الكمبيوتر",
-                        "date": "2026-11-28",
-                        "invoiceNo": "",
-                        "amount": 13000,
-                        "currency": "YER",
-                        "side": "debit",
-                        "stockMode": "none",
-                        "source": "opening_balance",
-                        "items": [],
-                        "note": "رصيد افتتاحي"
-                },
-                {
-                        "id": "tx_cust_init_092",
-                        "partyType": "customer",
-                        "partyId": "cust_init_092",
-                        "partyName": "عبدالله باحيمد",
-                        "date": "2026-11-28",
-                        "invoiceNo": "",
-                        "amount": 23000,
-                        "currency": "YER",
-                        "side": "debit",
-                        "stockMode": "none",
-                        "source": "opening_balance",
-                        "items": [],
-                        "note": "رصيد افتتاحي"
-                },
-                {
-                        "id": "tx_cust_init_093",
-                        "partyType": "customer",
-                        "partyId": "cust_init_093",
-                        "partyName": "المؤسسة المحلية للمياة والصرف الصحي",
-                        "date": "2026-11-28",
-                        "invoiceNo": "",
-                        "amount": 38400,
-                        "currency": "YER",
-                        "side": "debit",
-                        "stockMode": "none",
-                        "source": "opening_balance",
-                        "items": [],
-                        "note": "رصيد افتتاحي"
-                },
-                {
-                        "id": "tx_cust_init_095",
-                        "partyType": "customer",
-                        "partyId": "cust_init_095",
-                        "partyName": "بنك بن دول",
-                        "date": "2026-11-28",
-                        "invoiceNo": "",
-                        "amount": 7000,
-                        "currency": "YER",
-                        "side": "debit",
-                        "stockMode": "none",
-                        "source": "opening_balance",
-                        "items": [],
-                        "note": "رصيد افتتاحي"
-                },
-                {
-                        "id": "tx_cust_init_096",
-                        "partyType": "customer",
-                        "partyId": "cust_init_096",
-                        "partyName": "الاحقاف للصرافة فرع الخشعة",
-                        "date": "2026-11-28",
-                        "invoiceNo": "",
-                        "amount": 35000,
-                        "currency": "YER",
-                        "side": "debit",
-                        "stockMode": "none",
-                        "source": "opening_balance",
-                        "items": [],
-                        "note": "رصيد افتتاحي"
-                },
-                {
-                        "id": "tx_cust_init_097",
-                        "partyType": "customer",
-                        "partyId": "cust_init_097",
-                        "partyName": "مدير مدرسة 14 اكتوبر",
-                        "date": "2026-11-28",
-                        "invoiceNo": "",
-                        "amount": 15000,
-                        "currency": "YER",
-                        "side": "debit",
-                        "stockMode": "none",
-                        "source": "opening_balance",
-                        "items": [],
-                        "note": "رصيد افتتاحي"
-                },
-                {
-                        "id": "tx_cust_init_099",
-                        "partyType": "customer",
-                        "partyId": "cust_init_099",
-                        "partyName": "روضة الأمل",
-                        "date": "2026-11-28",
-                        "invoiceNo": "",
-                        "amount": 139550,
-                        "currency": "YER",
-                        "side": "debit",
-                        "stockMode": "none",
-                        "source": "opening_balance",
-                        "items": [],
-                        "note": "رصيد افتتاحي"
-                },
-                {
-                        "id": "tx_cust_init_100",
-                        "partyType": "customer",
-                        "partyId": "cust_init_100",
-                        "partyName": "المستوصف الحديث .. محمد دهلوس",
-                        "date": "2026-11-28",
-                        "invoiceNo": "",
-                        "amount": 26000,
-                        "currency": "YER",
-                        "side": "debit",
-                        "stockMode": "none",
-                        "source": "opening_balance",
-                        "items": [],
-                        "note": "رصيد افتتاحي"
-                },
-                {
-                        "id": "tx_cust_init_101",
-                        "partyType": "customer",
-                        "partyId": "cust_init_101",
-                        "partyName": "قوات درع الوطن خالد العكيري",
-                        "date": "2026-11-28",
-                        "invoiceNo": "",
-                        "amount": 11000,
-                        "currency": "YER",
-                        "side": "debit",
-                        "stockMode": "none",
-                        "source": "opening_balance",
-                        "items": [],
-                        "note": "رصيد افتتاحي"
-                },
-                {
-                        "id": "tx_cust_init_102",
-                        "partyType": "customer",
-                        "partyId": "cust_init_102",
-                        "partyName": "مدير مدرسة باثواب . منوب",
-                        "date": "2026-11-28",
-                        "invoiceNo": "",
-                        "amount": 83000,
-                        "currency": "YER",
-                        "side": "debit",
-                        "stockMode": "none",
-                        "source": "opening_balance",
-                        "items": [],
-                        "note": "رصيد افتتاحي"
-                },
-                {
-                        "id": "tx_cust_init_103",
-                        "partyType": "customer",
-                        "partyId": "cust_init_103",
-                        "partyName": "المستوصف الحديث.. محمد دهلوس",
-                        "date": "2026-11-28",
-                        "invoiceNo": "",
-                        "amount": 16000,
-                        "currency": "YER",
-                        "side": "debit",
-                        "stockMode": "none",
-                        "source": "opening_balance",
-                        "items": [],
-                        "note": "رصيد افتتاحي"
-                },
-                {
-                        "id": "tx_cust_init_105",
-                        "partyType": "customer",
-                        "partyId": "cust_init_105",
-                        "partyName": "مدير مدرسه السيده خديجة",
-                        "date": "2026-11-28",
-                        "invoiceNo": "",
-                        "amount": 10000,
-                        "currency": "YER",
-                        "side": "debit",
-                        "stockMode": "none",
-                        "source": "opening_balance",
-                        "items": [],
-                        "note": "رصيد افتتاحي"
-                },
-                {
-                        "id": "tx_cust_init_106",
-                        "partyType": "customer",
-                        "partyId": "cust_init_106",
-                        "partyName": "مدير مدرسة العباس",
-                        "date": "2026-11-28",
-                        "invoiceNo": "",
-                        "amount": 49000,
-                        "currency": "YER",
-                        "side": "debit",
-                        "stockMode": "none",
-                        "source": "opening_balance",
-                        "items": [],
-                        "note": "رصيد افتتاحي"
-                },
-                {
-                        "id": "tx_sup_init_001",
-                        "partyType": "supplier",
-                        "partyId": "sup_init_001",
-                        "partyName": "هادي بخضر 2026",
-                        "date": "2026-11-28",
-                        "invoiceNo": "",
-                        "amount": 707.5,
-                        "currency": "USD",
-                        "side": "credit",
-                        "stockMode": "none",
-                        "source": "opening_balance",
-                        "items": [],
-                        "note": "رصيد افتتاحي"
-                },
-                {
-                        "id": "tx_sup_init_002",
-                        "partyType": "supplier",
-                        "partyId": "sup_init_002",
-                        "partyName": "عبدالرحمن البوري 2026",
-                        "date": "2026-11-28",
-                        "invoiceNo": "",
-                        "amount": 1201.04,
-                        "currency": "USD",
-                        "side": "credit",
-                        "stockMode": "none",
-                        "source": "opening_balance",
-                        "items": [],
-                        "note": "رصيد افتتاحي"
-                }
-        ]
-};
-
     function defaultState() {
       return {
         inventory: [],
-        suppliers: INITIAL_ACCOUNTS_SEED.suppliers.map(s => Object.assign({}, s)),
-        customers: INITIAL_ACCOUNTS_SEED.customers.map(c => Object.assign({}, c)),
-        transactions: INITIAL_ACCOUNTS_SEED.transactions.map(t => Object.assign({}, t, { items: [] })),
+        suppliers: [],
+        customers: [],
+        transactions: [],
         invoices: []
       };
-    }
-
-    function hydrateEmptyAccountsIfNeeded(obj) {
-      const base = defaultState();
-      const merged = Object.assign(base, obj || {});
-      const hasAnyCust = Array.isArray(merged.customers) && merged.customers.length > 0;
-      const hasAnySup = Array.isArray(merged.suppliers) && merged.suppliers.length > 0;
-      const hasAnyTx = Array.isArray(merged.transactions) && merged.transactions.length > 0;
-      if (!hasAnyCust && !hasAnySup && !hasAnyTx) {
-        merged.customers = base.customers;
-        merged.suppliers = base.suppliers;
-        merged.transactions = base.transactions;
-      }
-      return merged;
     }
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return defaultState();
-        return hydrateEmptyAccountsIfNeeded(JSON.parse(raw));
+        return Object.assign(defaultState(), JSON.parse(raw));
       } catch {
         return defaultState();
       }
@@ -3268,7 +2143,7 @@
 
         const { data: cloudData } = await supabaseClient.from('lamasat_data').select('data').eq('id', 1).single();
         if (cloudData && cloudData.data) {
-          state = hydrateEmptyAccountsIfNeeded(cloudData.data);
+          state = Object.assign(defaultState(), cloudData.data);
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         }
 
@@ -3278,6 +2153,7 @@
 
         setDefaultDates();
         initLineContainers();
+        updateUndoButtonUI();
         applyRolePermissions();
         navigateTo('dashboard');
 
@@ -3391,8 +2267,12 @@
       return curr;
     }
 
+    function fmtNumOnly(amount) {
+      return Number(amount || 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
+    }
+
     function fmt(amount, curr) {
-      const n = Number(amount || 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
+      const n = fmtNumOnly(amount);
       return curr ? `${n} ${currencyArabicLabel(curr)}` : n;
     }
 
@@ -3404,7 +2284,6 @@
         .replace(/"/g, '&quot;');
     }
 
-    // Autocomplete Suggestions Engine
     function getAllKnownItems() {
       const map = new Map();
       state.inventory.forEach(i => {
@@ -3521,7 +2400,6 @@
       dd.classList.remove('hidden');
     }
 
-    // Global Search Across System
     function clearGlobalSearch() {
       document.getElementById('global-search-input').value = '';
       document.getElementById('global-search-results').classList.add('hidden');
@@ -3637,7 +2515,6 @@
       }
     }
 
-    // Item -> Accounts & Transactions Lookup
     function getItemAccountsSummary(itemQuery) {
       const q = String(itemQuery || '').trim().toLowerCase();
       if (!q) return null;
@@ -3794,7 +2671,6 @@
       document.getElementById('custom-modal').classList.remove('hidden');
     }
 
-    // Full A4 Multi-Page Builder
     function buildFullA4PagesHtml({
       partyOrTitle,
       rightMetaHtml,
@@ -3820,9 +2696,6 @@
         <div id="invoice-printable-template" class="multi-page-a4-container">
           ${chunks.map((chunk, idx) => {
             const isLastPage = idx === totalPages - 1;
-            const missingRows = Math.max(0, ROWS_PER_A4_PAGE - chunk.length);
-            const fillerCells = Array.from({ length: colSpanCount }, () => '&nbsp;').map(c => `<td>${c}</td>`).join('');
-            const fillerRows = Array.from({ length: missingRows }, () => `<tr class="a4-page-spacer-row">${fillerCells}</tr>`).join('');
 
             return `
               <section class="a4-full-page">
@@ -3833,28 +2706,25 @@
                     <div class="inv-no-side">${rightMetaHtml}</div>
                   </div>
                   <div class="a4-table-body-wrap">
-                    <table>
+                    <table class="stmt-inv-table">
                       <thead>
                         <tr>${tableHeadersHtml}</tr>
                       </thead>
                       <tbody>
                         ${chunk.join('')}
-                        ${fillerRows}
                       </tbody>
                     </table>
                   </div>
                 </div>
-                <div>
-                  ${isLastPage ? `
-                    <div class="inv-total-strip">
-                      <span>${escapeHtml(totalLabel)}</span>
-                      <span>${totalValueHtml}</span>
-                    </div>
-                  ` : ''}
-                  <div class="a4-page-foot-meta">
-                    <span>لمسات التقنية • حضرموت - القطن - المرقدة</span>
-                    <span>صفحة ${idx + 1} من ${totalPages}</span>
+                ${isLastPage ? `
+                  <div class="inv-total-strip">
+                    <span>${escapeHtml(totalLabel)}</span>
+                    <span>${totalValueHtml}</span>
                   </div>
+                ` : ''}
+                <div class="a4-page-foot-meta">
+                  <span>لمسات التقنية • حضرموت - القطن - المرقدة</span>
+                  <span>صفحة ${idx + 1} من ${totalPages}</span>
                 </div>
               </section>
             `;
@@ -3863,7 +2733,6 @@
       `;
     }
 
-    // PDF Generation & Opening in Samsung Notes / Reader
     async function renderMultiPagePdfBlob(multiPageElement, fileName) {
       if (!window.html2canvas || !window.jspdf || !window.jspdf.jsPDF) {
         throw new Error('PDF libraries not loaded');
@@ -3878,15 +2747,15 @@
       const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
       const pdfWidth = pdf.internal.pageSize.getWidth();
       const pdfHeight = pdf.internal.pageSize.getHeight();
-      const margin = 6;
+      const margin = 8;
       const targetWidth = pdfWidth - margin * 2;
       const maxTargetHeight = pdfHeight - margin * 2;
 
       for (let i = 0; i < pages.length; i++) {
         const clonePage = pages[i].cloneNode(true);
         clonePage.style.width = '754px';
-        clonePage.style.minHeight = '1066px';
-        clonePage.style.height = '1066px';
+        clonePage.style.height = 'auto';
+        clonePage.style.minHeight = '0';
         sandbox.innerHTML = '';
         sandbox.appendChild(clonePage);
 
@@ -3960,15 +2829,13 @@
         const qty = Number(item.qty || 0);
         const price = Number(item.price || 0);
         const cost = Number(item.cost || 0);
-        const curr = item.currency || 'USD';
         return `
           <tr>
             <td>${idx + 1}</td>
             <td>${escapeHtml(item.name)}</td>
             <td><strong>${qty}</strong></td>
-            ${isManager ? `<td>${fmt(cost, curr)}</td>` : ''}
-            <td>${fmt(price, curr)}</td>
-            <td>${escapeHtml(currencyArabicLabel(curr))}</td>
+            ${isManager ? `<td>${fmtNumOnly(cost)}</td>` : ''}
+            <td>${fmtNumOnly(price)}</td>
           </tr>
         `;
       });
@@ -3981,8 +2848,8 @@
       });
       const summaryText = Object.entries(totalsByCurr)
         .filter(([, v]) => v > 0)
-        .map(([c, v]) => `${v.toLocaleString('en-US', { maximumFractionDigits: 2 })} ${currencyArabicLabel(c)}`)
-        .join(' | ') || '0';
+        .map(([c, v]) => `${fmtNumOnly(v)} ${currencyArabicLabel(c)}`)
+        .join(' | ') || '0 دولار';
 
       const headersHtml = `
         <th>#</th>
@@ -3990,15 +2857,14 @@
         <th>العدد المتوفر</th>
         ${isManager ? '<th>سعر التكلفة</th>' : ''}
         <th>سعر البيع</th>
-        <th>العملة</th>
       `;
 
       return buildFullA4PagesHtml({
         partyOrTitle: `قائمة المخزون والأصناف (${state.inventory.length})`,
-        rightMetaHtml: `<div>التاريخ: <strong>${todayISO()}</strong></div>`,
+        rightMetaHtml: `<div class="col-date">التاريخ: <strong>${todayISO()}</strong></div>`,
         tableHeadersHtml: headersHtml,
         rowHtmlList: rows,
-        colSpanCount: isManager ? 6 : 5,
+        colSpanCount: isManager ? 5 : 4,
         emptyRowText: 'لا توجد أصناف في المخزون',
         totalLabel: 'إجمالي قيمة المخزون بسعر البيع:',
         totalValueHtml: escapeHtml(summaryText)
@@ -4021,7 +2887,6 @@
       document.getElementById('custom-modal').classList.remove('hidden');
     }
 
-    // Inventory CRUD
     function saveInventoryItem() {
       if (!currentSession || currentSession.role !== 'manager') return showToast('متاح لحساب المدير فقط');
       const name = document.getElementById('inv-name').value.trim();
@@ -4031,6 +2896,8 @@
       const price = Number(document.getElementById('inv-price').value) || 0;
       const currency = normalizeCurrencyCode(document.getElementById('inv-curr').value || 'USD');
       if (!name) return showToast('يرجى إدخال اسم الصنف');
+
+      snapshotForUndo(editingInventoryId ? 'تعديل صنف' : 'إضافة صنف');
 
       if (editingInventoryId) {
         const item = state.inventory.find(i => i.id === editingInventoryId);
@@ -4083,6 +2950,7 @@
     function deleteInventoryItem(id) {
       if (!currentSession || currentSession.role !== 'manager') return;
       openConfirmModal('هل تريد حذف هذا الصنف من المخزون؟', () => {
+        snapshotForUndo('حذف صنف');
         state.inventory = state.inventory.filter(i => i.id !== id);
         saveState();
         renderAll();
@@ -4299,12 +3167,12 @@
       }
     }
 
-    // Customers CRUD
     function addCustomerQuick() {
       if (!currentSession || currentSession.role !== 'manager') return showToast('متاح لحساب المدير فقط');
       const name = document.getElementById('new-cust-name').value.trim();
       const phone = document.getElementById('new-cust-phone').value.trim();
       if (!name) return showToast('أدخل اسم العميل');
+      snapshotForUndo('إضافة عميل');
       const cust = { id: 'cust_' + Date.now(), name, phone, notes: '' };
       state.customers.push(cust);
       document.getElementById('new-cust-name').value = '';
@@ -4330,6 +3198,7 @@
       const id = document.getElementById('selected-customer-id').value;
       const cust = state.customers.find(c => c.id === id);
       if (!cust) return;
+      snapshotForUndo('تعديل بيانات عميل');
       const newName = document.getElementById('cust-edit-name').value.trim();
       const newPhone = document.getElementById('cust-edit-phone').value.trim();
       if (newName) cust.name = newName;
@@ -4348,6 +3217,7 @@
       const cust = state.customers.find(c => c.id === id);
       if (!cust) return showToast('اختر عميلاً أولاً');
       openConfirmModal(`حذف العميل "${cust.name}" وجميع عملياته وفواتيره؟`, () => {
+        snapshotForUndo('حذف عميل');
         state.customers = state.customers.filter(c => c.id !== id);
         state.transactions = state.transactions.filter(t => !(t.partyType === 'customer' && t.partyId === id));
         state.invoices = state.invoices.filter(inv => inv.customerId !== id);
@@ -4375,6 +3245,8 @@
         const extraNote = document.getElementById('cust-debit-note').value.trim();
 
         if (amount <= 0 && items.length === 0) return showToast('اختر صنفاً أو أدخل مبلغاً');
+
+        snapshotForUndo('إضافة عملية عميل');
 
         if (items.length > 0) {
           applyTransactionStockEffect(items, 'customer', 'deduct', currency, 1);
@@ -4406,7 +3278,7 @@
         saveState();
         renderAll();
         renderCustomerWorkspace();
-        showToast('تم تسجيل العملية (عليه)');
+        showToast('تم تسجيل العملية');
         return;
       }
 
@@ -4414,6 +3286,8 @@
       const note = document.getElementById('pay-tx-note').value.trim();
       if (amount <= 0) return showToast('أدخل مبلغ التسديد');
       if (!note) return showToast('أدخل البيان');
+
+      snapshotForUndo('إضافة سداد عميل');
 
       state.transactions.push({
         id: 'tx_' + Date.now(),
@@ -4436,15 +3310,15 @@
       saveState();
       renderAll();
       renderCustomerWorkspace();
-      showToast('تم تسجيل السداد (له)');
+      showToast('تم تسجيل السداد');
     }
 
-    // Suppliers CRUD
     function addSupplierQuick() {
       if (!currentSession || currentSession.role !== 'manager') return showToast('متاح لحساب المدير فقط');
       const name = document.getElementById('new-sup-name').value.trim();
       const phone = document.getElementById('new-sup-phone').value.trim();
       if (!name) return showToast('أدخل اسم المورد');
+      snapshotForUndo('إضافة مورد');
       const sup = { id: 'sup_' + Date.now(), name, phone, notes: '' };
       state.suppliers.push(sup);
       document.getElementById('new-sup-name').value = '';
@@ -4461,6 +3335,7 @@
       const id = document.getElementById('selected-supplier-id').value;
       const sup = state.suppliers.find(s => s.id === id);
       if (!sup) return;
+      snapshotForUndo('تعديل بيانات مورد');
       const newName = document.getElementById('sup-edit-name').value.trim();
       const newPhone = document.getElementById('sup-edit-phone').value.trim();
       if (newName) sup.name = newName;
@@ -4478,6 +3353,7 @@
       const sup = state.suppliers.find(s => s.id === id);
       if (!sup) return showToast('اختر مورداً أولاً');
       openConfirmModal(`حذف المورد "${sup.name}" وجميع عملياته؟`, () => {
+        snapshotForUndo('حذف مورد');
         state.suppliers = state.suppliers.filter(s => s.id !== id);
         state.transactions = state.transactions.filter(t => !(t.partyType === 'supplier' && t.partyId === id));
         document.getElementById('selected-supplier-id').value = '';
@@ -4506,6 +3382,8 @@
         const amount = Number(document.getElementById('sup-debit-amount').value) || 0;
         if (!note || amount <= 0) return showToast('أدخل البيان والمبلغ');
 
+        snapshotForUndo('إضافة عملية مورد');
+
         state.transactions.push({
           id: 'tx_' + Date.now(),
           partyType: 'supplier',
@@ -4528,7 +3406,7 @@
         saveState();
         renderAll();
         renderSupplierWorkspace();
-        showToast('تم حفظ العملية (عليه)');
+        showToast('تم حفظ العملية');
         return;
       }
 
@@ -4537,6 +3415,8 @@
       const items = collectSupLines();
       const itemsCostSum = items.reduce((s, it) => s + (Number(it.qty) * Number(it.costPrice || 0)), 0);
       if (items.length === 0 || itemsCostSum <= 0) return showToast('أدخل صنفاً والعدد وسعر التكلفة');
+
+      snapshotForUndo('إضافة توريد مورد');
 
       applyTransactionStockEffect(items, 'supplier', stockMode, currency, 1);
       state.transactions.push({
@@ -4564,6 +3444,93 @@
       showToast('تم تسجيل الأصناف وعملية المورد');
     }
 
+    function openEditTransactionModal(txId) {
+      if (!currentSession || currentSession.role !== 'manager') return showToast('متاح لحساب المدير فقط');
+      const tx = state.transactions.find(t => t.id === txId);
+      if (!tx) return;
+
+      const curCurr = normalizeCurrencyCode(tx.currency || 'USD');
+      const currOpts = ['USD', 'YER', 'SAR'].map(c =>
+        `<option value="${c}" ${curCurr === c ? 'selected' : ''}>${c} (${currencyArabicLabel(c)})</option>`
+      ).join('') + (!['USD', 'YER', 'SAR'].includes(curCurr)
+        ? `<option value="${escapeHtml(curCurr)}" selected>${escapeHtml(curCurr)}</option>`
+        : '');
+
+      document.getElementById('custom-modal-title').textContent = `تعديل عملية — ${tx.partyName}`;
+      document.getElementById('custom-modal-body').innerHTML = `
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <label style="font-size:11.5px;font-weight:800;">التاريخ:
+            <input type="date" id="edit-tx-date" value="${escapeHtml(tx.date || todayISO())}" style="width:100%;padding:6px 8px;border:1px solid #cbd5e1;border-radius:9px;margin-top:3px;" />
+          </label>
+          <label style="font-size:11.5px;font-weight:800;">رقم الفاتورة:
+            <input type="text" id="edit-tx-invno" value="${escapeHtml(tx.invoiceNo || '')}" style="width:100%;padding:6px 8px;border:1px solid #cbd5e1;border-radius:9px;margin-top:3px;" />
+          </label>
+          <label style="font-size:11.5px;font-weight:800;">البيان / الوصف:
+            <input type="text" id="edit-tx-note" value="${escapeHtml(tx.note || '')}" style="width:100%;padding:6px 8px;border:1px solid #cbd5e1;border-radius:9px;margin-top:3px;" />
+          </label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <label style="font-size:11.5px;font-weight:800;">المبلغ:
+              <input type="number" step="0.01" id="edit-tx-amt" value="${Number(tx.amount || 0)}" style="width:100%;padding:6px 8px;border:1px solid #cbd5e1;border-radius:9px;margin-top:3px;" />
+            </label>
+            <label style="font-size:11.5px;font-weight:800;">العملة:
+              <select id="edit-tx-curr" style="width:100%;padding:6px 8px;border:1px solid #cbd5e1;border-radius:9px;margin-top:3px;">${currOpts}</select>
+            </label>
+          </div>
+          <label style="font-size:11.5px;font-weight:800;">النوع:
+            <select id="edit-tx-side" style="width:100%;padding:6px 8px;border:1px solid #cbd5e1;border-radius:9px;margin-top:3px;">
+              <option value="debit" ${tx.side !== 'credit' ? 'selected' : ''}>مدين</option>
+              <option value="credit" ${tx.side === 'credit' ? 'selected' : ''}>دائن</option>
+            </select>
+          </label>
+        </div>
+      `;
+      document.getElementById('custom-modal-actions').innerHTML = `
+        <button type="button" class="act-btn primary sm" onclick="saveEditedTransaction('${tx.id}')">حفظ التعديلات</button>
+        <button type="button" class="act-btn ghost sm" onclick="closeCustomModal()">إغلاق</button>
+      `;
+      document.getElementById('custom-modal').classList.remove('hidden');
+    }
+
+    function saveEditedTransaction(txId) {
+      if (!currentSession || currentSession.role !== 'manager') return;
+      const tx = state.transactions.find(t => t.id === txId);
+      if (!tx) return;
+
+      const newDate = document.getElementById('edit-tx-date').value || tx.date || todayISO();
+      const newInvNo = document.getElementById('edit-tx-invno').value.trim();
+      const newNote = document.getElementById('edit-tx-note').value.trim();
+      const newAmt = Number(document.getElementById('edit-tx-amt').value) || 0;
+      const newCurr = normalizeCurrencyCode(document.getElementById('edit-tx-curr').value || tx.currency || 'USD');
+      const newSide = document.getElementById('edit-tx-side').value;
+
+      if (newAmt <= 0) return showToast('أدخل مبلغاً صحيحاً');
+
+      snapshotForUndo('تعديل عملية');
+
+      tx.date = newDate;
+      tx.invoiceNo = newInvNo;
+      tx.note = newNote;
+      tx.amount = newAmt;
+      tx.currency = newCurr;
+      tx.side = newSide;
+
+      if (tx.invoiceId) {
+        const linkedInv = state.invoices.find(i => i.id === tx.invoiceId);
+        if (linkedInv) {
+          linkedInv.date = newDate;
+          linkedInv.note = newNote;
+          linkedInv.amount = newAmt;
+          linkedInv.currency = newCurr;
+          linkedInv.side = newSide;
+        }
+      }
+
+      closeCustomModal();
+      saveState();
+      renderAll();
+      showToast('تم تعديل العملية بنجاح');
+    }
+
     function saveInvoice() {
       if (!currentSession || currentSession.role !== 'manager') return showToast('متاح لحساب المدير فقط');
       const custName = document.getElementById('inv-customer-name').value.trim();
@@ -4578,6 +3545,8 @@
 
       if (!custName) return showToast('أدخل اسم العميل');
       if (amount <= 0 && items.length === 0) return showToast('أدخل مبلغاً أو صنفاً');
+
+      snapshotForUndo(editingInvoiceId ? 'تعديل فاتورة' : 'إضافة فاتورة');
 
       const cust = ensureCustomerByName(custName);
 
@@ -4628,7 +3597,7 @@
       cancelInvoiceEdit();
       saveState();
       renderAll();
-      showToast(`تم حفظ الفاتورة بعملة (${currencyArabicLabel(currency)})`);
+      showToast(`تم حفظ الفاتورة (${currencyArabicLabel(currency)})`);
     }
 
     function startEditInvoice(invId) {
@@ -4659,6 +3628,7 @@
     function deleteInvoice(invId) {
       if (!currentSession || currentSession.role !== 'manager') return;
       openConfirmModal('حذف الفاتورة والعملية المرتبطة بها؟', () => {
+        snapshotForUndo('حذف فاتورة');
         const inv = state.invoices.find(i => i.id === invId);
         if (inv) applyTransactionStockEffect(inv.items, 'customer', 'deduct', inv.currency, -1);
         state.transactions = state.transactions.filter(t => t.invoiceId !== invId);
@@ -4674,18 +3644,18 @@
       const itemsRows = (Array.isArray(inv.items) && inv.items.length > 0)
         ? inv.items.map(it => `
             <tr>
-              <td>${escapeHtml(it.itemName)}</td>
-              <td>${Number(it.qty || 0)}</td>
-              <td>${fmt(it.unitPrice, invCurr)}</td>
-              <td>${fmt(it.lineTotal, invCurr)}</td>
+              <td class="col-desc">${escapeHtml(it.itemName)}</td>
+              <td class="col-amt">${Number(it.qty || 0)}</td>
+              <td class="col-amt">${fmtNumOnly(it.unitPrice)}</td>
+              <td class="col-amt">${fmtNumOnly(it.lineTotal)}</td>
             </tr>
           `)
         : [`
             <tr>
-              <td>${escapeHtml(inv.note || 'فاتورة')}</td>
-              <td>1</td>
-              <td>${fmt(inv.amount, invCurr)}</td>
-              <td>${fmt(inv.amount, invCurr)}</td>
+              <td class="col-desc">${escapeHtml(inv.note || 'فاتورة')}</td>
+              <td class="col-amt">1</td>
+              <td class="col-amt">${fmtNumOnly(inv.amount)}</td>
+              <td class="col-amt">${fmtNumOnly(inv.amount)}</td>
             </tr>
           `];
 
@@ -4693,8 +3663,7 @@
         partyOrTitle: inv.customerName,
         rightMetaHtml: `
           <div>رقم الفاتورة: <strong>${escapeHtml(inv.id)}</strong></div>
-          <div style="color:var(--muted);font-size:11px;">التاريخ: ${escapeHtml(inv.date || '-')}</div>
-          <div style="color:var(--blue-royal);font-size:11px;">العملة: <strong>${escapeHtml(currencyArabicLabel(invCurr))}</strong></div>
+          <div class="col-date" style="color:var(--muted);font-size:11px;">التاريخ: ${escapeHtml(inv.date || '-')}</div>
         `,
         tableHeadersHtml: `
           <th>الصنف / البيان</th>
@@ -4705,8 +3674,8 @@
         rowHtmlList: itemsRows,
         colSpanCount: 4,
         emptyRowText: 'لا توجد أصناف في الفاتورة',
-        totalLabel: `إجمالي الفاتورة (${currencyArabicLabel(invCurr)}):`,
-        totalValueHtml: escapeHtml(fmt(inv.amount, invCurr))
+        totalLabel: 'إجمالي الفاتورة:',
+        totalValueHtml: `${fmtNumOnly(inv.amount)} ${escapeHtml(currencyArabicLabel(invCurr))}`
       });
     }
 
@@ -4719,7 +3688,6 @@
       let running = 0;
       const rowsHtml = txs.map(t => {
         const amt = Number(t.amount) || 0;
-        const c = normalizeCurrencyCode(t.currency || 'USD');
         const debit = t.side === 'credit' ? 0 : amt;
         const credit = t.side === 'credit' ? amt : 0;
         running += (debit - credit);
@@ -4731,12 +3699,12 @@
 
         return `
           <tr>
-            <td>${escapeHtml(t.date || '-')}</td>
-            <td>${invNoDisplay}</td>
-            <td>${descDisplay}</td>
-            <td>${debit > 0 ? fmt(debit, c) : '-'}</td>
-            <td>${credit > 0 ? fmt(credit, c) : '-'}</td>
-            <td>${fmt(Math.abs(running), c)}</td>
+            <td class="col-date">${escapeHtml(t.date || '-')}</td>
+            <td class="col-inv-no">${invNoDisplay}</td>
+            <td class="col-desc">${descDisplay}</td>
+            <td class="col-amt" style="color:var(--amt-green);font-weight:800;">${debit > 0 ? fmtNumOnly(debit) : '-'}</td>
+            <td class="col-amt" style="color:var(--amt-red);font-weight:800;">${credit > 0 ? fmtNumOnly(credit) : '-'}</td>
+            <td class="col-bal" style="color:${running >= 0 ? 'var(--amt-green)' : 'var(--amt-red)'};font-weight:900;">${fmtNumOnly(Math.abs(running))}</td>
           </tr>
         `;
       });
@@ -4744,7 +3712,7 @@
       const balMap = computePartyBalancesByCurrency(partyType, party.id);
       const activeTotals = Object.entries(balMap)
         .filter(([, v]) => Math.abs(Number(v) || 0) > 0.0001)
-        .map(([c, v]) => `${Math.abs(Number(v)).toLocaleString('en-US', { maximumFractionDigits: 2 })} ${escapeHtml(currencyArabicLabel(c))}`)
+        .map(([c, v]) => `${fmtNumOnly(Math.abs(Number(v)))} ${escapeHtml(currencyArabicLabel(c))}`)
         .join(' | ') || '0 دولار';
 
       const focusInv = focusInvoiceId ? state.invoices.find(i => i.id === focusInvoiceId) : null;
@@ -4755,20 +3723,20 @@
         partyOrTitle: party.name,
         rightMetaHtml: `
           <div>رقم الفاتورة: <strong>${escapeHtml(headerRightNo)}</strong></div>
-          <div style="color:var(--muted);font-size:11px;">التاريخ: ${escapeHtml(headerRightDate)}</div>
+          <div class="col-date" style="color:var(--muted);font-size:11px;">التاريخ: ${escapeHtml(headerRightDate)}</div>
         `,
         tableHeadersHtml: `
           <th>التاريخ</th>
           <th>رقم الفاتورة</th>
           <th>البيان</th>
-          <th>عليه</th>
-          <th>له</th>
+          <th>مدين</th>
+          <th>دائن</th>
           <th>الرصيد</th>
         `,
         rowHtmlList: rowsHtml,
         colSpanCount: 6,
         emptyRowText: 'لا توجد حركات مسجلة',
-        totalLabel: 'إجمالي ما عليكم:',
+        totalLabel: 'إجمالي الرصيد:',
         totalValueHtml: escapeHtml(activeTotals)
       });
     }
@@ -4871,6 +3839,7 @@
     function deleteTransaction(txId) {
       if (!currentSession || currentSession.role !== 'manager') return;
       openConfirmModal('حذف هذه العملية؟', () => {
+        snapshotForUndo('حذف عملية');
         const tx = state.transactions.find(t => t.id === txId);
         if (tx) {
           applyTransactionStockEffect(tx.items, tx.partyType, tx.stockMode, tx.currency, -1);
@@ -4901,6 +3870,7 @@
       const reader = new FileReader();
       reader.onload = e => {
         try {
+          snapshotForUndo('استيراد نسخة احتياطية');
           state = Object.assign(defaultState(), JSON.parse(e.target.result));
           saveState();
           renderAll();
@@ -4986,17 +3956,32 @@
         if (toD && t.date > toD) return false;
         return true;
       });
-      document.getElementById('period-statement-summary').textContent = `عدد الحركات: ${txs.length}`;
+
+      const sumsByCurr = {};
+      txs.forEach(t => {
+        const c = normalizeCurrencyCode(t.currency || 'USD');
+        const amt = Number(t.amount) || 0;
+        const delta = t.side === 'credit' ? -amt : amt;
+        sumsByCurr[c] = (sumsByCurr[c] || 0) + delta;
+      });
+      const totalSummaryStr = Object.entries(sumsByCurr)
+        .filter(([, v]) => Math.abs(Number(v) || 0) > 0.0001)
+        .map(([c, v]) => `${fmtNumOnly(Math.abs(Number(v)))} ${currencyArabicLabel(c)}`)
+        .join(' | ') || '0 دولار';
+
+      document.getElementById('period-statement-summary').innerHTML = `
+        <div>عدد الحركات: ${txs.length} — الإجمالي: ${escapeHtml(totalSummaryStr)}</div>
+      `;
       document.getElementById('period-statement-table-wrap').innerHTML = `
-        <table>
-          <thead><tr><th>التاريخ</th><th>الجهة</th><th>رقم الفاتورة</th><th>البيان</th><th>عليه</th><th>له</th></tr></thead>
+        <table class="stmt-inv-table">
+          <thead><tr><th>التاريخ</th><th>رقم الفاتورة</th><th>البيان</th><th>مدين</th><th>دائن</th></tr></thead>
           <tbody>${txs.map(t => {
             const amt = Number(t.amount) || 0;
-            const debit = t.side === 'credit' ? '-' : fmt(amt, t.currency);
-            const credit = t.side === 'credit' ? fmt(amt, t.currency) : '-';
+            const debit = t.side === 'credit' ? '-' : fmtNumOnly(amt);
+            const credit = t.side === 'credit' ? fmtNumOnly(amt) : '-';
             const desc = (t.items && t.items.length) ? t.items.map(i => `${escapeHtml(i.itemName)} (${i.qty})`).join('، ') : escapeHtml(t.note || '-');
-            return `<tr><td>${escapeHtml(t.date)}</td><td>${escapeHtml(t.partyName)}</td><td>${escapeHtml(t.invoiceNo || '-')}</td><td>${desc}</td><td>${debit}</td><td>${credit}</td></tr>`;
-          }).join('') || '<tr><td colspan="6">لا توجد حركات</td></tr>'}</tbody>
+            return `<tr><td class="col-date">${escapeHtml(t.date)}</td><td class="col-inv-no">${escapeHtml(t.invoiceNo || '-')}</td><td class="col-desc">${escapeHtml(t.partyName)} - ${desc}</td><td class="col-amt" style="color:var(--amt-green);font-weight:800;">${debit}</td><td class="col-amt" style="color:var(--amt-red);font-weight:800;">${credit}</td></tr>`;
+          }).join('') || '<tr><td colspan="5">لا توجد حركات</td></tr>'}</tbody>
         </table>
       `;
     }
@@ -5028,7 +4013,66 @@
       return map;
     }
 
-    function renderActiveCurrencyStack(balanceMap, containerId, emptyLabel = '0 دولار') {
+    function computeObligationsBreakdown() {
+      const byCurr = {};
+      const items = [];
+
+      state.customers.forEach(c => {
+        const balMap = computePartyBalancesByCurrency('customer', c.id);
+        Object.entries(balMap).forEach(([curr, netVal]) => {
+          if (Number(netVal) < -0.0001) {
+            const obligationAmt = Math.abs(Number(netVal));
+            byCurr[curr] = (byCurr[curr] || 0) + obligationAmt;
+            items.push({ partyType: 'customer', partyId: c.id, name: c.name, roleLabel: 'عميل', amount: obligationAmt, currency: curr });
+          }
+        });
+      });
+
+      state.suppliers.forEach(s => {
+        const balMap = computePartyBalancesByCurrency('supplier', s.id);
+        Object.entries(balMap).forEach(([curr, netVal]) => {
+          if (Number(netVal) < -0.0001) {
+            const obligationAmt = Math.abs(Number(netVal));
+            byCurr[curr] = (byCurr[curr] || 0) + obligationAmt;
+            items.push({ partyType: 'supplier', partyId: s.id, name: s.name, roleLabel: 'مورد', amount: obligationAmt, currency: curr });
+          }
+        });
+      });
+
+      return { byCurr, items };
+    }
+
+    function openObligationsDetailsModal() {
+      const { items } = computeObligationsBreakdown();
+      document.getElementById('custom-modal-title').textContent = 'تفاصيل الالتزامات المستحقة';
+      if (items.length === 0) {
+        document.getElementById('custom-modal-body').innerHTML = `
+          <div style="text-align:center;padding:16px;font-weight:800;color:var(--amt-green);">
+            لا توجد أي التزامات مالية مستحقة حالياً.
+          </div>
+        `;
+      } else {
+        document.getElementById('custom-modal-body').innerHTML = `
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            ${items.map(it => `
+              <div onclick="closeCustomModal(); jumpToParty('${it.partyType}', '${it.partyId}')" style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:#fef2f2;border:1px solid #fca5a5;border-radius:10px;cursor:pointer;">
+                <div>
+                  <div style="font-weight:900;color:var(--ink);font-size:12.5px;">${escapeHtml(it.name)}</div>
+                  <div style="font-size:10.5px;font-weight:700;color:var(--muted);">${escapeHtml(it.roleLabel)}</div>
+                </div>
+                <span class="amt-badge-red">${fmtNumOnly(it.amount)} ${escapeHtml(currencyArabicLabel(it.currency))}</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+      document.getElementById('custom-modal-actions').innerHTML = `
+        <button type="button" class="act-btn primary sm" onclick="closeCustomModal()">إغلاق</button>
+      `;
+      document.getElementById('custom-modal').classList.remove('hidden');
+    }
+
+    function renderSignedCurrencyStack(balanceMap, containerId, emptyLabel = '0 دولار', forceColorClass = null) {
       const entries = Object.entries(balanceMap).filter(([, val]) => Math.abs(Number(val) || 0) > 0.0001);
       const el = document.getElementById(containerId);
       if (entries.length === 0) {
@@ -5036,32 +4080,62 @@
         return;
       }
       el.innerHTML = entries.map(([curr, val]) => {
-        const absVal = Math.abs(Number(val) || 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
-        return `<div class="stat-curr-line">${absVal} ${escapeHtml(currencyArabicLabel(curr))}</div>`;
+        const num = Number(val) || 0;
+        const absVal = fmtNumOnly(Math.abs(num));
+        const cls = forceColorClass || (num >= 0 ? 'amt-green' : 'amt-red');
+        return `<div class="stat-curr-line ${cls}">${absVal} ${escapeHtml(currencyArabicLabel(curr))}</div>`;
       }).join('');
     }
 
     function renderInlineActiveCurrencies(balanceMap) {
       const entries = Object.entries(balanceMap).filter(([, val]) => Math.abs(Number(val) || 0) > 0.0001);
-      if (entries.length === 0) return '<span style="font-size:10.5px;color:var(--muted);">لا يوجد رصيد</span>';
-      return `<div class="currency-stack-badge">${entries.map(([curr, val]) =>
-        `<span>${Math.abs(Number(val) || 0).toLocaleString('en-US', { maximumFractionDigits: 2 })} ${escapeHtml(currencyArabicLabel(curr))}</span>`
-      ).join('')}</div>`;
+      if (entries.length === 0) return '<span style="font-size:10.5px;color:var(--muted);">0</span>';
+      return `<div class="currency-stack-badge">${entries.map(([curr, val]) => {
+        const num = Number(val) || 0;
+        const absVal = fmtNumOnly(Math.abs(num));
+        if (num >= 0) {
+          return `<span class="amt-badge-green">${absVal} ${escapeHtml(currencyArabicLabel(curr))}</span>`;
+        } else {
+          return `<span class="amt-badge-red">${absVal} ${escapeHtml(currencyArabicLabel(curr))}</span>`;
+        }
+      }).join('')}</div>`;
     }
 
     function renderAll() {
+      updateUndoButtonUI();
       const custTotals = computePartyBalancesByCurrency('customer');
       const supTotals = computePartyBalancesByCurrency('supplier');
+      const { byCurr: obligationsByCurr } = computeObligationsBreakdown();
+
       const allCurrs = getAllCurrencies();
-      const netBalance = {};
+      const netDifferenceByCurr = {};
+
       allCurrs.forEach(c => {
-        const val = (custTotals[c] || 0) - (supTotals[c] || 0);
-        if (Math.abs(val) > 0.0001) netBalance[c] = val;
+        let totalOnThemGreen = 0;
+        let totalForThemRed = 0;
+
+        state.customers.forEach(cust => {
+          const b = computePartyBalancesByCurrency('customer', cust.id)[c] || 0;
+          if (b > 0.0001) totalOnThemGreen += b;
+          else if (b < -0.0001) totalForThemRed += Math.abs(b);
+        });
+
+        state.suppliers.forEach(sup => {
+          const b = computePartyBalancesByCurrency('supplier', sup.id)[c] || 0;
+          if (b > 0.0001) totalOnThemGreen += b;
+          else if (b < -0.0001) totalForThemRed += Math.abs(b);
+        });
+
+        const diff = totalOnThemGreen - totalForThemRed;
+        if (Math.abs(diff) > 0.0001) {
+          netDifferenceByCurr[c] = diff;
+        }
       });
 
-      renderActiveCurrencyStack(custTotals, 'stat-customers-stack', '0 دولار');
-      renderActiveCurrencyStack(supTotals, 'stat-suppliers-stack', '0 دولار');
-      renderActiveCurrencyStack(netBalance, 'stat-balance-stack', '0 دولار');
+      renderSignedCurrencyStack(custTotals, 'stat-customers-stack', '0 دولار');
+      renderSignedCurrencyStack(supTotals, 'stat-suppliers-stack', '0 دولار');
+      renderSignedCurrencyStack(obligationsByCurr, 'stat-obligations-stack', '0 دولار', 'amt-red');
+      renderSignedCurrencyStack(netDifferenceByCurr, 'stat-balance-stack', '0 دولار');
 
       const lowItems = state.inventory.filter(i => (Number(i.minAlert) || 0) > 0 && (Number(i.qty) || 0) <= (Number(i.minAlert) || 0));
       const alertBox = document.getElementById('low-stock-alert-box');
@@ -5188,6 +4262,7 @@
         const forHim = t.side === 'credit' ? amt : 0;
         running[c] = (running[c] || 0) + (onHim - forHim);
         const bal = running[c];
+        const balColor = bal >= 0 ? 'var(--amt-green)' : 'var(--amt-red)';
         const descText = (t.items && t.items.length > 0)
           ? t.items.map(i => `${escapeHtml(i.itemName)} (${i.qty})`).join('، ')
           : escapeHtml(t.note || '-');
@@ -5199,11 +4274,14 @@
             <td>${escapeHtml(t.date)}</td>
             <td>${escapeHtml(t.invoiceNo || '-')}</td>
             <td>${descText}</td>
-            <td>${onHim ? fmt(onHim, c) : '-'}</td>
-            <td>${forHim ? fmt(forHim, c) : '-'}</td>
-            <td>${fmt(Math.abs(bal), c)} (${bal >= 0 ? 'عليه' : 'له'})</td>
+            <td style="color:var(--amt-green);font-weight:800;">${onHim ? fmt(onHim, c) : '-'}</td>
+            <td style="color:var(--amt-red);font-weight:800;">${forHim ? fmt(forHim, c) : '-'}</td>
+            <td style="color:${balColor};font-weight:900;">${fmt(Math.abs(bal), c)}</td>
             <td>${previewBtn}</td>
-            <td class="manager-only"><button type="button" class="act-btn danger sm" onclick="deleteTransaction('${t.id}')">✕</button></td>
+            <td class="manager-only" style="white-space:nowrap;">
+              <button type="button" class="act-btn warn sm" onclick="openEditTransactionModal('${t.id}')">تعديل</button>
+              <button type="button" class="act-btn danger sm" onclick="deleteTransaction('${t.id}')">✕</button>
+            </td>
           </tr>
         `;
       }).join('') || '<tr><td colspan="8" style="text-align:center;">لا توجد عمليات</td></tr>';
@@ -5230,6 +4308,7 @@
         const forHim = t.side === 'credit' ? amt : 0;
         running[c] = (running[c] || 0) + (onHim - forHim);
         const bal = running[c];
+        const balColor = bal >= 0 ? 'var(--amt-green)' : 'var(--amt-red)';
 
         const refOrDesc = t.side === 'debit'
           ? `رقم الفاتورة: - | ${escapeHtml(t.note || '')}`
@@ -5239,10 +4318,13 @@
           <tr>
             <td>${escapeHtml(t.date)}</td>
             <td>${refOrDesc}</td>
-            <td>${onHim ? fmt(onHim, c) : '-'}</td>
-            <td>${forHim ? fmt(forHim, c) : '-'}</td>
-            <td>${fmt(Math.abs(bal), c)} (${bal >= 0 ? 'عليه' : 'له'})</td>
-            <td class="manager-only"><button type="button" class="act-btn danger sm" onclick="deleteTransaction('${t.id}')">✕</button></td>
+            <td style="color:var(--amt-green);font-weight:800;">${onHim ? fmt(onHim, c) : '-'}</td>
+            <td style="color:var(--amt-red);font-weight:800;">${forHim ? fmt(forHim, c) : '-'}</td>
+            <td style="color:${balColor};font-weight:900;">${fmt(Math.abs(bal), c)}</td>
+            <td class="manager-only" style="white-space:nowrap;">
+              <button type="button" class="act-btn warn sm" onclick="openEditTransactionModal('${t.id}')">تعديل</button>
+              <button type="button" class="act-btn danger sm" onclick="deleteTransaction('${t.id}')">✕</button>
+            </td>
           </tr>
         `;
       }).join('') || '<tr><td colspan="6" style="text-align:center;">لا توجد عمليات</td></tr>';
@@ -5250,6 +4332,7 @@
     }
 
     initLineContainers();
+    updateUndoButtonUI();
   </script>
 </body>
-  </html>
+</html>
