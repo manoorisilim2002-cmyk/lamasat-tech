@@ -811,6 +811,7 @@
     .act-btn.danger { background: var(--danger); color: #ffffff; }
     .act-btn.warn { background: #d97706; color: #ffffff; }
     .act-btn.undo { background: #334155; color: #ffffff; }
+    .act-btn.redo { background: #0f766e; color: #ffffff; }
     .act-btn.ghost { background: #e2e8f0; color: var(--ink); }
     .act-btn.sm { padding: 4px 8px; font-size: 11px; }
 
@@ -1311,15 +1312,16 @@
       </svg>
     </header>
 
-    <!-- Global Search + Undo Bar -->
+    <!-- Global Search + Undo / Redo Bar -->
     <section class="global-search-box" aria-label="بحث شامل">
-      <div style="display:flex;gap:6px;align-items:center;">
+      <div style="display:flex;gap:5px;align-items:center;">
         <div class="global-search-input-wrap" style="flex:1;">
           <span>🔍</span>
           <input type="text" id="global-search-input" placeholder="بحث شامل: عميل، مورد، صنف، فاتورة، عملية..." oninput="renderGlobalSearch()" onfocus="renderGlobalSearch()" />
           <button type="button" id="clear-global-search-btn" class="act-btn ghost sm hidden" onclick="clearGlobalSearch()">✕</button>
         </div>
         <button type="button" id="undo-action-btn" class="act-btn undo sm" onclick="undoLastChange()" disabled title="التراجع عن آخر إضافة أو تعديل أو حذف">↩ رجوع للخلف</button>
+        <button type="button" id="redo-action-btn" class="act-btn redo sm" onclick="redoLastChange()" disabled title="إعادة العملية بعد التراجع">↪ التقدم للأمام</button>
       </div>
       <div id="global-search-results" class="global-search-results hidden"></div>
     </section>
@@ -1893,11 +1895,11 @@
   <div id="toast-banner" class="toast-banner hidden"></div>
 
   <script>
-    const STORAGE_KEY = 'lamasat_tech_v14_data';
+    const STORAGE_KEY = 'lamasat_tech_v16_data';
     const BASE_CURRENCIES = ['USD', 'YER', 'SAR'];
     const FIXED_USERNAME = 'لمسات التقنية';
     const ROWS_PER_A4_PAGE = 18;
-    const MAX_UNDO_STEPS = 25;
+    const MAX_HISTORY_STEPS = 25;
 
     function buildOfficialLetterheadHtml() {
       return `
@@ -1952,6 +1954,7 @@
 
     let state = loadState();
     let undoStack = [];
+    let redoStack = [];
     let currentSession = null;
     let editingInventoryId = null;
     let editingInvoiceId = null;
@@ -1998,28 +2001,29 @@
       showToast._t = setTimeout(() => el.classList.add('hidden'), 2800);
     }
 
-    function snapshotForUndo(actionLabel = 'تغيير') {
-      undoStack.push({
-        label: actionLabel,
-        data: JSON.parse(JSON.stringify(state))
+    function stripInvoiceNumberLetters(val) {
+      const raw = String(val || '').trim();
+      if (!raw) return '';
+      const digitsOnly = raw.replace(/[^0-9]/g, '');
+      return digitsOnly || raw.replace(/[A-Za-z\-_]+/g, '').trim();
+    }
+
+    function getNextInvoiceNumber() {
+      let maxNum = 999;
+      state.invoices.forEach(inv => {
+        const cleaned = stripInvoiceNumberLetters(inv.id);
+        const n = parseInt(cleaned, 10);
+        if (!Number.isNaN(n) && n >= maxNum) maxNum = n;
       });
-      if (undoStack.length > MAX_UNDO_STEPS) {
-        undoStack.shift();
-      }
-      updateUndoButtonUI();
+      state.transactions.forEach(tx => {
+        const cleaned = stripInvoiceNumberLetters(tx.invoiceNo || tx.invoiceId || '');
+        const n = parseInt(cleaned, 10);
+        if (!Number.isNaN(n) && n >= maxNum) maxNum = n;
+      });
+      return String(Math.max(1000, maxNum + 1));
     }
 
-    function updateUndoButtonUI() {
-      const btn = document.getElementById('undo-action-btn');
-      if (!btn) return;
-      btn.disabled = undoStack.length === 0;
-      btn.textContent = undoStack.length > 0 ? `↩ رجوع (${undoStack.length})` : '↩ رجوع للخلف';
-    }
-
-    function undoLastChange() {
-      if (undoStack.length === 0) return showToast('لا توجد خطوات سابقة للتراجع');
-      const prev = undoStack.pop();
-      state = Object.assign(defaultState(), prev.data);
+    function syncStateToCloudOrLocal(toastMsg = '') {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       if (currentSession) {
         supabaseClient.from('lamasat_data')
@@ -2028,9 +2032,62 @@
             if (error) showToast('تعذر المزامنة السحابية: ' + error.message);
           });
       }
-      updateUndoButtonUI();
+      updateHistoryButtonsUI();
       renderAll();
-      showToast(`تم التراجع عن: ${prev.label}`);
+      if (toastMsg) showToast(toastMsg);
+    }
+
+    function snapshotForUndo(actionLabel = 'تغيير') {
+      undoStack.push({
+        label: actionLabel,
+        data: JSON.parse(JSON.stringify(state))
+      });
+      if (undoStack.length > MAX_HISTORY_STEPS) {
+        undoStack.shift();
+      }
+      redoStack = [];
+      updateHistoryButtonsUI();
+    }
+
+    function updateHistoryButtonsUI() {
+      const undoBtn = document.getElementById('undo-action-btn');
+      const redoBtn = document.getElementById('redo-action-btn');
+      if (undoBtn) {
+        undoBtn.disabled = undoStack.length === 0;
+        undoBtn.textContent = undoStack.length > 0 ? `↩ رجوع (${undoStack.length})` : '↩ رجوع للخلف';
+      }
+      if (redoBtn) {
+        redoBtn.disabled = redoStack.length === 0;
+        redoBtn.textContent = redoStack.length > 0 ? `↪ تقدم (${redoStack.length})` : '↪ التقدم للأمام';
+      }
+    }
+
+    function undoLastChange() {
+      if (undoStack.length === 0) return showToast('لا توجد خطوات سابقة للتراجع');
+      const prev = undoStack.pop();
+      redoStack.push({
+        label: prev.label,
+        data: JSON.parse(JSON.stringify(state))
+      });
+      if (redoStack.length > MAX_HISTORY_STEPS) {
+        redoStack.shift();
+      }
+      state = Object.assign(defaultState(), prev.data);
+      syncStateToCloudOrLocal(`تم التراجع عن: ${prev.label}`);
+    }
+
+    function redoLastChange() {
+      if (redoStack.length === 0) return showToast('لا توجد خطوات للتقدم للأمام');
+      const next = redoStack.pop();
+      undoStack.push({
+        label: next.label,
+        data: JSON.parse(JSON.stringify(state))
+      });
+      if (undoStack.length > MAX_HISTORY_STEPS) {
+        undoStack.shift();
+      }
+      state = Object.assign(defaultState(), next.data);
+      syncStateToCloudOrLocal(`تمت إعادة: ${next.label}`);
     }
 
     function openConfirmModal(message, onYes) {
@@ -2153,7 +2210,7 @@
 
         setDefaultDates();
         initLineContainers();
-        updateUndoButtonUI();
+        updateHistoryButtonsUI();
         applyRolePermissions();
         navigateTo('dashboard');
 
@@ -2430,7 +2487,7 @@
         i.name && i.name.toLowerCase().includes(q)
       );
       const invMatches = state.invoices.filter(v =>
-        (v.id && v.id.toLowerCase().includes(q)) ||
+        (v.id && stripInvoiceNumberLetters(v.id).toLowerCase().includes(q)) ||
         (v.customerName && v.customerName.toLowerCase().includes(q)) ||
         (v.note && v.note.toLowerCase().includes(q)) ||
         (v.items || []).some(it => it.itemName && it.itemName.toLowerCase().includes(q))
@@ -2438,7 +2495,7 @@
       const txMatches = state.transactions.filter(t =>
         (t.partyName && t.partyName.toLowerCase().includes(q)) ||
         (t.note && t.note.toLowerCase().includes(q)) ||
-        (t.invoiceNo && t.invoiceNo.toLowerCase().includes(q)) ||
+        (t.invoiceNo && stripInvoiceNumberLetters(t.invoiceNo).toLowerCase().includes(q)) ||
         (t.items || []).some(it => it.itemName && it.itemName.toLowerCase().includes(q))
       );
 
@@ -2478,7 +2535,7 @@
         html += `<div class="search-group-title">الفواتير (${invMatches.length})</div>`;
         html += invMatches.slice(0, 5).map(v => `
           <div class="search-result-row" onclick="clearGlobalSearch(); openInvoicePreviewModal('${v.id}');">
-            <span>🧾 ${escapeHtml(v.id)} — ${escapeHtml(v.customerName)}</span>
+            <span>🧾 ${escapeHtml(stripInvoiceNumberLetters(v.id))} — ${escapeHtml(v.customerName)}</span>
             <span class="ac-meta">${fmt(v.amount, v.currency)}</span>
           </div>
         `).join('');
@@ -2543,7 +2600,7 @@
               total: totalVal,
               currency: normalizeCurrencyCode(tx.currency || 'USD'),
               date: tx.date || '-',
-              ref: tx.invoiceNo || tx.note || '-'
+              ref: stripInvoiceNumberLetters(tx.invoiceNo) || tx.note || '-'
             };
             if (tx.partyType === 'supplier') purchases.push(entry);
             else sales.push(entry);
@@ -2559,7 +2616,7 @@
             total: Number(tx.amount || 0),
             currency: normalizeCurrencyCode(tx.currency || 'USD'),
             date: tx.date || '-',
-            ref: tx.invoiceNo || tx.note || '-'
+            ref: stripInvoiceNumberLetters(tx.invoiceNo) || tx.note || '-'
           };
           if (tx.partyType === 'supplier') purchases.push(entry);
           else sales.push(entry);
@@ -3410,7 +3467,7 @@
         return;
       }
 
-      const invoiceNo = document.getElementById('sup-tx-invoice-no').value.trim();
+      const invoiceNo = stripInvoiceNumberLetters(document.getElementById('sup-tx-invoice-no').value.trim());
       const stockMode = document.getElementById('sup-tx-stock-mode').value;
       const items = collectSupLines();
       const itemsCostSum = items.reduce((s, it) => s + (Number(it.qty) * Number(it.costPrice || 0)), 0);
@@ -3456,6 +3513,16 @@
         ? `<option value="${escapeHtml(curCurr)}" selected>${escapeHtml(curCurr)}</option>`
         : '');
 
+      const currentItems = Array.isArray(tx.items) ? tx.items : [];
+      const itemsRowsHtml = currentItems.map((it, idx) => `
+        <div class="edit-tx-item-row" data-idx="${idx}" style="display:grid;grid-template-columns:1.6fr 0.7fr 0.85fr auto;gap:5px;background:#f8fafc;padding:5px;border-radius:8px;margin-bottom:5px;align-items:center;">
+          <input type="text" class="edit-it-name" value="${escapeHtml(it.itemName || '')}" placeholder="الصنف" style="padding:5px 6px;border:1px solid #cbd5e1;border-radius:7px;font-size:11.5px;" />
+          <input type="number" min="1" class="edit-it-qty" value="${Number(it.qty || 1)}" placeholder="العدد" style="padding:5px 6px;border:1px solid #cbd5e1;border-radius:7px;font-size:11.5px;" />
+          <input type="number" step="0.01" min="0" class="edit-it-price" value="${Number(it.unitPrice || it.costPrice || 0)}" placeholder="السعر" style="padding:5px 6px;border:1px solid #cbd5e1;border-radius:7px;font-size:11.5px;" />
+          <button type="button" class="act-btn danger sm" onclick="this.parentElement.remove(); recalcEditTxAmount();">✕</button>
+        </div>
+      `).join('');
+
       document.getElementById('custom-modal-title').textContent = `تعديل عملية — ${tx.partyName}`;
       document.getElementById('custom-modal-body').innerHTML = `
         <div style="display:flex;flex-direction:column;gap:8px;">
@@ -3463,8 +3530,15 @@
             <input type="date" id="edit-tx-date" value="${escapeHtml(tx.date || todayISO())}" style="width:100%;padding:6px 8px;border:1px solid #cbd5e1;border-radius:9px;margin-top:3px;" />
           </label>
           <label style="font-size:11.5px;font-weight:800;">رقم الفاتورة:
-            <input type="text" id="edit-tx-invno" value="${escapeHtml(tx.invoiceNo || '')}" style="width:100%;padding:6px 8px;border:1px solid #cbd5e1;border-radius:9px;margin-top:3px;" />
+            <input type="text" id="edit-tx-invno" value="${escapeHtml(stripInvoiceNumberLetters(tx.invoiceNo || ''))}" style="width:100%;padding:6px 8px;border:1px solid #cbd5e1;border-radius:9px;margin-top:3px;" />
           </label>
+          <div style="background:#f1f5f9;border-radius:10px;padding:7px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+              <span style="font-size:11.5px;font-weight:800;color:var(--blue-dark);">الأصناف المرتبطة بالعملية:</span>
+              <button type="button" class="act-btn gold sm" onclick="addEditTxItemRow()">+ إضافة صنف</button>
+            </div>
+            <div id="edit-tx-items-list">${itemsRowsHtml || '<div style="font-size:11px;color:var(--muted);">لا توجد أصناف مسجلة في هذه العملية</div>'}</div>
+          </div>
           <label style="font-size:11.5px;font-weight:800;">البيان / الوصف:
             <input type="text" id="edit-tx-note" value="${escapeHtml(tx.note || '')}" style="width:100%;padding:6px 8px;border:1px solid #cbd5e1;border-radius:9px;margin-top:3px;" />
           </label>
@@ -3491,24 +3565,90 @@
       document.getElementById('custom-modal').classList.remove('hidden');
     }
 
+    function addEditTxItemRow() {
+      const list = document.getElementById('edit-tx-items-list');
+      if (!list) return;
+      if (list.querySelectorAll('.edit-tx-item-row').length === 0) {
+        list.innerHTML = '';
+      }
+      const div = document.createElement('div');
+      div.className = 'edit-tx-item-row';
+      div.style.cssText = 'display:grid;grid-template-columns:1.6fr 0.7fr 0.85fr auto;gap:5px;background:#f8fafc;padding:5px;border-radius:8px;margin-bottom:5px;align-items:center;';
+      div.innerHTML = `
+        <input type="text" class="edit-it-name" value="" placeholder="الصنف" style="padding:5px 6px;border:1px solid #cbd5e1;border-radius:7px;font-size:11.5px;" />
+        <input type="number" min="1" class="edit-it-qty" value="1" placeholder="العدد" style="padding:5px 6px;border:1px solid #cbd5e1;border-radius:7px;font-size:11.5px;" />
+        <input type="number" step="0.01" min="0" class="edit-it-price" value="0" placeholder="السعر" style="padding:5px 6px;border:1px solid #cbd5e1;border-radius:7px;font-size:11.5px;" />
+        <button type="button" class="act-btn danger sm" onclick="this.parentElement.remove(); recalcEditTxAmount();">✕</button>
+      `;
+      list.appendChild(div);
+    }
+
+    function recalcEditTxAmount() {
+      const rows = document.querySelectorAll('#edit-tx-items-list .edit-tx-item-row');
+      let sum = 0;
+      rows.forEach(r => {
+        const q = Number(r.querySelector('.edit-it-qty')?.value) || 0;
+        const p = Number(r.querySelector('.edit-it-price')?.value) || 0;
+        if (q > 0 && p > 0) sum += q * p;
+      });
+      const amtInp = document.getElementById('edit-tx-amt');
+      if (amtInp && sum > 0) amtInp.value = sum;
+    }
+
     function saveEditedTransaction(txId) {
       if (!currentSession || currentSession.role !== 'manager') return;
       const tx = state.transactions.find(t => t.id === txId);
       if (!tx) return;
 
       const newDate = document.getElementById('edit-tx-date').value || tx.date || todayISO();
-      const newInvNo = document.getElementById('edit-tx-invno').value.trim();
-      const newNote = document.getElementById('edit-tx-note').value.trim();
-      const newAmt = Number(document.getElementById('edit-tx-amt').value) || 0;
+      const newInvNo = stripInvoiceNumberLetters(document.getElementById('edit-tx-invno').value.trim());
       const newCurr = normalizeCurrencyCode(document.getElementById('edit-tx-curr').value || tx.currency || 'USD');
       const newSide = document.getElementById('edit-tx-side').value;
+
+      const updatedItems = [];
+      document.querySelectorAll('#edit-tx-items-list .edit-tx-item-row').forEach(r => {
+        const itemName = (r.querySelector('.edit-it-name')?.value || '').trim();
+        const qty = Number(r.querySelector('.edit-it-qty')?.value) || 0;
+        const unitPrice = Number(r.querySelector('.edit-it-price')?.value) || 0;
+        if (itemName && qty > 0) {
+          updatedItems.push({
+            itemName,
+            qty,
+            unitPrice,
+            costPrice: unitPrice,
+            sellPrice: unitPrice,
+            lineTotal: qty * unitPrice
+          });
+        }
+      });
+
+      const itemsSum = updatedItems.reduce((s, it) => s + it.lineTotal, 0);
+      const rawAmtInp = Number(document.getElementById('edit-tx-amt').value) || 0;
+      const newAmt = rawAmtInp > 0 ? rawAmtInp : itemsSum;
+      const rawNote = document.getElementById('edit-tx-note').value.trim();
+      const newNote = rawNote || (updatedItems.length > 0 ? updatedItems.map(i => `${i.itemName} (${i.qty})`).join('، ') : '');
 
       if (newAmt <= 0) return showToast('أدخل مبلغاً صحيحاً');
 
       snapshotForUndo('تعديل عملية');
 
+      const oldItems = Array.isArray(tx.items) ? tx.items : [];
+      const oldMode = tx.stockMode || (tx.partyType === 'supplier' && tx.side === 'credit' ? 'add' : (tx.partyType === 'customer' && tx.side === 'debit' ? 'deduct' : 'none'));
+      const newMode = updatedItems.length > 0
+        ? (tx.partyType === 'supplier' && newSide === 'credit' ? 'add' : (tx.partyType === 'customer' && newSide === 'debit' ? 'deduct' : oldMode))
+        : 'none';
+
+      if (oldItems.length > 0 && oldMode !== 'none') {
+        applyTransactionStockEffect(oldItems, tx.partyType, oldMode, tx.currency, -1);
+      }
+      if (updatedItems.length > 0 && newMode !== 'none') {
+        applyTransactionStockEffect(updatedItems, tx.partyType, newMode, newCurr, 1);
+      }
+
       tx.date = newDate;
       tx.invoiceNo = newInvNo;
+      tx.items = updatedItems;
+      tx.stockMode = newMode;
       tx.note = newNote;
       tx.amount = newAmt;
       tx.currency = newCurr;
@@ -3518,6 +3658,7 @@
         const linkedInv = state.invoices.find(i => i.id === tx.invoiceId);
         if (linkedInv) {
           linkedInv.date = newDate;
+          linkedInv.items = updatedItems;
           linkedInv.note = newNote;
           linkedInv.amount = newAmt;
           linkedInv.currency = newCurr;
@@ -3559,11 +3700,11 @@
           applyTransactionStockEffect(oldInv.items, 'customer', 'deduct', currency, 1);
         }
         if (linkedTx) {
-          Object.assign(linkedTx, { partyId: cust.id, partyName: cust.name, date, amount, currency, side, items, note: note || editingInvoiceId });
+          Object.assign(linkedTx, { partyId: cust.id, partyName: cust.name, date, amount, currency, side, items, note: note || stripInvoiceNumberLetters(editingInvoiceId) });
         }
         editingInvoiceId = null;
       } else {
-        const invId = 'INV-' + Date.now().toString().slice(-6);
+        const invId = getNextInvoiceNumber();
         state.invoices.push({
           id: invId,
           date,
@@ -3604,7 +3745,8 @@
       const inv = state.invoices.find(i => i.id === invId);
       if (!inv) return;
       editingInvoiceId = invId;
-      document.getElementById('inv-form-title').textContent = `تعديل الفاتورة ${invId}`;
+      const cleanId = stripInvoiceNumberLetters(invId);
+      document.getElementById('inv-form-title').textContent = `تعديل الفاتورة ${cleanId}`;
       document.getElementById('inv-customer-name').value = inv.customerName;
       document.getElementById('inv-date').value = inv.date || todayISO();
       document.getElementById('inv-note').value = inv.note || '';
@@ -3641,6 +3783,7 @@
 
     function buildSingleInvoiceHtml(inv) {
       const invCurr = normalizeCurrencyCode(inv.currency || 'YER');
+      const cleanInvNo = stripInvoiceNumberLetters(inv.id);
       const itemsRows = (Array.isArray(inv.items) && inv.items.length > 0)
         ? inv.items.map(it => `
             <tr>
@@ -3662,7 +3805,7 @@
       return buildFullA4PagesHtml({
         partyOrTitle: inv.customerName,
         rightMetaHtml: `
-          <div>رقم الفاتورة: <strong>${escapeHtml(inv.id)}</strong></div>
+          <div>رقم الفاتورة: <strong>${escapeHtml(cleanInvNo)}</strong></div>
           <div class="col-date" style="color:var(--muted);font-size:11px;">التاريخ: ${escapeHtml(inv.date || '-')}</div>
         `,
         tableHeadersHtml: `
@@ -3692,7 +3835,8 @@
         const credit = t.side === 'credit' ? amt : 0;
         running += (debit - credit);
 
-        const invNoDisplay = (isSup && t.side === 'debit') ? '-' : escapeHtml(t.invoiceNo || '-');
+        const cleanTxInv = stripInvoiceNumberLetters(t.invoiceNo);
+        const invNoDisplay = (isSup && t.side === 'debit') ? '-' : escapeHtml(cleanTxInv || '-');
         const descDisplay = (t.items && t.items.length > 0)
           ? t.items.map(it => `${escapeHtml(it.itemName)} (${it.qty})`).join('، ')
           : escapeHtml(t.note || '-');
@@ -3716,7 +3860,8 @@
         .join(' | ') || '0 دولار';
 
       const focusInv = focusInvoiceId ? state.invoices.find(i => i.id === focusInvoiceId) : null;
-      const headerRightNo = focusInv ? focusInv.id : (txs.length > 0 ? (txs[txs.length - 1].invoiceNo || 'كشف عام') : 'كشف عام');
+      const lastTxInv = txs.length > 0 ? stripInvoiceNumberLetters(txs[txs.length - 1].invoiceNo) : '';
+      const headerRightNo = focusInv ? stripInvoiceNumberLetters(focusInv.id) : (lastTxInv || 'كشف عام');
       const headerRightDate = focusInv ? focusInv.date : todayISO();
 
       return buildFullA4PagesHtml({
@@ -3748,13 +3893,14 @@
 
       const party = (partyType === 'supplier' ? state.suppliers : state.customers).find(p => p.id === partyId);
       const labelName = party ? party.name : partyId;
+      const cleanFocusId = focusInvoiceId ? stripInvoiceNumberLetters(focusInvoiceId) : '';
       activeShareMeta = {
-        fileName: focusInvoiceId ? `فاتورة-${focusInvoiceId}-${labelName}.pdf` : `كشف-حساب-${labelName}.pdf`,
-        title: focusInvoiceId ? `فاتورة ${focusInvoiceId}` : `كشف حساب ${labelName}`
+        fileName: focusInvoiceId ? `فاتورة-${cleanFocusId}-${labelName}.pdf` : `كشف-حساب-${labelName}.pdf`,
+        title: focusInvoiceId ? `فاتورة ${cleanFocusId}` : `كشف حساب ${labelName}`
       };
 
       document.getElementById('custom-modal-title').textContent = focusInvoiceId
-        ? `معاينة الفاتورة ${focusInvoiceId}`
+        ? `معاينة الفاتورة ${cleanFocusId}`
         : (partyType === 'supplier' ? 'كشف حساب المورد' : 'كشف حساب العميل');
       document.getElementById('custom-modal-body').innerHTML = html;
       document.getElementById('custom-modal-actions').innerHTML = `
@@ -3780,7 +3926,7 @@
         <div style="display:flex;flex-direction:column;gap:6px;">
           ${custInvoices.map(inv => `
             <button type="button" class="act-btn ghost" style="display:flex;justify-content:space-between;align-items:center;padding:9px 11px;border:1px solid #bfdbfe;" onclick="openInvoicePreviewModal('${inv.id}')">
-              <span>فاتورة #${escapeHtml(inv.id)} — ${escapeHtml(inv.date)}</span>
+              <span>فاتورة #${escapeHtml(stripInvoiceNumberLetters(inv.id))} — ${escapeHtml(inv.date)}</span>
               <strong style="color:var(--blue-dark);">${fmt(inv.amount, inv.currency)}</strong>
             </button>
           `).join('')}
@@ -3797,12 +3943,13 @@
       const inv = state.invoices.find(i => i.id === invId);
       if (!inv) return;
       const html = buildSingleInvoiceHtml(inv);
+      const cleanInvNo = stripInvoiceNumberLetters(inv.id);
       activeShareMeta = {
-        fileName: `فاتورة-${inv.id}-${inv.customerName}.pdf`,
-        title: `فاتورة ${inv.id}`
+        fileName: `فاتورة-${cleanInvNo}-${inv.customerName}.pdf`,
+        title: `فاتورة ${cleanInvNo}`
       };
 
-      document.getElementById('custom-modal-title').textContent = `معاينة الفاتورة ${inv.id}`;
+      document.getElementById('custom-modal-title').textContent = `معاينة الفاتورة ${cleanInvNo}`;
       document.getElementById('custom-modal-body').innerHTML = html;
       document.getElementById('custom-modal-actions').innerHTML = `
         <button type="button" class="act-btn primary sm" onclick="printInvoiceTemplate()">🖨️ طباعة</button>
@@ -3885,7 +4032,7 @@
     function buildRecentActivities() {
       const list = [];
       state.invoices.slice().reverse().forEach(inv => {
-        list.push({ text: `تم تسجيل فاتورة جديدة رقم ${inv.id}# — ${inv.customerName}`, dot: '#2563eb' });
+        list.push({ text: `تم تسجيل فاتورة جديدة رقم ${stripInvoiceNumberLetters(inv.id)}# — ${inv.customerName}`, dot: '#2563eb' });
       });
       state.inventory.slice().reverse().forEach(item => {
         list.push({ text: `تم إضافة صنف جديد : ${item.name}`, dot: '#16a34a' });
@@ -3899,7 +4046,7 @@
 
       if (list.length === 0) {
         return [
-          { text: 'تم تسجيل فاتورة جديدة رقم 1005#', dot: '#2563eb' },
+          { text: 'تم تسجيل فاتورة جديدة رقم 1000#', dot: '#2563eb' },
           { text: 'تم إضافة صنف جديد : حبر إبسون', dot: '#16a34a' },
           { text: 'تم سداد مبلغ من عميل: أحمد محمد', dot: '#eab308' }
         ];
@@ -3980,7 +4127,7 @@
             const debit = t.side === 'credit' ? '-' : fmtNumOnly(amt);
             const credit = t.side === 'credit' ? fmtNumOnly(amt) : '-';
             const desc = (t.items && t.items.length) ? t.items.map(i => `${escapeHtml(i.itemName)} (${i.qty})`).join('، ') : escapeHtml(t.note || '-');
-            return `<tr><td class="col-date">${escapeHtml(t.date)}</td><td class="col-inv-no">${escapeHtml(t.invoiceNo || '-')}</td><td class="col-desc">${escapeHtml(t.partyName)} - ${desc}</td><td class="col-amt" style="color:var(--amt-green);font-weight:800;">${debit}</td><td class="col-amt" style="color:var(--amt-red);font-weight:800;">${credit}</td></tr>`;
+            return `<tr><td class="col-date">${escapeHtml(t.date)}</td><td class="col-inv-no">${escapeHtml(stripInvoiceNumberLetters(t.invoiceNo) || '-')}</td><td class="col-desc">${escapeHtml(t.partyName)} - ${desc}</td><td class="col-amt" style="color:var(--amt-green);font-weight:800;">${debit}</td><td class="col-amt" style="color:var(--amt-red);font-weight:800;">${credit}</td></tr>`;
           }).join('') || '<tr><td colspan="5">لا توجد حركات</td></tr>'}</tbody>
         </table>
       `;
@@ -4102,7 +4249,7 @@
     }
 
     function renderAll() {
-      updateUndoButtonUI();
+      updateHistoryButtonsUI();
       const custTotals = computePartyBalancesByCurrency('customer');
       const supTotals = computePartyBalancesByCurrency('supplier');
       const { byCurr: obligationsByCurr } = computeObligationsBreakdown();
@@ -4224,7 +4371,7 @@
 
       document.getElementById('invoices-tbody').innerHTML = state.invoices.map(inv => `
         <tr>
-          <td>${escapeHtml(inv.id)}</td>
+          <td>${escapeHtml(stripInvoiceNumberLetters(inv.id))}</td>
           <td>${escapeHtml(inv.date)}</td>
           <td>${escapeHtml(inv.customerName)}</td>
           <td>${fmt(inv.amount, inv.currency)}</td>
@@ -4272,7 +4419,7 @@
         return `
           <tr>
             <td>${escapeHtml(t.date)}</td>
-            <td>${escapeHtml(t.invoiceNo || '-')}</td>
+            <td>${escapeHtml(stripInvoiceNumberLetters(t.invoiceNo) || '-')}</td>
             <td>${descText}</td>
             <td style="color:var(--amt-green);font-weight:800;">${onHim ? fmt(onHim, c) : '-'}</td>
             <td style="color:var(--amt-red);font-weight:800;">${forHim ? fmt(forHim, c) : '-'}</td>
@@ -4332,7 +4479,7 @@
     }
 
     initLineContainers();
-    updateUndoButtonUI();
+    updateHistoryButtonsUI();
   </script>
 </body>
 </html>
