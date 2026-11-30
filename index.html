@@ -1765,6 +1765,7 @@
     <div id="view-invoices" class="app-view hidden">
       <div class="subview-card manager-only">
         <h3 id="inv-form-title">إنشاء فاتورة جديدة</h3>
+        <input type="hidden" id="inv-source-op-id" value="" />
         <div class="field-grid">
           <input type="text" id="inv-customer-name" list="customers-datalist" placeholder="اسم العميل" style="flex:1;min-width:140px;" />
           <datalist id="customers-datalist"></datalist>
@@ -1895,7 +1896,7 @@
   <div id="toast-banner" class="toast-banner hidden"></div>
 
   <script>
-    const STORAGE_KEY = 'lamasat_tech_v16_data';
+    const STORAGE_KEY = 'lamasat_tech_v17_data';
     const BASE_CURRENCIES = ['USD', 'YER', 'SAR'];
     const FIXED_USERNAME = 'لمسات التقنية';
     const ROWS_PER_A4_PAGE = 18;
@@ -1958,6 +1959,7 @@
     let currentSession = null;
     let editingInventoryId = null;
     let editingInvoiceId = null;
+    let activeSourceOperationId = null;
     let currentNavKey = 'dashboard';
     let pendingConfirmCallback = null;
     let activeShareMeta = { fileName: 'statement.pdf', title: 'كشف حساب' };
@@ -3370,6 +3372,88 @@
       showToast('تم تسجيل السداد');
     }
 
+    function createInvoiceFromOperation(txId) {
+      if (!currentSession || currentSession.role !== 'manager') return showToast('متاح لحساب المدير فقط');
+      const op = state.transactions.find(t => t.id === txId);
+      if (!op || op.partyType !== 'customer') return showToast('العملية غير متوفرة');
+
+      if (op.invoiceId) {
+        openInvoicePreviewModal(op.invoiceId);
+        return;
+      }
+
+      activeSourceOperationId = op.id;
+      const qty = (op.items && op.items.length === 1 && Number(op.items[0].qty) > 0) ? Number(op.items[0].qty) : 1;
+      const amount = Number(op.amount) || 0;
+      const unitPrice = (op.items && op.items.length === 1 && Number(op.items[0].unitPrice) > 0)
+        ? Number(op.items[0].unitPrice)
+        : amount / qty;
+
+      const items = (Array.isArray(op.items) && op.items.length > 0)
+        ? op.items.map(it => ({
+            itemName: it.itemName,
+            qty: Number(it.qty || 1),
+            unitPrice: Number(it.unitPrice || unitPrice || 0),
+            lineTotal: Number(it.lineTotal || ((Number(it.qty || 1)) * Number(it.unitPrice || unitPrice || 0)))
+          }))
+        : [{
+            itemName: op.note || 'عملية على العميل',
+            qty,
+            unitPrice,
+            lineTotal: amount
+          }];
+
+      const invoiceData = {
+        id: getNextInvoiceNumber(),
+        date: op.date || todayISO(),
+        customerName: op.partyName || '',
+        currency: normalizeCurrencyCode(op.currency || 'YER'),
+        side: op.side === 'credit' ? 'credit' : 'debit',
+        note: op.note || '',
+        amount,
+        items,
+        sourceOperationId: op.id
+      };
+
+      fillInvoiceForm(invoiceData);
+    }
+
+    function fillInvoiceForm(data) {
+      editingInvoiceId = null;
+      document.getElementById('inv-form-title').textContent = `إصدار فاتورة جديدة (${data.id})`;
+      const srcEl = document.getElementById('inv-source-op-id');
+      if (srcEl) srcEl.value = data.sourceOperationId || activeSourceOperationId || '';
+
+      document.getElementById('inv-customer-name').value = data.customerName || '';
+      document.getElementById('inv-date').value = data.date || todayISO();
+      document.getElementById('inv-note').value = data.note || '';
+      const currSel = document.getElementById('invoice-curr');
+      if (currSel && Array.from(currSel.options).some(o => o.value === data.currency)) {
+        currSel.value = data.currency;
+      }
+      document.getElementById('inv-side').value = data.side || 'debit';
+      document.getElementById('inv-amount-override').value = data.amount || '';
+      setInvLines(data.items);
+
+      navigateTo('invoices');
+      showToast('تم تعبئة الفاتورة من العملية، راجعها ثم اضغط حفظ الفاتورة');
+    }
+
+    function linkInvoiceToSourceOperation(savedInvoiceId) {
+      const srcEl = document.getElementById('inv-source-op-id');
+      const sourceOpId = (srcEl && srcEl.value) || activeSourceOperationId;
+      if (!sourceOpId) return;
+
+      const targetOp = state.transactions.find(t => t.id === sourceOpId);
+      if (targetOp) {
+        targetOp.invoiceId = savedInvoiceId;
+        targetOp.invoiceNo = savedInvoiceId;
+      }
+
+      activeSourceOperationId = null;
+      if (srcEl) srcEl.value = '';
+    }
+
     function addSupplierQuick() {
       if (!currentSession || currentSession.role !== 'manager') return showToast('متاح لحساب المدير فقط');
       const name = document.getElementById('new-sup-name').value.trim();
@@ -3683,11 +3767,13 @@
       const itemsTotal = items.reduce((s, it) => s + it.lineTotal, 0);
       const overrideAmt = Number(document.getElementById('inv-amount-override').value) || 0;
       const amount = overrideAmt > 0 ? overrideAmt : itemsTotal;
+      const sourceOpId = (document.getElementById('inv-source-op-id')?.value || activeSourceOperationId || '').trim();
+      const sourceOp = sourceOpId ? state.transactions.find(t => t.id === sourceOpId) : null;
 
       if (!custName) return showToast('أدخل اسم العميل');
       if (amount <= 0 && items.length === 0) return showToast('أدخل مبلغاً أو صنفاً');
 
-      snapshotForUndo(editingInvoiceId ? 'تعديل فاتورة' : 'إضافة فاتورة');
+      snapshotForUndo(editingInvoiceId ? 'تعديل فاتورة' : (sourceOp ? 'إصدار فاتورة من عملية' : 'إضافة فاتورة'));
 
       const cust = ensureCustomerByName(custName);
 
@@ -3714,25 +3800,37 @@
           amount,
           currency,
           side,
-          note
+          note,
+          sourceOperationId: sourceOp ? sourceOp.id : null
         });
-        applyTransactionStockEffect(items, 'customer', 'deduct', currency, 1);
-        state.transactions.push({
-          id: 'tx_' + Date.now(),
-          partyType: 'customer',
-          partyId: cust.id,
-          partyName: cust.name,
-          date,
-          invoiceNo: invId,
-          amount,
-          currency,
-          side,
-          stockMode: 'deduct',
-          source: 'invoice',
-          invoiceId: invId,
-          items,
-          note: note || items.map(i => `${i.itemName} (${i.qty})`).join('، ') || `فاتورة ${invId}`
-        });
+
+        if (sourceOp) {
+          linkInvoiceToSourceOperation(invId);
+          sourceOp.date = date;
+          sourceOp.amount = amount;
+          sourceOp.currency = currency;
+          sourceOp.side = side;
+          sourceOp.items = items;
+          sourceOp.note = note || items.map(i => `${i.itemName} (${i.qty})`).join('، ') || `فاتورة ${invId}`;
+        } else {
+          applyTransactionStockEffect(items, 'customer', 'deduct', currency, 1);
+          state.transactions.push({
+            id: 'tx_' + Date.now(),
+            partyType: 'customer',
+            partyId: cust.id,
+            partyName: cust.name,
+            date,
+            invoiceNo: invId,
+            amount,
+            currency,
+            side,
+            stockMode: 'deduct',
+            source: 'invoice',
+            invoiceId: invId,
+            items,
+            note: note || items.map(i => `${i.itemName} (${i.qty})`).join('، ') || `فاتورة ${invId}`
+          });
+        }
       }
 
       cancelInvoiceEdit();
@@ -3745,6 +3843,9 @@
       const inv = state.invoices.find(i => i.id === invId);
       if (!inv) return;
       editingInvoiceId = invId;
+      activeSourceOperationId = null;
+      const srcEl = document.getElementById('inv-source-op-id');
+      if (srcEl) srcEl.value = '';
       const cleanId = stripInvoiceNumberLetters(invId);
       document.getElementById('inv-form-title').textContent = `تعديل الفاتورة ${cleanId}`;
       document.getElementById('inv-customer-name').value = inv.customerName;
@@ -3758,6 +3859,9 @@
 
     function cancelInvoiceEdit() {
       editingInvoiceId = null;
+      activeSourceOperationId = null;
+      const srcEl = document.getElementById('inv-source-op-id');
+      if (srcEl) srcEl.value = '';
       document.getElementById('inv-form-title').textContent = 'إنشاء فاتورة جديدة';
       ['inv-customer-name', 'inv-note', 'inv-amount-override'].forEach(id => {
         document.getElementById(id).value = '';
@@ -3772,8 +3876,19 @@
       openConfirmModal('حذف الفاتورة والعملية المرتبطة بها؟', () => {
         snapshotForUndo('حذف فاتورة');
         const inv = state.invoices.find(i => i.id === invId);
-        if (inv) applyTransactionStockEffect(inv.items, 'customer', 'deduct', inv.currency, -1);
-        state.transactions = state.transactions.filter(t => t.invoiceId !== invId);
+        state.transactions.forEach(t => {
+          if (t.invoiceId === invId && t.source !== 'invoice') {
+            t.invoiceId = null;
+            if (stripInvoiceNumberLetters(t.invoiceNo) === stripInvoiceNumberLetters(invId)) {
+              t.invoiceNo = '';
+            }
+          }
+        });
+        const directInvoiceTxs = state.transactions.filter(t => t.invoiceId === invId && t.source === 'invoice');
+        if (inv && directInvoiceTxs.length > 0) {
+          applyTransactionStockEffect(inv.items, 'customer', 'deduct', inv.currency, -1);
+        }
+        state.transactions = state.transactions.filter(t => !(t.invoiceId === invId && t.source === 'invoice'));
         state.invoices = state.invoices.filter(i => i.id !== invId);
         saveState();
         renderAll();
@@ -4415,7 +4530,7 @@
           : escapeHtml(t.note || '-');
         const previewBtn = t.invoiceId
           ? `<button type="button" class="act-btn gold sm" onclick="openInvoicePreviewModal('${t.invoiceId}')">فاتورة</button>`
-          : '-';
+          : `<button type="button" class="act-btn primary sm manager-only" onclick="createInvoiceFromOperation('${t.id}')">إصدار فاتورة</button>`;
         return `
           <tr>
             <td>${escapeHtml(t.date)}</td>
