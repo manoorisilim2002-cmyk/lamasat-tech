@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>لمسات التقنية - نظام الإدارة المتكامل</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1897,6 +1897,31 @@
 
   <script>
     const STORAGE_KEY = 'lamasat_tech_v17_data';
+
+    const memoryStorageFallback = {};
+    function safeStorageGet(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch {
+        return Object.prototype.hasOwnProperty.call(memoryStorageFallback, key) ? memoryStorageFallback[key] : null;
+      }
+    }
+    function safeStorageSet(key, val) {
+      const strVal = String(val);
+      memoryStorageFallback[key] = strVal;
+      try {
+        window.localStorage.setItem(key, strVal);
+      } catch {
+        // Fallback kept in memoryStorageFallback inside WebView
+      }
+    }
+    function safeStorageRemove(key) {
+      delete memoryStorageFallback[key];
+      try {
+        window.localStorage.removeItem(key);
+      } catch {}
+    }
+
     const BASE_CURRENCIES = ['USD', 'YER', 'SAR'];
     const FIXED_USERNAME = 'لمسات التقنية';
     const ROWS_PER_A4_PAGE = 18;
@@ -2026,7 +2051,7 @@
     }
 
     function syncStateToCloudOrLocal(toastMsg = '') {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      safeStorageSet(STORAGE_KEY, JSON.stringify(state));
       if (currentSession) {
         supabaseClient.from('lamasat_data')
           .upsert({ id: 1, data: state })
@@ -2135,7 +2160,7 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = safeStorageGet(STORAGE_KEY);
         if (!raw) return defaultState();
         return Object.assign(defaultState(), JSON.parse(raw));
       } catch {
@@ -2144,7 +2169,7 @@
     }
 
     function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      safeStorageSet(STORAGE_KEY, JSON.stringify(state));
       if (currentSession) {
         supabaseClient.from('lamasat_data')
           .upsert({ id: 1, data: state })
@@ -2203,7 +2228,7 @@
         const { data: cloudData } = await supabaseClient.from('lamasat_data').select('data').eq('id', 1).single();
         if (cloudData && cloudData.data) {
           state = Object.assign(defaultState(), cloudData.data);
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          safeStorageSet(STORAGE_KEY, JSON.stringify(state));
         }
 
         err.textContent = '';
@@ -2220,7 +2245,7 @@
           .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'lamasat_data' }, payload => {
             if (payload.new.data) {
               state = Object.assign(defaultState(), payload.new.data);
-              localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+              safeStorageSet(STORAGE_KEY, JSON.stringify(state));
               renderAll();
             }
           }).subscribe();
@@ -2846,18 +2871,24 @@
     }
 
     function openPdfBlobInReader(blob, safeFileName) {
-      const url = URL.createObjectURL(blob);
-      const win = window.open(url, '_blank');
-      if (!win) {
+      try {
+        const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = safeFileName;
-        a.target = '_blank';
+        a.download = safeFileName || 'document.pdf';
+        a.rel = 'noopener';
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
+        setTimeout(() => {
+          try {
+            window.open(url, '_blank');
+          } catch {}
+        }, 120);
+        setTimeout(() => URL.revokeObjectURL(url), 25000);
+      } catch {
+        printInvoiceTemplate();
       }
-      setTimeout(() => URL.revokeObjectURL(url), 15000);
     }
 
     async function openStatementOrInvoicePdf() {
@@ -2878,7 +2909,8 @@
         openPdfBlobInReader(blob, safeFileName);
       } catch (err) {
         if (err && err.name === 'AbortError') return;
-        showToast('تعذر فتح ملف PDF، يمكنك استخدام الطباعة');
+        showToast('تم فتح خيار الطباعة كبديل مناسب للتطبيق');
+        printInvoiceTemplate();
       }
     }
 
@@ -3263,6 +3295,7 @@
       if (newName) cust.name = newName;
       cust.phone = newPhone;
       state.transactions.forEach(t => { if (t.partyType === 'customer' && t.partyId === cust.id) t.partyName = cust.name; });
+      state.invoices.forEach(inv => { if (inv.customerId === cust.id) inv.customerName = cust.name; });
       state.invoices.forEach(inv => { if (inv.customerId === cust.id) inv.customerName = cust.name; });
       saveState();
       renderAll();
@@ -3741,6 +3774,14 @@
       if (tx.invoiceId) {
         const linkedInv = state.invoices.find(i => i.id === tx.invoiceId);
         if (linkedInv) {
+          const prevInvId = linkedInv.id;
+          if (newInvNo && newInvNo !== stripInvoiceNumberLetters(prevInvId) && !state.invoices.some(i => i.id === newInvNo && i !== linkedInv)) {
+            linkedInv.id = newInvNo;
+            tx.invoiceId = newInvNo;
+            state.transactions.forEach(otherTx => {
+              if (otherTx.invoiceId === prevInvId) otherTx.invoiceId = newInvNo;
+            });
+          }
           linkedInv.date = newDate;
           linkedInv.items = updatedItems;
           linkedInv.note = newNote;
@@ -3780,10 +3821,15 @@
       if (editingInvoiceId) {
         const oldInv = state.invoices.find(i => i.id === editingInvoiceId);
         const linkedTx = state.transactions.find(t => t.invoiceId === editingInvoiceId);
+        const isLinkedToExistingOp = Boolean(oldInv && oldInv.sourceOperationId) || Boolean(linkedTx && linkedTx.source !== 'invoice');
         if (oldInv) {
-          applyTransactionStockEffect(oldInv.items, 'customer', 'deduct', oldInv.currency, -1);
+          if (!isLinkedToExistingOp) {
+            applyTransactionStockEffect(oldInv.items, 'customer', 'deduct', oldInv.currency, -1);
+          }
           Object.assign(oldInv, { date, customerId: cust.id, customerName: cust.name, items, amount, currency, side, note });
-          applyTransactionStockEffect(oldInv.items, 'customer', 'deduct', currency, 1);
+          if (!isLinkedToExistingOp) {
+            applyTransactionStockEffect(oldInv.items, 'customer', 'deduct', currency, 1);
+          }
         }
         if (linkedTx) {
           Object.assign(linkedTx, { partyId: cust.id, partyName: cust.name, date, amount, currency, side, items, note: note || stripInvoiceNumberLetters(editingInvoiceId) });
@@ -4498,6 +4544,23 @@
         </tr>
       `).join('') || '<tr><td colspan="5" style="text-align:center;">لا توجد فواتير</td></tr>';
 
+      const extraCurrs = getAllCurrencies().filter(c => !BASE_CURRENCIES.includes(c));
+      ['invoice-curr', 'pay-tx-curr'].forEach(selId => {
+        const sel = document.getElementById(selId);
+        if (!sel) return;
+        const prevVal = sel.value;
+        const baseOpts = Array.from(sel.options).filter(o => BASE_CURRENCIES.includes(o.value));
+        sel.innerHTML = '';
+        baseOpts.forEach(o => sel.appendChild(o));
+        extraCurrs.forEach(c => {
+          const opt = document.createElement('option');
+          opt.value = c;
+          opt.textContent = currencyArabicLabel(c);
+          sel.appendChild(opt);
+        });
+        if (prevVal && Array.from(sel.options).some(o => o.value === prevVal)) sel.value = prevVal;
+      });
+
       renderCustomerWorkspace();
       renderSupplierWorkspace();
       renderPeriodStatement();
@@ -4597,4 +4660,4 @@
     updateHistoryButtonsUI();
   </script>
 </body>
-</html>
+          </html>
